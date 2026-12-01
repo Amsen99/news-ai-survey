@@ -12,17 +12,20 @@
 :root{
 --bg:#f7f5f0;--card:#ffffff;--ink:#18171b;--mut:#5f5b54;--pan:#efebe3;--rule:#ddd7cb;
 --A:#b4440c;--A2:#e27a3f;--Abg:#fbeee5;--F:#0b6e66;--F2:#34a89d;--Fbg:#e3f3f0;
+--B:#2563eb;--Bbg:#e8f1fd;
 --N:#2c2a33;--on:#ffffff;--ok:#0b6b3a;--warn:#9a5b00;--warnbg:#fdf3dc;--red:#b91c1c;--redbg:#fde8e8;--na:#6b6760;--nabg:#ebe7df;
 --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.045);
 color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
 --bg:#111215;--card:#1a1b1f;--ink:#ececf0;--mut:#a4a2aa;--pan:#24252b;--rule:#35363d;
 --A:#fb9b5a;--A2:#c85a20;--Abg:#3a2318;--F:#3dd5c3;--F2:#15847a;--Fbg:#12302d;
+--B:#60a5fa;--Bbg:#17253d;
 --N:#ececf0;--on:#111215;--ok:#6fd39c;--warn:#f5be58;--warnbg:#362912;--red:#f87171;--redbg:#3b1518;--na:#a4a2aa;--nabg:#2a2b32;
 --shadow:none;color-scheme:dark}}
 :root[data-theme=dark]{
 --bg:#111215;--card:#1a1b1f;--ink:#ececf0;--mut:#a4a2aa;--pan:#24252b;--rule:#35363d;
 --A:#fb9b5a;--A2:#c85a20;--Abg:#3a2318;--F:#3dd5c3;--F2:#15847a;--Fbg:#12302d;
+--B:#60a5fa;--Bbg:#17253d;
 --N:#ececf0;--on:#111215;--ok:#6fd39c;--warn:#f5be58;--warnbg:#362912;--red:#f87171;--redbg:#3b1518;--na:#a4a2aa;--nabg:#2a2b32;
 --shadow:none;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -44,8 +47,8 @@ header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 9
 .ib.rep-btn.lit{background:var(--F);border-color:var(--F);color:var(--on);font-weight:800;box-shadow:0 0 0 3px var(--Fbg)}
 .ib:focus-visible,.btn:focus-visible{outline:3px solid var(--F);outline-offset:2px}
 
-/* Continuous single progress bar per part with invisible proportional hover/click zones (Item 3) */
-.parts{max-width:920px;margin:0 auto;padding:0 16px 10px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+/* Continuous single progress bar per part with invisible proportional hover/click zones */
+.parts{max-width:920px;margin:0 auto;padding:0 16px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pcol{display:flex;flex-direction:column;gap:4px}
 .pbar-wrap{position:relative;height:14px;display:flex;align-items:center}
 .pbar-track{position:relative;width:100%;height:6px;border-radius:99px;background:var(--pan);overflow:hidden;transition:height .15s}
@@ -82,8 +85,18 @@ p{margin:0 0 12px;max-width:none}
 .mut{color:var(--mut)}
 .sm{font-size:14px}
 .card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow);margin:16px 0}
-.note-inline{background:var(--pan);border-right:3.5px solid var(--ink);border-radius:10px;padding:10px 14px;margin:10px 0 16px;font-size:14.5px;line-height:1.75}
+.note-inline{background:var(--pan);border-right:3.5px solid var(--ink);border-radius:10px;padding:10px 14px;margin:10px 0 14px;font-size:14.5px;line-height:1.75}
 .note-inline.F{background:var(--Fbg);border-right-color:var(--F)}
+.note-inline.R{background:var(--redbg);border-right-color:var(--red)}
+.note-inline.B{background:var(--Bbg);border-right-color:var(--B)}
+.card.br-card{border-top:5px solid var(--ink);padding-top:16px}
+.card.br-card.A{border-top-color:var(--A)}
+.card.br-card.F{border-top-color:var(--F)}
+.br-card-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid var(--rule);margin-bottom:4px}
+.br-card-hd h2{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}
+.step-kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.cr-prev-det{margin-top:10px}
+.unans-warn{margin:10px 0 0;padding:9px 13px;border-radius:10px;background:var(--warnbg);border-right:3.5px solid var(--warn);font-size:13.5px;line-height:1.75;color:var(--ink)}
 
 /* intro */
 .masthead{border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -120,7 +133,7 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--F);box-sha
 .rc-btn.on small{color:color-mix(in srgb,var(--bg) 78%,transparent)}
 .rc-btn:focus-visible{outline:3px solid var(--F);outline-offset:2px}
 
-/* gradient percentage slider widget (unified 0%-100%) */
+/* gradient percentage slider widget */
 .gsl{display:flex;flex-direction:column;gap:8px;width:100%}
 .gsl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .gsl-val{font-size:13px;font-weight:800;padding:3px 11px;border-radius:99px;background:var(--pan);color:var(--mut);transition:background .15s,color .15s;min-width:74px;text-align:center}
@@ -153,7 +166,7 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--F);box-sha
 .na-btn:hover{border-color:var(--ink);color:var(--ink)}
 .na-btn.on{background:var(--na);border-color:var(--na);border-style:solid;color:var(--on)}
 
-/* Part 2 100-point balance slider (step=10, no presets) */
+/* Part 2 100-point balance slider */
 .bal-card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
 .bal-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .bal-box{border-radius:12px;padding:12px 14px;border:1.5px solid var(--rule)}
@@ -221,7 +234,6 @@ section.crit-sec{scroll-margin-top:168px;margin-bottom:24px}
 
 /* application rating list */
 .arlist{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
-.arhead{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 18px;font-size:13px;font-weight:700;color:var(--mut);border-bottom:2px solid var(--rule);background:var(--pan);flex-wrap:wrap}
 .arow{padding:15px 18px;border-top:1px solid var(--rule);transition:background .2s;scroll-margin-top:168px}
 .arow:first-of-type{border-top:0}
 .arow.focus-flash,.chero.focus-flash{background:var(--warnbg)}
@@ -239,20 +251,7 @@ details.cdet summary::-webkit-details-marker{display:none}
 details.cdet summary::before{content:"+ ";font-weight:800}
 details.cdet[open] summary::before{content:"− ";font-weight:800}
 
-/* VERSION 1 (v34_b): Collapsible open-by-default example box with hover swap + closed-by-default all-levels box below (Item 6) */
-.arow-sub-b{margin-top:10px;padding-right:46px;display:flex;flex-direction:column;gap:6px}
-.anc-b{margin-top:5px;font-size:13.5px;line-height:1.72;color:var(--mut);min-height:3.6em;background:var(--pan);border-radius:10px;padding:9px 13px;border-right:3.5px solid var(--rule);transition:background .15s,border-color .15s,color .15s;display:flex;flex-direction:column;justify-content:center;gap:4px}
-.anc-b .ex-row{display:flex;gap:6px;align-items:baseline}
-.anc-b .ex-row .k{font-weight:800;color:var(--ink);flex:none}
-.anc-b .lv-row{display:flex;gap:8px;align-items:baseline}
-.anc-b .lv-row .v{font-weight:800;flex:none}
-.A .anc-b.hover-lv{background:var(--Abg);border-right-color:var(--A);color:var(--ink)}
-.A .anc-b.hover-lv .v{color:var(--A)}
-.F .anc-b.hover-lv{background:var(--Fbg);border-right-color:var(--F);color:var(--ink)}
-.F .anc-b.hover-lv .v{color:var(--F)}
-.anc-b.hover-na{background:var(--nabg);border-right-color:var(--na);color:var(--na)}
-
-/* VERSION 2 (v34_split): 50/50 split with BOTH sides collapsible (+) and open by default; left shows all 5 levels with live hover highlight */
+/* Split box under each app */
 .arow-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:11px;align-items:start}
 .split-ex{margin-top:5px;background:var(--pan);border-radius:10px;padding:9px 12px;border-right:3px solid var(--rule);font-size:13px;line-height:1.7;color:var(--mut);display:flex;flex-direction:column;gap:5px}
 .split-ex .ex-row{display:flex;gap:6px;align-items:baseline}
@@ -306,12 +305,8 @@ details.cdet[open] summary::before{content:"− ";font-weight:800}
 .sync-pill{font-size:12px;color:var(--mut);display:inline-flex;align-items:center;gap:5px}
 .sync-pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);display:inline-block}
 
-
-/* part 4 guide */
-.guide{display:grid;gap:8px;margin:14px 0}
-.guide details{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:10px 16px}
-.guide summary{cursor:pointer;font-weight:700;display:flex;gap:10px;align-items:center}
-.scale{display:flex;align-items:center;gap:8px;margin:10px 0 4px;font-size:13.5px;color:var(--mut)}
+/* scale indicator */
+.scale{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:13.5px;color:var(--mut)}
 .scale i{flex:1;height:10px;border-radius:99px;background:linear-gradient(to left,color-mix(in srgb,var(--F) 22%,var(--pan)),var(--F))}
 
 /* review heatmap + live matrix */
@@ -390,7 +385,6 @@ pre{background:var(--pan);padding:12px;border-radius:10px;overflow:auto;max-heig
 .ib .lb{display:none}
 .plbl{font-size:10px;text-align:center}
 .arow-top,.arow-split{grid-template-columns:minmax(0,1fr);gap:10px}
-.arow-sub-b{padding-right:0}
 .tr{grid-template-columns:118px minmax(0,1fr) 50px 50px 50px;gap:6px;padding:6px 4px}
 .hm{min-width:580px}
 .hm th.rn{width:155px}
@@ -444,19 +438,16 @@ pre{background:var(--pan);padding:12px;border-radius:10px;overflow:auto;max-heig
 <script>
 {
 /* ========== تنظیمات ارسال ترکیبی (Google Sheets + پشتیبان آفلاین) ==========
-   ۱) پس از اجرای Deploy روی Google Apps Script (Web App)، لینک https://script.google.com/macros/s/.../exec را داخل SUBMIT_URL قرار دهید.
-   ۲) در صورت خالی بودن SUBMIT_URL، پرسشنامه به‌طور خودکار در حالت آفلاین (دانلود/کپی فایل پاسخ) عمل می‌کند.
-   ۳) اگر AUTO_SYNC_DRAFTS = true باشد، حین جابه‌جایی بین صفحات نیز پیش‌نویس پاسخ‌ها به‌صورت خودکار روی همان سطر ذخیره می‌شود. */
+   ارسال ایمیل فقط و فقط زمانی انجام می‌شود که کاربر دکمه «پایان و ارسال نهایی پرسشنامه» را بزند. */
 const SUBMIT_URL='https://script.google.com/macros/s/AKfycbwPYtnjONeIdY5DXnqLAwVh8y9ypGJC5bA8FWkh7Qj5OIuPGM4NUi0no0wbGqFXQeeb/exec';
 const AUTO_SYNC_DRAFTS=true;
 
-const IS_SPLIT=true;
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
 /* ---------- محتوا ---------- */
-const APPS=[["پایش، کشف و گردآوری خبر", "رصد مداوم منابع بیرونی و پیشنهاد سوژه‌های مهم به تحریریه", "هر روز مصوبات مجلس، گزارش‌های رسمی، خبرگزاری‌ها و شبکه‌های اجتماعی را رصد می‌کند، موضوع‌های تازه و مهم را تشخیص می‌دهد و صبح‌ها فهرست اولویت‌بندی‌شده سوژه‌ها را به دبیر تحریریه می‌دهد.", "فهرست سوژه‌های پیشنهادی یا خبرهای خام اولویت‌بندی‌شده برای تحریریه."], ["بازیابی پیشینه و حافظه سازمانی", "جست‌وجو در آرشیو خود رسانه و منابع بیرونی برای جمع‌آوری سابقه خبر", "خبرنگار می‌خواهد درباره یک طرح جدید بنویسد؛ سامانه خودکار آرشیو سال‌های قبل رسانه، گفت‌وگوهای پیشین و خبرهای مرتبط را می‌گردد و خلاصه دقیق سابقه ماجرا را با لینک به خبرهای قبلی جلوی دست او می‌گذارد.", "پرونده سابقه و پیشینه مستند درباره موضوعی که خبرنگار روی آن کار می‌کند."], ["تحلیل اسناد و داده‌ها", "بررسی حجم زیادی از اسناد یا جدول‌های آماری و بیرون کشیدن سرنخ مستند", "لایحه بودجه یا هزاران صفحه گزارش و قرارداد منتشر شده است؛ سامانه فایل‌ها را بررسی می‌کند، عددهای غیرعادی یا تناقض‌ها را پیدا می‌کند و سرنخ‌های خبری را دقیقاً با شماره صفحه و سند به خبرنگار تحویل می‌دهد.", "یافته تحلیلی، سرنخ خبری یا پاسخ مستند و ارجاع‌دار از دل اسناد و داده‌ها."], ["آماده‌سازی شواهد راستی‌آزمایی", "بررسی درستی یک ادعا، آمار یا تصویر مشکوک و تهیه پرونده شواهد", "یک ادعای آماری یا عکس و ویدئوی مشکوک در فضای مجازی دست‌به‌دست می‌شود؛ سامانه سراغ منابع معتبر و ابزارهای تشخیص دست‌کاری می‌رود، شواهد موافق و مخالف را کنار هم می‌چیند و یک گزارش مستند برای تصمیم‌گیری دبیر آماده می‌کند.", "گزارش شواهد یا نتیجه پیشنهادی درباره درستی یک ادعا یا اصالت عکس و ویدئو."], ["نگارش و بازبینی تحریری", "نوشتن پیش‌نویس خبر و ویرایش آن بر اساس سبک و استانداردهای رسانه", "خبرنگار یادداشت‌ها و مصاحبه‌اش را به سامانه می‌دهد؛ سامانه پیش‌نویس خبر را می‌نویسد، خودش متن را از نظر شیوه‌نامه رسانه، لحن و ایرادهای احتمالی بازبینی می‌کند و اگر نکته‌ای کم بود، پیش از تحویل به دبیر اعلام می‌کند.", "پیش‌نویس یا متن بازبینی‌شده و آماده برای تصمیم نهایی دبیر."], ["تبدیل و بسته‌بندی چندقالبی", "تبدیل خبرهای آماده به ویدئو، صوت یا محتوای شبکه‌های اجتماعی بدون گزارشگری تازه", "یک گزارش متنی خوب روی سایت منتشر شده؛ سامانه خبرهای مناسب را انتخاب می‌کند، سناریوی یک‌دقیقه‌ای می‌نویسد، عکس و ویدئوی مرتبط پیدا می‌کند و نسخه آماده برای ریلز، پادکست کوتاه یا خبرنامه را تحویل می‌دهد.", "نسخه چندرسانه‌ای یا سکویی (ویدئوی کوتاه، صوت یا خبرنامه) از خبرهای موجود."], ["پاسخ‌گویی تعاملی به مخاطب", "پاسخ مستقیم به پرسش هر خواننده بر پایه آرشیو و خبرهای خود رسانه", "خواننده زیر یک خبر اقتصادی می‌پرسد «این مصوبه روی قیمت مسکن چه اثری دارد؟» یا نسخه صوتی خلاصه خبر را می‌خواهد؛ سامانه در لحظه از روی خبرهای منتشرشده خود رسانه، پاسخ، خلاصه، ترجمه یا صوت می‌سازد.", "پاسخ، خلاصه، ترجمه یا نسخه صوتی اختصاصی در لحظه درخواست هر مخاطب."], ["رصد واکنش‌ها پس از انتشار", "دنبال کردن واکنش مخاطبان به خبر منتشرشده و پیشنهاد اقدام بعدی برای تحریریه", "پس از انتشار یک خبر مهم، سامانه کامنت‌ها و بحث‌های شبکه‌های اجتماعی را دنبال می‌کند و اگر ببیند مخاطبان دچار ابهام شده‌اند یا بحث به سمت خاصی رفته، به سردبیر هشدار می‌دهد و سوژه خبر تکمیلی را پیشنهاد می‌کند.", "هشدار یا پیشنهاد پیگیری تحریریه بر پایه بازخورد واقعی مخاطبان پس از انتشار."]];
+const APPS=[["پایش، کشف و گردآوری خبر", "رصد مداوم منابع بیرونی و پیشنهاد سوژه‌های مهم به تحریریه", "هر روز بخشنامه‌ها و قوانین جدید، گزارش‌های رسمی، خبرگزاری‌ها و شبکه‌های اجتماعی را رصد می‌کند، موضوع‌های تازه و مهم را تشخیص می‌دهد و در اول وقت، فهرست اولویت‌بندی‌شده سوژه‌ها را به دبیر تحریریه می‌دهد.", "فهرست سوژه‌های پیشنهادی یا خبرهای خام اولویت‌بندی‌شده برای تحریریه."], ["بازیابی پیشینه و حافظه سازمانی", "جست‌وجو در آرشیو خود رسانه و منابع بیرونی برای جمع‌آوری سابقه خبر", "خبرنگار می‌خواهد درباره یک طرح جدید بنویسد؛ سامانه خودکار آرشیو سال‌های قبل رسانه، گفت‌وگوهای پیشین و خبرهای مرتبط را می‌گردد و خلاصه دقیق سابقه ماجرا را با لینک به خبرهای قبلی جلوی دست او می‌گذارد.", "پرونده سابقه و پیشینه مستند درباره موضوعی که خبرنگار روی آن کار می‌کند."], ["تحلیل اسناد و داده‌ها", "بررسی حجم زیادی از اسناد یا جدول‌های آماری و بیرون کشیدن سرنخ مستند", "لایحه بودجه یا هزاران صفحه گزارش و قرارداد منتشر شده است؛ سامانه فایل‌ها را بررسی می‌کند، عددهای غیرعادی یا تناقض‌ها را پیدا می‌کند و سرنخ‌های خبری را دقیقاً با شماره صفحه و سند به خبرنگار تحویل می‌دهد.", "یافته تحلیلی، سرنخ خبری یا پاسخ مستند و ارجاع‌دار از دل اسناد و داده‌ها."], ["آماده‌سازی شواهد راستی‌آزمایی", "بررسی درستی یک ادعا، آمار یا تصویر مشکوک و تهیه پرونده شواهد", "یک ادعای آماری یا عکس و ویدئوی مشکوک در فضای مجازی دست‌به‌دست می‌شود؛ سامانه سراغ منابع معتبر و ابزارهای تشخیص دست‌کاری می‌رود، شواهد موافق و مخالف را کنار هم می‌چیند و یک گزارش مستند برای تصمیم‌گیری دبیر آماده می‌کند.", "گزارش شواهد یا نتیجه پیشنهادی درباره درستی یک ادعا یا اصالت عکس و ویدئو."], ["نگارش و بازبینی تحریری", "نوشتن پیش‌نویس خبر و ویرایش آن بر اساس سبک و استانداردهای رسانه", "خبرنگار یادداشت‌ها و مصاحبه‌اش را به سامانه می‌دهد؛ سامانه پیش‌نویس خبر را می‌نویسد، خودش متن را از نظر شیوه‌نامه رسانه، لحن و ایرادهای احتمالی بازبینی می‌کند و اگر نکته‌ای کم بود، پیش از تحویل به دبیر اعلام می‌کند.", "پیش‌نویس یا متن بازبینی‌شده و آماده برای تصمیم نهایی دبیر."], ["تبدیل و بسته‌بندی چندقالبی", "تبدیل خبرهای آماده به ویدئو، صوت یا محتوای شبکه‌های اجتماعی بدون گزارشگری تازه", "یک گزارش متنی خوب روی سایت منتشر شده؛ سامانه خبرهای مناسب را انتخاب می‌کند، سناریوی یک‌دقیقه‌ای می‌نویسد، عکس و ویدئوی مرتبط پیدا می‌کند و نسخه آماده برای ریلز، پادکست کوتاه یا خبرنامه را تحویل می‌دهد.", "نسخه چندرسانه‌ای یا سکویی (ویدئوی کوتاه، صوت یا خبرنامه) از خبرهای موجود."], ["پاسخ‌گویی تعاملی به مخاطب", "پاسخ مستقیم به پرسش هر خواننده بر پایه آرشیو و خبرهای خود رسانه", "خواننده زیر یک خبر اقتصادی می‌پرسد «این مصوبه روی قیمت مسکن چه اثری دارد؟» یا نسخه صوتی خلاصه خبر را می‌خواهد؛ سامانه در لحظه از روی خبرهای منتشرشده خود رسانه، پاسخ، خلاصه، ترجمه یا صوت می‌سازد.", "پاسخ، خلاصه، ترجمه یا نسخه صوتی اختصاصی در لحظه درخواست هر مخاطب."], ["رصد واکنش‌ها پس از انتشار", "دنبال کردن واکنش مخاطبان به خبر منتشرشده و پیشنهاد اقدام بعدی برای تحریریه", "پس از انتشار یک خبر مهم، سامانه کامنت‌ها و بحث‌های شبکه‌های اجتماعی را دنبال می‌کند و اگر ببیند مخاطبان دچار ابهام شده‌اند یا بحث به سمت خاصی رفته، به سردبیر هشدار می‌دهد و سوژه خبر تکمیلی را پیشنهاد می‌کند.", "هشدار یا پیشنهاد پیگیری تحریریه بر پایه بازخورد واقعی مخاطبان پس از انتشار."]];
 const APP_ICONS=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 12l5-5\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 3v2M21 12h-2M12 21v-2M3 12h2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5L12 3l8 3.5-8 3.5-8-3.5z\"/><path d=\"M4 12l8 3.5 8-3.5\"/><path d=\"M4 17.5L12 21l8-3.5\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 17v-3M12 17v-5M15 17v-2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z\"/><path d=\"M9 12.2l2 2 4-4.2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 2.5-5 2.5V9z\"/><path d=\"M8 21h8\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z\"/><path d=\"M8 10h8M8 14h5\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h4l2.5-6 4 12 2.5-6H21\"/></svg>"];
 const CR_ICONS={"c1": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l2.9 6.2L22 9.2l-5 4.9 1.2 6.9L12 17.7 5.8 21 7 14.1 2 9.2l7.1-1L12 2z\"/></svg>", "c2": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "c3": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polygon points=\"16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8\"/></svg>", "c4": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5\"/><path d=\"M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6\"/></svg>", "c5": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>", "c6": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>", "c7": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 4v5c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V7l8-4z\"/><path d=\"M12 8v4\"/><circle cx=\"12\" cy=\"15.5\" r=\".6\" fill=\"currentColor\"/></svg>"};
 
@@ -483,7 +474,6 @@ const TAX=[
 ['t3','سودمندی برای تصمیم‌گیری','این دسته‌بندی به مدیران رسانه کمک می‌کند درباره انتخاب پروژه‌های هوش مصنوعی بهتر تصمیم بگیرند.']
 ];
 
-/* مقیاس درصدی یکدست: ۰٪، ۲۵٪، ۵۰٪، ۷۵٪، ۱۰۰٪ */
 const STOPS=[0,25,50,75,100];
 const W_LBLS=['بی‌اهمیت','کم','متوسط','زیاد','بسیار زیاد'];
 const T_LBLS=['کاملاً مخالف','مخالف','میانه','موافق','کاملاً موافق'];
@@ -491,20 +481,19 @@ const T_LBLS=['کاملاً مخالف','مخالف','میانه','موافق','
 const pctTo15Perf=p=>(p==null||p===''||p==='NA')?null:(1+Number(p)/25);
 const pctToWeightRaw=p=>(p==null||p===''||p==='NA')?null:(Number(p)/25);
 
-/* ---------- صفحه‌ها و تقسیم‌بندی داخلی اسلایدر ممتد سربرگ ---------- */
-const STEPS=['intro','p1','apps','p2','p3','p4','bA','bF','rev','end','p5'];
+/* ---------- ساختار جدید صفحه‌ها (بخش ۳: معیارها و کاربردها؛ بخش ۴: مستقیم ارزیابی کاربردها) ---------- */
+const STEPS=['intro','p1','p2','apps','bA','bF','rev','end','p5'];
 const LAST_KEY='p5';
-const PART_STEPS={1:['intro','p1','apps'],2:['p2'],3:['p3'],4:['p4','bA','bF','rev'],5:['end','p5']};
+const PART_STEPS={1:['intro','p1'],2:['p2'],3:['apps','bA','bF','rev'],4:['end','p5']};
+const PART_IDS=[1,2,3,4];
 const PART={};
 Object.entries(PART_STEPS).forEach(([p,arr])=>arr.forEach(s=>PART[s]=Number(p)));
-const PARTN=['مشخصات','وزن شاخه‌ها','وزن معیارها','ارزیابی کاربردها','جمع‌بندی نهایی'];
+const PARTN=['مشخصات','وزن‌دهی و معیارها','ارزیابی کاربردها','جمع‌بندی نهایی'];
 const STEP_TITLE={
   intro:'مقدمه',
   p1:'مشخصات حرفه‌ای',
+  p2:'وزن‌دهی شاخه‌ها و معیارها',
   apps:'معرفی هشت کاربرد',
-  p2:'سهم جذابیت و امکان‌پذیری',
-  p3:'اهمیت معیارها',
-  p4:'راهنمای ارزیابی کاربردها',
   bA:'ارزیابی جذابیت کاربردها (۳ معیار)',
   bF:'ارزیابی امکان‌پذیری کاربردها (۴ معیار)',
   rev:'مرور همه امتیازها',
@@ -514,16 +503,15 @@ const STEP_TITLE={
 
 const FIELDS={
   p1:['media','role','exp','field'],
-  p2:['wA_pct'],
-  p3:CR.map(c=>'w'+c.k),
+  p2:['wA_pct',...CR.map(c=>'w'+c.k)],
   bA:CR.filter(c=>c.b==='A').flatMap(c=>APPS.map((_,i)=>c.k+'_'+i)),
   bF:CR.filter(c=>c.b==='F').flatMap(c=>APPS.map((_,i)=>c.k+'_'+i)),
   p5:TAX.map(t=>t[0])
 };
 const ALLFIELDS=Object.values(FIELDS).flat();
 
-/* ---------- وضعیت، زمان‌سنجی و تاریخچه نامحدود بازگشت به قبل (Undo Stack) ---------- */
-const KEY='thesis-q-v39';
+/* ---------- وضعیت، زمان‌سنجی و تاریخچه بازگشت به قبل ---------- */
+const KEY='thesis-q-v41-4p';
 const makeSid=()=>'r_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
 const fresh=()=>({
   sid:makeSid(),
@@ -546,7 +534,7 @@ const logEnter=k=>{S.log.push({page:k,at:new Date().toISOString()});if(S.log.len
 
 const getVal=key=>Object.prototype.hasOwnProperty.call(S.pending,key)?S.pending[key]:S.a[key];
 
-/* ---------- مدیریت تغییرات پس از تکمیل + دکمه قرمز + Undo چندمرحله‌ای (موارد ۸، ۹، ۱۰) ---------- */
+/* ---------- مدیریت تغییرات پس از تکمیل + دکمه قرمز + Undo چندمرحله‌ای ---------- */
 function updateActionBars(){
   const n=Object.keys(S.pending).length;
   const rw=$('redWrap');
@@ -596,7 +584,6 @@ function setAnswer(key,nextVal,uiRefreshFn){
 $('applyPending').onclick=()=>{
   const y=window.scrollY||0;
   const k=cur();
-  /* ذخیره کپی وضعیت پیش از اعمال تغییر در پشته Undo */
   S.undoStack.push(JSON.parse(JSON.stringify(S.a)));
   Object.entries(S.pending).forEach(([key,val])=>{
     if(val===undefined)delete S.a[key];else S.a[key]=val;
@@ -613,7 +600,6 @@ $('applyPending').onclick=()=>{
   }
 };
 
-/* عدم تغییر: بدون رفتن به بالای صفحه (مورد ۱۰) */
 $('cancelPending').onclick=()=>{
   const y=window.scrollY||0;
   S.pending={};
@@ -621,7 +607,6 @@ $('cancelPending').onclick=()=>{
   render(y);
 };
 
-/* بازگشت به قبل (Undo چندمرحله‌ای تا پیش از اولین اعمال تغییر - مورد ۹) */
 $('undoBtn').onclick=()=>{
   if(!S.undoStack.length)return;
   const y=window.scrollY||0;
@@ -675,18 +660,34 @@ const anchList=c=>'<ol class="anch">'+c.a.map((t,i)=>`<li><b>${fa(STOPS[i])}٪</
 const filled=k=>(FIELDS[k]||[]).filter(x=>{const v=getVal(x);return v!=null&&String(v).trim()!==''}).length;
 const critFilled=ck=>APPS.filter((_,i)=>{const v=getVal(ck+'_'+i);return v!=null&&v!==''}).length;
 
+/* سطوح قابل انتخاب برای هر معیار (در صفحه وزن‌دهی معیارها، کادر اول باز است) */
+const renderCritLevels=(c,nm,isOpen)=>{
+  const v=getVal(nm);
+  const selIdx=(v!=null&&v!==''&&v!=='NA')?STOPS.indexOf(Number(v)):-1;
+  return `<div class="lv-col cr-prev-det">
+    <div class="lv-closed-prev" aria-live="polite"></div>
+    <details class="cdet lv-det"${isOpen?' open':''}>
+      <summary>۵ سطح ارزیابی «${c.n}»</summary>
+      <ol class="split-lv-list ${selIdx>=0?'has-focus':''}">
+        ${c.a.map((t,si)=>`<li data-li="${STOPS[si]}" class="${selIdx===si?'sel':''}"><button type="button" class="lv-opt" data-lvpick="${nm}" data-v="${STOPS[si]}" aria-pressed="${selIdx===si}">${t}</button></li>`).join('')}
+      </ol>
+    </details>
+  </div>`;
+};
 
+/* اولین کادر در هر دو صفحه ارزیابی کاربردها (c1_0 و c4_0) در حالت پیش‌فرض باز است و باقی موارد بسته هستند */
 const renderAppRow=(c,a,ai)=>{
   const nm=c.k+'_'+ai, v=getVal(nm);
   const selIdx=(v!=null&&v!==''&&v!=='NA')?STOPS.indexOf(Number(v)):-1;
   const isNA=(v==='NA');
+  const openFirst=(ai===0&&(c.k==='c1'||c.k==='c4'))?' open':'';
   return `<div class="arow" id="q-${nm}" data-c="${c.k}" data-ai="${ai}" data-nm="${nm}">
     <div class="arow-top">
       <div class="ainfo">${appIconEl(ai)}<div><div class="anm">${fa(ai+1)}. ${a[0]}</div><div class="ad">${a[1]}</div></div></div>
       ${gradientSlider({name:nm,tone:c.b,labels:null,shortLabels:c.short,allowNA:true,val:v})}
     </div>
     <div class="arow-split">
-      <details class="cdet">
+      <details class="cdet"${openFirst}>
         <summary>توضیح و مثال کامل‌تر</summary>
         <div class="split-ex">
           <div class="ex-row"><span class="k">مثال:</span><span>${a[2]}</span></div>
@@ -695,8 +696,8 @@ const renderAppRow=(c,a,ai)=>{
       </details>
       <div class="lv-col">
         <div class="lv-closed-prev" aria-live="polite"></div>
-        <details class="cdet lv-det">
-          <summary>سطوح ارزیابی (۰٪ تا ۱۰۰٪)</summary>
+        <details class="cdet lv-det"${openFirst}>
+          <summary>سطوح ارزیابی</summary>
           <ol class="split-lv-list ${selIdx>=0?'has-focus':''}">
             ${c.a.map((t,si)=>`<li data-li="${STOPS[si]}" class="${selIdx===si?'sel':''}"><button type="button" class="lv-opt" data-lvpick="${nm}" data-v="${STOPS[si]}" aria-pressed="${selIdx===si}">${t}</button></li>`).join('')}
           </ol>
@@ -707,6 +708,7 @@ const renderAppRow=(c,a,ai)=>{
   </div>`;
 };
 
+/* همگام‌سازی انتخاب و هاور سطوح برای هر دو حالت (سطر کاربرد در بخش ارزیابی و سطر معیار در بخش وزن‌دهی) */
 const setRowHover=(row,hoverVal)=>{
   if(!row)return;
   const c=CR.find(x=>x.k===row.dataset.c);
@@ -731,7 +733,6 @@ const setRowHover=(row,hoverVal)=>{
   });
   if(naNote)naNote.classList.toggle('on',showNA);
 
-  /* در حالت بسته بودن کادر سطوح: نمایش توضیح گزینه دقیقاً با همان ظاهر حالت باز، بالای +سطوح ارزیابی */
   if(prevBox&&det){
     det.classList.toggle('hide-sum',!det.open&&isHovering&&!!c);
     if(!det.open&&isHovering&&c){
@@ -755,8 +756,7 @@ const setRowHover=(row,hoverVal)=>{
   }
 };
 
-
-/* نمودار زنده ماتریس چهارناحیه‌ای (فقط در صفحه مرور امتیازها) */
+/* نمودار زنده ماتریس چهارناحیه‌ای (صفحه مرور امتیازها) */
 function renderMatrixCard(){
   const saw=computeSAW();
   const pts=saw.apps.filter(ap=>ap.Apct!=null&&ap.Fpct!=null);
@@ -810,6 +810,8 @@ ${APPS.map((a,ai)=>renderAppRow(c,a,ai)).join('')}
 </div>
 </section>`;
 
+const renderCritWeightItem=(c,isFirst)=>`<div class="q" id="q-w${c.k}" data-c="${c.k}" data-nm="w${c.k}"><span class="ql"><span style="display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--${c.b});width:18px;height:18px">${CR_ICONS[c.k]}</span>${c.n}<span class="qd">${c.d}</span></span>${gradientSlider({name:'w'+c.k,tone:c.b,labels:W_LBLS,shortLabels:W_LBLS,allowNA:false,val:getVal('w'+c.k)})}${renderCritLevels(c,'w'+c.k,isFirst)}</div>`;
+
 const R={
 intro:()=>`<div class="masthead"><span class="kicker"><i></i> پژوهش کارشناسی ارشد · چارچوب تصمیم‌گیری رسانه خبری</span><span class="chip">زمان تقریبی: ۱۵ تا ۲۰ دقیقه</span></div>
 <h1>کدام کاربردهای هوش مصنوعی عاملی برای رسانه شما ارزشمند و قابل اجرا هستند؟</h1>
@@ -823,7 +825,7 @@ intro:()=>`<div class="masthead"><span class="kicker"><i></i> پژوهش کار�
 </ul>
 <div class="thanks-note">پیشاپیش از وقت، دقت و حوصله‌ای که برای تکمیل این پرسشنامه می‌گذارید، صمیمانه سپاسگزارم.</div>`,
 
-p1:()=>`<div class="eyebrow"><span class="chip">بخش ۱ از ۵</span></div><h1>مشخصات حرفه‌ای</h1>
+p1:()=>`<div class="eyebrow"><span class="chip">بخش ۱ از ۴</span></div><h1>مشخصات حرفه‌ای</h1>
 <p class="mut">این اطلاعات فقط برای توصیف ترکیب متخصصان شرکت‌کننده در هر رسانه استفاده می‌شود.</p>
 <div class="card">
 <div class="q" id="q-media"><label class="ql" for="media">نام رسانه محل فعالیت شما</label><input type="text" id="media" data-k="media" value="${esc(getVal('media')||'')}" autocomplete="organization" placeholder="نام خبرگزاری، روزنامه یا رسانه برخط"></div>
@@ -832,17 +834,16 @@ p1:()=>`<div class="eyebrow"><span class="chip">بخش ۱ از ۵</span></div><h
 <div class="q" id="q-field"><span class="ql">حوزه فعالیت اصلی</span>${optSeg('field',FIELD.map((_,i)=>i+1),FIELD)}</div>
 </div>`,
 
-apps:()=>`<div class="eyebrow"><span class="chip">پیش از شروع ارزیابی</span></div><h1>هشت کاربردی که در این پژوهش می‌سنجیم</h1>
-<p class="lead">هر کاربرد بر اساس «نتیجه‌ای که تحویل تحریریه یا مخاطب می‌دهد» تعریف شده، نه نام یک محصول خاص.</p>
-<div class="note-inline">لازم نیست این فهرست را به خاطر بسپارید؛ هنگام امتیازدهی در صفحات بعدی، توضیح، مثال و خروجی هر کاربرد دوباره در جای خود و کنار همان سؤال نمایش داده می‌شود.</div>`+appCards(true),
-
 p2:()=>{
 const raw=getVal('wA_pct');
 const hasVal=(raw!=null&&raw!=='');
 const pA=hasVal?Math.min(90,Math.max(10,Number(raw))):50, pF=100-pA;
-return `<div class="eyebrow"><span class="chip">بخش ۲ از ۵</span></div><h1>جذابیت و امکان‌پذیری هر کدام چقدر در تصمیم شما وزن دارند؟</h1>
-<p class="lead">فرض کنید رسانه شما می‌خواهد برای راه‌اندازی یک کاربرد جدید تصمیم بگیرد و در کل ۱۰۰ امتیاز در دست دارد. با کشیدن نوار زیر (از ۱۰٪ تا ۹۰٪ با گام‌های ۱۰ درصدی)، این ۱۰۰ درصد را میان «ارزش و جذابیت» و «توان اجرای مسئولانه» تقسیم کنید.</p>
+return `<div class="eyebrow"><span class="chip">بخش ۲ از ۴</span></div><h1>وزن‌دهی شاخه‌ها و معیارهای ارزیابی</h1>
+<p class="lead">ابتدا سهم دو شاخه اصلی «جذابیت» و «امکان‌پذیری» را در تصمیم رسانه خود مشخص کنید و سپس در ادامه همین صفحه، اهمیت هر معیار را درون شاخه خودش تعیین نمایید.</p>
+
 <div class="bal-card">
+  <div class="step-kicker"><span class="chip">گام ۱ از ۲</span><b>جذابیت و امکان‌پذیری هر کدام چقدر در تصمیم شما وزن دارند؟</b></div>
+  <p class="sm mut" style="margin:0 0 12px">فرض کنید رسانه شما می‌خواهد برای راه‌اندازی یک کاربرد جدید تصمیم بگیرد و در کل ۱۰۰ امتیاز در دست دارد. با کشیدن نوار زیر، این ۱۰۰ درصد را میان دو شاخه تقسیم کنید.</p>
   <div class="bal-top">
     <div class="bal-box A"><span class="lbl">جذابیت (چقدر به کارمان می‌آید؟)</span><span class="pct" id="pctA">${hasVal?fa(pA)+'٪':'—'}</span></div>
     <div class="bal-box F"><span class="lbl">امکان‌پذیری (چقدر می‌توانیم اجرا کنیم؟)</span><span class="pct" id="pctF">${hasVal?fa(pF)+'٪':'—'}</span></div>
@@ -850,51 +851,64 @@ return `<div class="eyebrow"><span class="chip">بخش ۲ از ۵</span></div><h
   <div class="bal-bar-wrap">
     <div class="bal-bar" aria-hidden="true"><div class="ba" id="barA" style="width:${pA}%;opacity:${hasVal?1:.4}"></div><div class="bf" style="opacity:${hasVal?1:.4}"></div></div>
     <div class="bal-knob" id="balKnob" style="right:${pA}%;opacity:${hasVal?1:.55}"></div>
-    <input id="balRng" type="range" min="0" max="100" step="10" value="${pA}" aria-label="تقسیم ۱۰۰ درصد میان جذابیت و امکان‌پذیری (۱۰٪ تا ۹۰٪)">
+    <input id="balRng" type="range" min="0" max="100" step="10" value="${pA}" aria-label="تقسیم ۱۰۰ درصد میان جذابیت و امکان‌پذیری">
   </div>
   <div class="bal-scale" aria-hidden="true">${[10,20,30,40,50,60,70,80,90].map(v=>`<span style="right:${v}%">${fa(v)}٪</span>`).join('')}</div>
 </div>
-<div class="br-grid">
-  <div class="br A"><h2><span class="chip A">شاخه ۱</span>جذابیت</h2><p class="sm mut" style="margin:4px 0 8px">${BR.A.q}</p>${crList('A')}</div>
-  <div class="br F"><h2><span class="chip F">شاخه ۲</span>امکان‌پذیری</h2><p class="sm mut" style="margin:4px 0 8px">${BR.F.q}</p>${crList('F')}</div>
+
+<div class="step-kicker" style="margin-top:22px"><span class="chip">گام ۲ از ۲</span><h2 style="margin:0;font-size:19px">درون هر شاخه، هر معیار چقدر برایتان مهم است؟</h2></div>
+<p class="sm mut" style="margin:2px 0 10px">با کشیدن نوار یا زدن یکی از درصدها (از ۰٪ بی‌اهمیت تا ۱۰۰٪ بسیار زیاد)، جایگاه هر معیار را مشخص کنید. دو معیار می‌توانند درصد یکسانی بگیرند.</p>
+<div class="card" style="padding:13px 18px;margin:10px 0">
+  <div class="scale"><span>۰٪ ضعیف‌ترین / آماده‌نبودن</span><i></i><span>۱۰۰٪ بهترین / کاملاً آماده</span></div>
+  <p class="sm" style="margin:6px 0 0">در بخش ارزیابی کاربردها نیز <b>۱۰۰٪ همیشه بهترین وضعیت</b> است؛ در «بودجه» یعنی کاملاً در توان مالی رسانه، و در «ریسک و نظارت» یعنی خطر کم یا کاملاً قابل کنترل.</p>
+</div>
+<div class="note-inline B">با زدن علامت <b>+ ۵ سطح ارزیابی</b> زیر هر معیار، توضیحات بیشتر و تعریف سطوح آن نمایش داده می‌شود؛ لازم نیست آن‌ها را به خاطر بسپارید و همین توضیحات در بخش ارزیابی نیز کنار هر سؤال خواهد بود.</div>
+
+<div class="card br-card A">
+  <div class="br-card-hd">
+    <h2><span class="chip A">شاخه ۱</span>جذابیت</h2>
+    <span class="chip A" id="wBadgeA">سهم شاخه: ${hasVal?fa(pA)+'٪':'تعیین نشده'}</span>
+  </div>
+  <p class="sm mut" style="margin:4px 0 6px">${BR.A.q}</p>
+  ${CR.filter(c=>c.b==='A').map((c,idx)=>renderCritWeightItem(c,idx===0)).join('')}
+</div>
+
+<div class="card br-card F">
+  <div class="br-card-hd">
+    <h2><span class="chip F">شاخه ۲</span>امکان‌پذیری</h2>
+    <span class="chip F" id="wBadgeF">سهم شاخه: ${hasVal?fa(pF)+'٪':'تعیین نشده'}</span>
+  </div>
+  <p class="sm mut" style="margin:4px 0 6px">${BR.F.q}</p>
+  ${CR.filter(c=>c.b==='F').map(c=>renderCritWeightItem(c,false)).join('')}
 </div>`},
 
-p3:()=>`<div class="eyebrow"><span class="chip">بخش ۳ از ۵</span></div><h1>درون هر شاخه، هر معیار چقدر برایتان مهم است؟</h1>
-<p class="lead">با کشیدن نوار یا زدن یکی از درصدها (از ۰٪ بی‌اهمیت تا ۱۰۰٪ بسیار زیاد)، جایگاه هر معیار را در تصمیم رسانه خود مشخص کنید. دو معیار می‌توانند درصد یکسانی بگیرند و با زدن دوباره روی درصد انتخاب‌شده، انتخاب لغو می‌شود.</p>
-<div class="whead"><span class="chip A">شاخه جذابیت</span><span class="sm mut">${BR.A.q}</span></div>
-<div class="card A" style="margin-top:8px">${CR.filter(c=>c.b==='A').map(c=>`<div class="q" id="q-w${c.k}"><span class="ql"><span style="display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--A);width:18px;height:18px">${CR_ICONS[c.k]}</span>${c.n}<span class="qd">${c.d}</span></span>${gradientSlider({name:'w'+c.k,tone:'A',labels:W_LBLS,shortLabels:W_LBLS,allowNA:false,val:getVal('w'+c.k)})}</div>`).join('')}</div>
-<div class="whead"><span class="chip F">شاخه امکان‌پذیری</span><span class="sm mut">${BR.F.q}</span></div>
-<div class="card F" style="margin-top:8px">${CR.filter(c=>c.b==='F').map(c=>`<div class="q" id="q-w${c.k}"><span class="ql"><span style="display:inline-flex;vertical-align:middle;margin-left:6px;color:var(--F);width:18px;height:18px">${CR_ICONS[c.k]}</span>${c.n}<span class="qd">${c.d}</span></span>${gradientSlider({name:'w'+c.k,tone:'F',labels:W_LBLS,shortLabels:W_LBLS,allowNA:false,val:getVal('w'+c.k)})}</div>`).join('')}</div>`,
-
-p4:()=>`<div class="eyebrow"><span class="chip">بخش ۴ از ۵ · راهنمای کوتاه</span></div><h1>عملکرد هشت کاربرد در هر معیار</h1>
-<p class="lead">در دو صفحه بعدی، همه معیارها در دو بخش <b>جذابیت</b> (۳ معیار) و <b>امکان‌پذیری</b> (۴ معیار) پیش روی شما قرار می‌گیرند.</p>
-<div class="card">
-<div class="scale"><span>۰٪ ضعیف‌ترین / آماده‌نبودن</span><i></i><span>۱۰۰٪ بهترین / کاملاً آماده</span></div>
-<p style="margin:10px 0 0">در همه معیارها <b>۱۰۰٪ بهترین وضعیت</b> است؛ در «بودجه» یعنی کاملاً در توان مالی رسانه، و در «ریسک و نظارت» یعنی خطر کم یا کاملاً قابل کنترل.</p>
-</div>
-<h2 style="margin-top:20px;font-size:17.5px">نگاه سریع به هفت معیار</h2><p class="sm mut">برای پیش‌نمایش سطوح هر معیار می‌توانید روی نام آن بزنید؛ همین توضیحات در بخش بعد هم کنار هر سؤال خواهد بود.</p>
-<div class="guide">${CR.map(c=>`<details class="${c.b}"><summary><span class="chip ${c.b}">${BR[c.b].n}</span>${c.n}</summary><p class="sm mut" style="margin:8px 0 4px">${c.d}</p>${anchList(c)}</details>`).join('')}</div>`,
+apps:()=>`<div class="eyebrow"><span class="chip">بخش ۳ از ۴ · آشنایی با کاربردها</span></div><h1>هشت کاربردی که در این پژوهش می‌سنجیم</h1>
+<p class="lead">هر کاربرد بر اساس «نتیجه‌ای که تحویل تحریریه یا مخاطب می‌دهد» تعریف شده، نه نام یک محصول خاص.</p>
+<div class="note-inline">لازم نیست این فهرست را به خاطر بسپارید؛ هنگام امتیازدهی در صفحات بعدی، توضیح، مثال و خروجی هر کاربرد دوباره در جای خود و کنار همان سؤال نمایش داده می‌شود.</div>`+appCards(true),
 
 bA:()=>{
   const cs=CR.filter(c=>c.b==='A');
   return `<div class="branch-banner A">
-    <div class="eyebrow"><span class="chip A">شاخه جذابیت</span><span class="chip">بخش ۴ از ۵ · صفحه ۱ از ۲</span></div>
+    <div class="eyebrow"><span class="chip A">شاخه جذابیت</span><span class="chip">بخش ۳ از ۴ · ارزیابی جذابیت</span></div>
     <h1>ارزیابی جذابیت کاربردها (۳ معیار)</h1>
     <p class="sm mut" style="margin:0">در این صفحه هر ۸ کاربرد را در سه معیار جذابیت (ارزش حرفه‌ای، صرفه‌جویی زمانی و تناسب راهبردی) بسنجید.</p>
   </div>
   <div class="sticky-subnav"><div class="dots" aria-label="پرش سریع به معیارهای جذابیت">${cs.map(c=>`<a href="#q-sec-${c.k}" class="${critFilled(c.k)===8?'full':''}" data-pill="${c.k}">${c.s} <span style="opacity:.75">(${fa(critFilled(c.k))}/${fa(8)})</span></a>`).join('')}</div></div>
-  <div class="note-inline F">اگر درباره زیرساخت فنی، بودجه یا هر معیار دیگری برای یک کاربرد اطلاع دقیقی ندارید، زدن گزینه <b>«اطلاع ندارم»</b> کاملاً طبیعی و ارزشمند است.</div>
+  <div class="note-inline F">اگر درباره زیرساخت فنی، بودجه یا هر معیار دیگری برای یک کاربرد اطلاع دقیقی ندارید، انتخاب گزینه <b>«اطلاع ندارم»</b> کاملاً طبیعی و ارزشمند است.</div>
+  <div class="note-inline B">با زدن دو علامت <b>+ توضیح و مثال کامل‌تر</b> و <b>+ سطوح ارزیابی</b> زیر هر کاربرد، اطلاعات بیشتری نمایش داده می‌شود.</div>
   ${cs.map(c=>renderCritBlock(c,CR.indexOf(c))).join('')}`;
 },
 
 bF:()=>{
   const cs=CR.filter(c=>c.b==='F');
   return `<div class="branch-banner F">
-    <div class="eyebrow"><span class="chip F">شاخه امکان‌پذیری</span><span class="chip">بخش ۴ از ۵ · صفحه ۲ از ۲</span></div>
+    <div class="eyebrow"><span class="chip F">شاخه امکان‌پذیری</span><span class="chip">بخش ۳ از ۴ · ارزیابی امکان‌پذیری</span></div>
     <h1>ارزیابی امکان‌پذیری کاربردها (۴ معیار)</h1>
     <p class="sm mut" style="margin:0">در این صفحه هر ۸ کاربرد را در چهار معیار امکان‌پذیری (فناوری، آمادگی تیم، بودجه و ریسک و نظارت) بسنجید.</p>
   </div>
   <div class="sticky-subnav"><div class="dots" aria-label="پرش سریع به معیارهای امکان‌پذیری">${cs.map(c=>`<a href="#q-sec-${c.k}" class="${critFilled(c.k)===8?'full':''}" data-pill="${c.k}">${c.s} <span style="opacity:.75">(${fa(critFilled(c.k))}/${fa(8)})</span></a>`).join('')}</div></div>
+  <div class="note-inline F">اگر درباره زیرساخت فنی، بودجه یا هر معیار دیگری برای یک کاربرد اطلاع دقیقی ندارید، انتخاب گزینه <b>«اطلاع ندارم»</b> کاملاً طبیعی و ارزشمند است.</div>
+  <div class="note-inline B">با زدن دو علامت <b>+ توضیح و مثال کامل‌تر</b> و <b>+ سطوح ارزیابی</b> زیر هر کاربرد، اطلاعات بیشتری نمایش داده می‌شود.</div>
   ${cs.map(c=>renderCritBlock(c,CR.indexOf(c))).join('')}`;
 },
 
@@ -909,15 +923,15 @@ else if(v!=null&&v!==''){
 }else{cell=`<td class="e"><button type="button" data-goc="${c.k}" data-app="${i}" title="${c.n}: بی‌پاسخ">–</button></td>`}
 return (ci===3?'<td class="gap" aria-hidden="true"></td>':'')+cell
 }).join('')+'</tr>';
-return `<div class="eyebrow"><span class="chip">بخش ۴ از ۵ · مرور امتیازها</span></div><h1>همه امتیازهای شما در یک نگاه</h1>
+return `<div class="eyebrow"><span class="chip">بخش ۳ از ۴ · مرور امتیازها</span></div><h1>همه امتیازهای شما در یک نگاه</h1>
 <p class="lead">جدول زیر همه انتخاب‌های شما را کنار هم نشان می‌دهد. اگر خواستید امتیازی را اصلاح کنید، کافی است روی همان خانه یا نام معیار بزنید.</p>
 <div class="card" style="padding:12px 10px;overflow-x:auto"><table class="hm"><thead><tr><th class="rn">کاربرد</th>${CR.map((c,ci)=>(ci===3?'<th class="gap"></th>':'')+`<th class="${c.b}" scope="col"><button type="button" data-goc="${c.k}" title="رفتن به ابتدای بخش ${c.n}">${c.s}</button></th>`).join('')}</tr></thead><tbody>${APPS.map((_,i)=>row(i)).join('')}</tbody></table>
 <p class="sm mut" style="margin:6px 8px 0">سه ستون اول جذابیت و چهار ستون بعد امکان‌پذیری است. خانه «نامشخص» همان گزینه «اطلاع ندارم» و خط‌چین یعنی بی‌پاسخ.</p></div>
 ${renderMatrixCard()}`},
 
-end:()=>`<div class="end-top"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h1 style="margin:0 0 4px">نتیجه نهایی و گزارش خروجی</h1><p class="mut" style="margin:0">از وقت و دقتی که گذاشتید سپاسگزارم. گزارش کامل، زمان‌بندی و فایل خروجی پاسخ‌ها در ادامه آماده است.</p></div></div>`+buildReportHtml(false),
+end:()=>`<div class="end-top"><div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><h1 style="margin:0 0 4px">نتیجه نهایی و گزارش خروجی</h1><p class="mut" style="margin:0">از وقت و دقتی که گذاشتید سپاسگزارم. خلاصه محاسبات و زمان‌بندی پاسخ‌گویی در ادامه آماده است.</p></div></div>`+buildReportHtml(false),
 
-p5:()=>`<div class="eyebrow"><span class="chip">بخش ۵ از ۵ · نظرخواهی</span></div><h1>این پرسشنامه به نظرتان چطور بود؟</h1>
+p5:()=>`<div class="eyebrow"><span class="chip">بخش ۴ از ۴ · نظرخواهی</span></div><h1>این پرسشنامه به نظرتان چطور بود؟</h1>
 <div class="card">`+
 TAX.map(t=>`<div class="q" id="q-${t[0]}"><span class="ql">${t[2]}<span class="qd">${t[1]}</span></span>${gradientSlider({name:t[0],tone:'N',labels:T_LBLS,shortLabels:T_LBLS,allowNA:false,val:getVal(t[0]),emptyLabel:'نظری ندارم'})}
 ${t[0]==='t2'?`<label class="ql" for="miss" style="margin-top:14px;font-weight:500">اگر کاربرد مهمی در خبر هست که اینجا از قلم افتاده، بنویسید <span class="qd">اختیاری</span></label><textarea id="miss" data-k="miss">${esc(getVal('miss')||'')}</textarea>`:''}</div>`).join('')+
@@ -931,22 +945,29 @@ ${t[0]==='t2'?`<label class="ql" for="miss" style="margin-top:14px;font-weight:5
     <h2 style="margin:0;font-size:18px">ثبت نهایی و ارسال پرسشنامه</h2>
     <span class="sync-pill" id="syncPill">${S.lastSyncAt?'<i></i> آخرین ذخیره آنلاین: '+S.lastSyncAt:''}</span>
   </div>
-  <p class="sm mut" style="margin:0">${SUBMIT_URL?'با زدن دکمه زیر، پاسخ‌های شما بلافاصله در سامانه پژوهش ثبت می‌شود. در صورت قطعی یا اختلال اینترنت، گزینه دانلود فایل پشتیبان در همین بخش فعال خواهد شد.':'با زدن دکمه زیر، پاسخ‌های شما برای ارسال به پژوهشگر آماده می‌شود.'}</p>
-  ${unanswered().length?`<p class="sm mut" style="margin:6px 0 0">یادآوری: <b>${fa(unanswered().length)}</b> مورد از کل پرسشنامه بدون پاسخ است (در صورت تمایل می‌توانید همین حالا ارسال کنید یا پیش از ارسال آن‌ها را ویرایش نمایید).</p>`:''}
+  <p class="sm mut" style="margin:0">${SUBMIT_URL?'با زدن دکمه زیر، پاسخ‌های شما بلافاصله در سامانه پژوهش ثبت و به پژوهشگر ارسال می‌شود.':'با زدن دکمه زیر، پاسخ‌های شما برای ارسال به پژوهشگر آماده می‌شود.'}</p>
+  <div id="unansWarn" class="unans-warn" hidden></div>
   <div class="sub-acts">
     <button class="btn send" id="btnSubmitFinal" type="button">${S.submitted?'به‌روزرسانی و ارسال مجدد پاسخ‌ها':'پایان و ارسال نهایی پرسشنامه'}</button>
   </div>
   <div class="sub-msg ${S.submitted?'on ok':''}" id="subMsg" role="status" aria-live="polite">${S.submitted?`پاسخ‌های شما با موفقیت ثبت و ارسال شد. سپاسگزارم. کد پیگیری: <b class="t">${esc(S.sid)}</b>`:''}</div>
   <div class="sub-fb" id="subFb">
-    <p class="sm mut" style="margin:0 0 8px">می‌توانید فایل پاسخ‌ها را دانلود کنید یا کد آن را کپی کرده و در پیام‌رسان یا ایمیل برای پژوهشگر بفرستید:</p>
+    <p class="sm mut" style="margin:0 0 8px">در صورت اختلال اینترنت، می‌توانید دوباره تلاش کنید یا از کادر «خروجی فایل پاسخ‌ها» در پایین برای دانلود و ارسال دستی استفاده نمایید:</p>
     <div class="row" style="margin:0">
       <button class="btn smbtn" id="fbRetry" type="button">تلاش مجدد ارسال آنلاین</button>
-      <button class="btn pri smbtn" id="fbDlCsv" type="button">دانلود فایل جدول پاسخ‌ها (CSV)</button>
-      <button class="btn smbtn" id="fbDlJson" type="button">دانلود فایل کامل (JSON)</button>
-      <button class="btn smbtn" id="fbCopy" type="button">کپی کد پاسخ‌ها</button>
-      <span class="sm mut" id="fbNote"></span>
     </div>
   </div>
+</div>
+<div class="card" id="p5ExportCard">
+  <h2 style="font-size:17px;margin-bottom:4px">خروجی فایل پاسخ‌ها (CSV و JSON)</h2>
+  <p class="sm mut" style="margin:0 0 10px">در صورت نیاز به نسخه پشتیبان شخصی یا ارسال دستی، می‌توانید فایل تحلیلی پاسخ‌های خود را دانلود یا کپی کنید.</p>
+  <div class="row" style="margin-top:6px">
+    <button class="btn pri" id="p5-dlc" type="button">دانلود CSV تحلیلی (افقی)</button>
+    <button class="btn" id="p5-dlj" type="button">دانلود JSON کامل</button>
+    <button class="btn" id="p5-cp" type="button">کپی JSON</button>
+    <span id="p5-cpm" class="mut sm"></span>
+  </div>
+  <pre id="p5-out"></pre>
 </div>`
 };
 
@@ -958,6 +979,21 @@ const sec=ms=>Math.round((ms||0)/1000);
 const mmss=ms=>{const s=sec(ms);return '<span class="t">'+fa(Math.floor(s/60))+':'+fa(String(s%60).padStart(2,'0'))+'</span>'};
 const rows=()=>STEPS.filter(k=>k!=='end').map(k=>({k,name:STEP_TITLE[k],part:PART[k]||0,ms:S.t[k]||0,hid:S.hid[k]||0,chg:S.chg[k]||0,vis:S.visits[k]||0}));
 const unanswered=()=>ALLFIELDS.filter(x=>S.a[x]==null||String(S.a[x]).trim()==='');
+const unansweredLive=()=>ALLFIELDS.filter(x=>{const v=getVal(x);return v==null||String(v).trim()===''});
+
+function updateUnansWarning(){
+  const box=$('unansWarn');
+  if(!box)return;
+  const miss=unansweredLive();
+  if(!miss.length){box.hidden=true;box.innerHTML='';return}
+  const byPage=[];
+  Object.entries(FIELDS).forEach(([pk,arr])=>{
+    const cnt=arr.filter(x=>{const v=getVal(x);return v==null||String(v).trim()===''}).length;
+    if(cnt>0)byPage.push(`${STEP_TITLE[pk]} (${fa(cnt)} مورد)`);
+  });
+  box.hidden=false;
+  box.innerHTML=`یادآوری: <b>${fa(miss.length)}</b> مورد هنوز بدون پاسخ است: ${byPage.join('، ')} — در صورت تمایل می‌توانید همین حالا ارسال کنید یا پیش از ارسال آن‌ها را تکمیل نمایید.`;
+}
 
 function computeSAW(){
   const pA=numOrNull(S.a.wA_pct);
@@ -1031,7 +1067,7 @@ function payload(overrideStatus){
   const rs=rows(), saw=computeSAW();
   const st=overrideStatus||(S.submitted?'submitted':'draft');
   return {
-    questionnaire:'thesis-v39-final',
+    questionnaire:'thesis-v41-4parts',
     session_id:S.sid,
     status:st,
     scale_mapping:{branch_weights:'10-90 pct split (step 10)',criterion_weights:'0/25/50/75/100 pct -> 0..4 proportional weight',performance_and_taxonomy:'0/25/50/75/100 pct -> 1..5 exact affine (x = 1 + p/25)'},
@@ -1047,7 +1083,7 @@ function payload(overrideStatus){
       panel_experience_under_3y_editorial_or_tech:saw.expWarning
     },
     saw_individual:{WA:saw.WA,WF:saw.WF,w:saw.w,applications:saw.apps},
-    parts:[1,2,3,4,5].map(p=>({part:p,name:PARTN[p-1],active_seconds:sec(rs.filter(r=>r.part===p).reduce((s,r)=>s+r.ms,0))})),
+    parts:PART_IDS.map(p=>({part:p,name:PARTN[p-1],active_seconds:sec(rs.filter(r=>r.part===p).reduce((s,r)=>s+r.ms,0))})),
     pages:rs.map(r=>({page:r.k,name:r.name,active_seconds:sec(r.ms),hidden_seconds:sec(r.hid),answer_changes:r.chg,visits:r.vis})),
     unanswered:unanswered(),
     navigation:S.log,
@@ -1090,7 +1126,7 @@ function dl(name,text,type){const b=new Blob([text],{type});const a=document.cre
 
 function buildReportHtml(isModal){
   const rs=rows(),tot=rs.reduce((s,r)=>s+r.ms,0),hid=rs.reduce((s,r)=>s+r.hid,0),mx=Math.max(...rs.map(r=>r.ms),1),un=unanswered(),saw=computeSAW();
-  const partRows=[1,2,3,4,5].map(p=>{
+  const partRows=PART_IDS.map(p=>{
     const pr=rs.filter(r=>r.part===p),ms=pr.reduce((s,r)=>s+r.ms,0);
     return `<div class="tr pt"><span>${fa(p)}. ${PARTN[p-1]}</span><span class="b"><i style="width:${(ms/Math.max(tot,1)*100).toFixed(1)}%"></i></span><span class="v">${mmss(ms)}</span><span class="v">${fa(Math.round(ms/Math.max(tot,1)*100))}٪</span><span></span></div>`+
     pr.map(r=>`<div class="tr"><span>${r.name}</span><span class="b"><i style="width:${(r.ms/mx*100).toFixed(1)}%"></i></span><span class="v">${mmss(r.ms)}</span><span class="v">${fa(r.chg)}</span><span class="v">${fa(r.vis)}</span></div>`).join('')
@@ -1118,29 +1154,41 @@ function buildReportHtml(isModal){
     <table class="stbl"><thead><tr><th>کاربرد</th><th class="numc">جذابیت (A)</th><th class="numc">امکان‌پذیری (F)</th><th class="numc">نمره کل (S)</th><th class="numc">رتبه</th><th>ناحیه ماتریس (مرز ۵۰٪ / ۳)</th></tr></thead><tbody>${sawRows}</tbody></table>
   </div>
   <div style="margin:18px 0"><div class="tr h"><span>بخش و صفحه</span><span></span><span class="v">زمان</span><span class="v">تغییر</span><span class="v">بازدید</span></div>${partRows}</div>
-  <div class="row">
+  ${isModal?`<div class="row">
     <button class="btn pri" id="${pfx}dlc" type="button">دانلود CSV تحلیلی (افقی)</button>
     <button class="btn" id="${pfx}dlj" type="button">دانلود JSON کامل</button>
     <button class="btn" id="${pfx}cp" type="button">کپی JSON</button>
     <span id="${pfx}cpm" class="mut sm"></span>
   </div>
-  <pre id="${pfx}out"></pre>`;
+  <pre id="${pfx}out"></pre>`:''}`;
+}
+
+function bindExportBlock(pfx){
+  const outEl=$(pfx+'out');
+  if(!outEl)return;
+  const refreshJson=()=>JSON.stringify(payload(),null,1);
+  outEl.textContent=refreshJson();
+  const dlc=$(pfx+'dlc'), dlj=$(pfx+'dlj'), cp=$(pfx+'cp'), cpm=$(pfx+'cpm');
+  if(dlc)dlc.onclick=()=>dl('questionnaire_v41_4parts_wide.csv',wideCsv(),'text/csv;charset=utf-8');
+  if(dlj)dlj.onclick=()=>dl('questionnaire_v41_4parts_full.json',refreshJson(),'application/json');
+  if(cp)cp.onclick=()=>{
+    const j=refreshJson();
+    outEl.textContent=j;
+    (navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(
+      ()=>{if(cpm)cpm.textContent='کپی شد.'},
+      ()=>{const r=document.createRange();r.selectNodeContents(outEl);const s=getSelection();s.removeAllRanges();s.addRange(r);if(cpm)cpm.textContent='متن انتخاب شد؛ Ctrl+C را بزنید.'}
+    );
+  };
 }
 
 function bindReportActions(isModal){
-  const pfx=isModal?'m-':'e-';
-  const j=JSON.stringify(payload(),null,1);
-  $(pfx+'out').textContent=j;
-  $(pfx+'dlc').onclick=()=>dl('questionnaire_v39_wide.csv',wideCsv(),'text/csv;charset=utf-8');
-  $(pfx+'dlj').onclick=()=>dl('questionnaire_v39_full.json',j,'application/json');
-  $(pfx+'cp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(()=>$(pfx+'cpm').textContent='کپی شد.',()=>{const r=document.createRange();r.selectNodeContents($(pfx+'out'));const s=getSelection();s.removeAllRanges();s.addRange(r);$(pfx+'cpm').textContent='متن انتخاب شد؛ Ctrl+C را بزنید.'})};
   if(isModal){
+    bindExportBlock('m-');
     $('rclose').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('rep').classList.remove('on')};
   }
 }
 
-
-/* ---------- موتور ارسال ترکیبی (ارسال فوری آنلاین + ذخیره خودکار پیش‌نویس + پشتیبان آفلاین) ---------- */
+/* ---------- موتور ارسال ترکیبی (بدون ایمیل تکراری؛ ارسال ایمیل فقط روی کلیک دکمه نهایی) ---------- */
 function syncTextareasFromDom(){
   ['miss','cm','media'].forEach(k=>{
     const el=$(k);
@@ -1224,12 +1272,12 @@ async function postOnce(bodyJson,timeoutMs){
 async function sendToSheet(mode){
   if(!SUBMIT_URL)return {ok:false,reason:'no_url'};
   if(mode==='draft'&&syncInFlight)return {ok:false,reason:'busy'};
-  const finalStatus=(mode==='submitted'||S.submitted)?'submitted':'draft';
-  const bodyJson=JSON.stringify(csvRowObject(finalStatus));
+  /* ارسال ایمیل فقط و فقط با کلیک روی دکمه نهایی (mode==='submitted') رخ می‌دهد */
+  const sendStatus=(mode==='submitted')?'submitted':'draft';
+  const bodyJson=JSON.stringify(csvRowObject(sendStatus));
   if(mode==='draft')syncInFlight=true;
   try{
     let res=await postOnce(bodyJson,15000);
-    /* در ارسال نهایی، در صورت خطای گذرا یک بار به‌طور خودکار مجدداً تلاش می‌شود */
     if(!res.ok&&mode==='submitted'){
       await new Promise(r=>setTimeout(r,1200));
       res=await postOnce(bodyJson,15000);
@@ -1247,26 +1295,28 @@ async function sendToSheet(mode){
   }
 }
 
+/* ذخیره خودکار پیش‌نویس فقط پیش از ارسال نهایی انجام می‌شود و هرگز ایمیل تکراری نمی‌فرستد */
 function autoSyncDraft(){
-  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.start)return;
+  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.start||S.submitted)return;
   if(Object.keys(S.a).length===0)return;
-  sendToSheet(S.submitted?'submitted':'draft');
+  sendToSheet('draft');
 }
 
 function beaconDraftOnExit(){
-  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.start||Object.keys(S.a).length===0)return;
+  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.start||S.submitted||Object.keys(S.a).length===0)return;
   try{
     syncTextareasFromDom();
-    const blob=new Blob([JSON.stringify(csvRowObject(S.submitted?'submitted':'draft'))],{type:'text/plain;charset=utf-8'});
+    const blob=new Blob([JSON.stringify(csvRowObject('draft'))],{type:'text/plain;charset=utf-8'});
     if(navigator.sendBeacon)navigator.sendBeacon(SUBMIT_URL,blob);
   }catch(_){}
 }
 
 function bindSubmitCard(){
+  bindExportBlock('p5-');
+  updateUnansWarning();
   const btn=$('btnSubmitFinal'), msg=$('subMsg'), fb=$('subFb'), card=$('subCard');
   if(!btn)return;
   const doFinalSubmit=async()=>{
-    /* ثبت فوری متن‌های تایپ‌شده در صفحه فعلی و اعمال تغییرات معلق */
     syncTextareasFromDom();
     if(Object.keys(S.pending).length>0){
       S.undoStack.push(JSON.parse(JSON.stringify(S.a)));
@@ -1281,11 +1331,13 @@ function bindSubmitCard(){
     S.p5Initialized=true;
     if(!S.firstAnswers)S.firstAnswers=JSON.parse(JSON.stringify(S.a));
     save();
+    updateUnansWarning();
+    const p5o=$('p5-out');if(p5o)p5o.textContent=JSON.stringify(payload('submitted'),null,1);
 
     if(!SUBMIT_URL){
       card.className='sub-card err';
       msg.className='sub-msg on warn';
-      msg.innerHTML='نشانی ثبت آنلاین در فایل تنظیم نشده است. می‌توانید فایل پاسخ‌ها را با دکمه‌های زیر دانلود یا کپی کرده و برای پژوهشگر ارسال کنید.';
+      msg.innerHTML='نشانی ثبت آنلاین در فایل تنظیم نشده است. می‌توانید فایل پاسخ‌ها را از کادر زیر دانلود یا کپی کرده و برای پژوهشگر ارسال کنید.';
       fb.classList.add('on');
       const rty=$('fbRetry');if(rty)rty.hidden=true;
       return;
@@ -1305,27 +1357,18 @@ function bindSubmitCard(){
       msg.className='sub-msg on ok';
       msg.innerHTML=`پاسخ‌های شما با موفقیت ثبت و ارسال شد. صمیمانه سپاسگزارم. کد پیگیری: <b class="t">${esc(S.sid)}</b>`;
       fb.classList.remove('on');
+      if(p5o)p5o.textContent=JSON.stringify(payload(),null,1);
     }else{
       card.className='sub-card err';
       btn.textContent='پایان و ارسال نهایی پرسشنامه';
       msg.className='sub-msg on warn';
-      msg.innerHTML='ارسال آنلاین با خطای اتصال مواجه شد؛ اما تمامی پاسخ‌های شما در مرورگر محفوظ است. می‌توانید دوباره تلاش کنید یا فایل پشتیبان را دانلود نمایید.';
+      msg.innerHTML='ارسال آنلاین با خطای اتصال مواجه شد؛ اما تمامی پاسخ‌های شما در مرورگر محفوظ است. می‌توانید دوباره تلاش کنید یا فایل پاسخ‌ها را از کادر زیر دانلود نمایید.';
       fb.classList.add('on');
       const rty=$('fbRetry');if(rty)rty.hidden=false;
     }
   };
   btn.onclick=doFinalSubmit;
   const rty=$('fbRetry');if(rty)rty.onclick=doFinalSubmit;
-  const slug=()=>((S.a.media||'expert').trim().replace(/[^\u0600-\u06FFa-zA-Z0-9_-]+/g,'_')||'expert')+'_'+S.sid;
-  const dlCsvBtn=$('fbDlCsv');if(dlCsvBtn)dlCsvBtn.onclick=()=>dl('response_'+slug()+'.csv',wideCsv(),'text/csv;charset=utf-8');
-  const dlJsonBtn=$('fbDlJson');if(dlJsonBtn)dlJsonBtn.onclick=()=>dl('response_'+slug()+'.json',JSON.stringify(payload(),null,1),'application/json');
-  const cpBtn=$('fbCopy');if(cpBtn)cpBtn.onclick=()=>{
-    const j=JSON.stringify(payload());
-    (navigator.clipboard?navigator.clipboard.writeText(j):Promise.reject()).then(
-      ()=>{$('fbNote').textContent='کد پاسخ‌ها کپی شد؛ می‌توانید در پیام‌رسان یا ایمیل ارسال کنید.'},
-      ()=>{$('fbNote').textContent='لطفاً از دکمه دانلود فایل پاسخ‌ها استفاده کنید.'}
-    );
-  };
 }
 
 /* ---------- به‌روزرسانی بصری اسلایدر و دکمه‌ها ---------- */
@@ -1366,16 +1409,18 @@ function paintGsl(box,rawVal){
   const naBtn=box.querySelector('.na-btn');
   if(naBtn){naBtn.classList.toggle('on',isNA);naBtn.setAttribute('aria-pressed',String(isNA))}
 
-  const row=box.closest('.arow');
+  const row=box.closest('.arow, .q[data-c]');
   if(row){
     setRowHover(row,undefined);
-    const ck=row.dataset.c;
-    const cnt=$('cnt-'+ck);
-    if(cnt)cnt.textContent=fa(critFilled(ck))+' از '+fa(8);
-    const pill=m.querySelector('[data-pill="'+ck+'"]');
-    if(pill){
-      pill.classList.toggle('full',critFilled(ck)===8);
-      const sp=pill.querySelector('span');if(sp)sp.textContent='('+fa(critFilled(ck))+'/'+fa(8)+')';
+    if(row.classList.contains('arow')){
+      const ck=row.dataset.c;
+      const cnt=$('cnt-'+ck);
+      if(cnt)cnt.textContent=fa(critFilled(ck))+' از '+fa(8);
+      const pill=m.querySelector('[data-pill="'+ck+'"]');
+      if(pill){
+        pill.classList.toggle('full',critFilled(ck)===8);
+        const sp=pill.querySelector('span');if(sp)sp.textContent='('+fa(critFilled(ck))+'/'+fa(8)+')';
+      }
     }
   }
 }
@@ -1386,6 +1431,9 @@ function paintBal(rawVal){
   const elA=$('pctA'),elF=$('pctF'),barA=$('barA'),knob=$('balKnob'),rng=$('balRng');
   if(elA)elA.textContent=hasVal?(fa(pA)+'٪'):'—';
   if(elF)elF.textContent=hasVal?(fa(100-pA)+'٪'):'—';
+  const wbA=$('wBadgeA'),wbF=$('wBadgeF');
+  if(wbA)wbA.textContent='سهم شاخه: '+(hasVal?(fa(pA)+'٪'):'تعیین نشده');
+  if(wbF)wbF.textContent='سهم شاخه: '+(hasVal?(fa(100-pA)+'٪'):'تعیین نشده');
   if(barA){barA.style.width=pA+'%';barA.style.opacity=hasVal?1:.4;if(barA.nextElementSibling)barA.nextElementSibling.style.opacity=hasVal?1:.4}
   if(knob){knob.style.right=pA+'%';knob.style.opacity=hasVal?1:.55}
   if(rng)rng.value=pA;
@@ -1399,8 +1447,8 @@ function paintOptGroup(name,val){
   });
 }
 
-/* ---------- رویدادهای فرم (پشتیبانی کامل از Unselect + هاور روی اسلایدر و دکمه‌ها) ---------- */
-m.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('lv-det')){const r=e.target.closest('.arow');if(r)setRowHover(r,undefined)}},true);
+/* ---------- رویدادهای فرم ---------- */
+m.addEventListener('toggle',e=>{if(e.target.classList&&e.target.classList.contains('lv-det')){const r=e.target.closest('.arow, .q[data-c]');if(r)setRowHover(r,undefined)}},true);
 m.addEventListener('click',e=>{
   const opt=e.target.closest('[data-opt]');
   if(opt){
@@ -1418,7 +1466,7 @@ m.addEventListener('click',e=>{
   }
   const lvpick=e.target.closest('[data-lvpick]');
   if(lvpick){
-    const row=lvpick.closest('.arow');
+    const row=lvpick.closest('.arow, .q[data-c]');
     const box=row?row.querySelector('.gsl'):null;
     if(box){
       const name=box.dataset.gsl, v=String(lvpick.dataset.v);
@@ -1448,7 +1496,7 @@ m.addEventListener('input',e=>{
   if(t.dataset.rng){
     const box=t.closest('.gsl'), st=STOPS[Number(t.value)];
     paintGsl(box,st);
-    const row=box.closest('.arow');
+    const row=box.closest('.arow, .q[data-c]');
     if(row)setRowHover(row,st);
     return;
   }
@@ -1480,7 +1528,6 @@ m.addEventListener('change',e=>{
   }
 });
 
-/* محاسبه درصد زیر نشانگر موس روی خود نوار اسلایدر (RTL: راست=۰٪، چپ=۱۰۰٪) */
 function sliderStopFromMouse(e,wrap){
   const r=wrap.getBoundingClientRect();
   if(!r.width)return null;
@@ -1489,38 +1536,38 @@ function sliderStopFromMouse(e,wrap){
 }
 
 m.addEventListener('mousemove',e=>{
-  const tw=e.target.closest('.arow .gsl-track-wrap');
+  const tw=e.target.closest('.arow .gsl-track-wrap, .q[data-c] .gsl-track-wrap');
   if(tw){
     const st=sliderStopFromMouse(e,tw);
-    if(st!=null)setRowHover(tw.closest('.arow'),st);
+    if(st!=null)setRowHover(tw.closest('.arow, .q[data-c]'),st);
   }
 });
 m.addEventListener('mouseover',e=>{
-  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt');
-  if(b){setRowHover(b.closest('.arow'),b.dataset.v);return}
-  const tw=e.target.closest('.arow .gsl-track-wrap');
+  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .q[data-c] .gsl-tick, .q[data-c] .lv-opt');
+  if(b){setRowHover(b.closest('.arow, .q[data-c]'),b.dataset.v);return}
+  const tw=e.target.closest('.arow .gsl-track-wrap, .q[data-c] .gsl-track-wrap');
   if(tw){
     const st=sliderStopFromMouse(e,tw);
-    if(st!=null)setRowHover(tw.closest('.arow'),st);
+    if(st!=null)setRowHover(tw.closest('.arow, .q[data-c]'),st);
   }
 });
 m.addEventListener('mouseout',e=>{
-  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .arow .gsl-track-wrap');
-  if(b&&!b.contains(e.relatedTarget))setRowHover(b.closest('.arow'),undefined);
+  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .arow .gsl-track-wrap, .q[data-c] .gsl-tick, .q[data-c] .lv-opt, .q[data-c] .gsl-track-wrap');
+  if(b&&!b.contains(e.relatedTarget))setRowHover(b.closest('.arow, .q[data-c]'),undefined);
 });
 m.addEventListener('focusin',e=>{
-  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt');
-  if(b)setRowHover(b.closest('.arow'),b.dataset.v);
+  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .q[data-c] .gsl-tick, .q[data-c] .lv-opt');
+  if(b)setRowHover(b.closest('.arow, .q[data-c]'),b.dataset.v);
 });
 m.addEventListener('focusout',e=>{
-  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt');
-  if(b&&!b.contains(e.relatedTarget))setRowHover(b.closest('.arow'),undefined);
+  const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .q[data-c] .gsl-tick, .q[data-c] .lv-opt');
+  if(b&&!b.contains(e.relatedTarget))setRowHover(b.closest('.arow, .q[data-c]'),undefined);
 });
 
-/* ---------- اسلایدر ممتد بالای صفحه با ناحیه‌های نامرئی و پیش‌نمایش روی موس (مورد ۳) ---------- */
+/* ---------- اسلایدر ممتد بالای صفحه با ناحیه‌های نامرئی ---------- */
 function renderParts(){
   const k=cur(), curIdx=S.step, curPart=PART[k]||1;
-  $('parts').innerHTML=[1,2,3,4,5].map(pi=>{
+  $('parts').innerHTML=PART_IDS.map(pi=>{
     const segs=PART_STEPS[pi];
     const firstIdx=STEPS.indexOf(segs[0]);
     const lastIdx=STEPS.indexOf(segs[segs.length-1]);
@@ -1589,7 +1636,6 @@ $('parts').addEventListener('click',e=>{
   go(STEPS.indexOf(sk));
 });
 
-/* دکمه real-time گزارش نهایی */
 $('toggleReport').onclick=()=>{
   if(cur()==='end'){
     const backStep=(S.reportRet!=null&&S.reportRet!==STEPS.indexOf('end'))?S.reportRet:Math.max(0,S.step-1);
@@ -1606,7 +1652,7 @@ $('toggleReport').onclick=()=>{
 
 $('goIntro').onclick=()=>{S.ret=null;S.reportRet=null;S.focusTarget=null;go(0)};
 
-/* ---------- ناوبری پایین صفحه و رندر (مورد ۷: دو دکمه ویرایش و شروع دوباره در صفحه آخر) ---------- */
+/* ---------- ناوبری پایین صفحه و رندر ---------- */
 let resetArmed=0;
 $('ftEdit').onclick=()=>{S.reportRet=null;go(STEPS.indexOf('rev'))};
 $('ftReset').onclick=()=>{
@@ -1628,6 +1674,8 @@ function renderStat(){
 
   if(isLast){
     $('st').innerHTML=r?`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`:'صفحه پایانی پرسشنامه';
+    updateUnansWarning();
+    const p5o=$('p5-out');if(p5o)p5o.textContent=JSON.stringify(payload(),null,1);
     return;
   }
   if(S.ret!=null&&isPart4Page(k)){
@@ -1636,7 +1684,7 @@ function renderStat(){
     return;
   }
   $('st').innerHTML=r?`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`:'';
-  $('nx').textContent=k==='intro'?(S.start?'ادامه':'شروع پرسشنامه'):(S.step===STEPS.length-2?'ادامه به نظرخواهی':'بعدی');
+  $('nx').textContent=k==='intro'?(S.start?'ادامه':'شروع پرسشنامه'):(S.step===STEPS.length-2?'ادامه به نظرخواهی و پایان':'بعدی');
 }
 
 function render(restoreY=null){
