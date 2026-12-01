@@ -96,7 +96,11 @@ p{margin:0 0 12px;max-width:none}
 .br-card-hd h2{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}
 .step-kicker{display:flex;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
 .cr-prev-det{margin-top:10px}
-.unans-warn{margin:10px 0 0;padding:9px 13px;border-radius:10px;background:var(--warnbg);border-right:3.5px solid var(--warn);font-size:13.5px;line-height:1.75;color:var(--ink)}
+.unans-warn{margin:10px 0 0;padding:10px 14px;border-radius:10px;background:var(--warnbg);border-right:3.5px solid var(--warn);font-size:13.5px;line-height:1.75;color:var(--ink)}
+.unans-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.unans-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--warn) 55%,var(--rule));background:var(--card);color:var(--ink);font-size:13px;font-weight:700;cursor:pointer;transition:all .14s}
+.unans-btn:hover{background:var(--warn);border-color:var(--warn);color:#fff}
+.unans-btn:focus-visible{outline:3px solid var(--F);outline-offset:2px}
 
 /* intro */
 .masthead{border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -125,7 +129,7 @@ body.locked #parts,body.locked #toggleReport,body.locked #openApps{opacity:.38;p
 .link-btn:hover{color:var(--ink)}
 
 /* form elements */
-.q{padding:16px 0;border-bottom:1px solid var(--rule)}
+.q{padding:16px 0;border-bottom:1px solid var(--rule);scroll-margin-top:168px;transition:background .2s;border-radius:10px}
 .q:last-child{border-bottom:0}
 .ql{font-weight:700;display:block;margin-bottom:8px}
 .qd{display:block;font-size:14px;color:var(--mut);font-weight:400;margin-top:2px;line-height:1.7}
@@ -183,7 +187,7 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--F);box-sha
 .na-btn.on{background:var(--na);border-color:var(--na);border-style:solid;color:var(--on)}
 
 /* Part 2 100-point balance slider */
-.bal-card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin:16px 0}
+.bal-card{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:20px;box-shadow:var(--shadow);margin:16px 0;scroll-margin-top:168px;transition:background .2s}
 .bal-top{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
 .bal-box{border-radius:12px;padding:12px 14px;border:1.5px solid var(--rule)}
 .bal-box.A{background:var(--Abg);border-color:color-mix(in srgb,var(--A) 35%,var(--rule))}
@@ -197,8 +201,10 @@ input[type=text]:focus,textarea:focus{outline:none;border-color:var(--F);box-sha
 .bal-bar .bf{background:linear-gradient(to right,var(--F),var(--F2));height:100%;flex:1}
 .bal-bar-wrap input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;direction:rtl;z-index:2}
 .bal-knob{position:absolute;top:50%;width:24px;height:24px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-shadow:0 2px 6px rgba(0,0,0,.22);transform:translate(50%,-50%);pointer-events:none;transition:right .12s;z-index:1}
-.bal-scale{position:relative;height:20px;font-size:11.5px;color:var(--mut);margin-top:2px}
-.bal-scale span{position:absolute;top:0;transform:translateX(50%);white-space:nowrap}
+.bal-scale{position:relative;height:24px;font-size:11.5px;color:var(--mut);margin-top:2px}
+.bal-scale button{all:unset;cursor:pointer;position:absolute;top:0;transform:translateX(50%);white-space:nowrap;padding:1px 5px;border-radius:6px;transition:background .12s,color .12s}
+.bal-scale button:hover{background:var(--pan);color:var(--ink);font-weight:700}
+.bal-scale button:focus-visible{outline:2px solid var(--F)}
 .br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px;margin-top:14px}
 .br{border-radius:14px;padding:16px 18px;margin:0;border:1px solid var(--rule);background:var(--card);box-shadow:var(--shadow);border-top:5px solid var(--ink)}
 .br.A{border-top-color:var(--A)}.br.F{border-top-color:var(--F)}
@@ -252,7 +258,7 @@ section.crit-sec{scroll-margin-top:168px;margin-bottom:24px}
 .arlist{background:var(--card);border:1px solid var(--rule);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
 .arow{padding:15px 18px;border-top:1px solid var(--rule);transition:background .2s;scroll-margin-top:168px}
 .arow:first-of-type{border-top:0}
-.arow.focus-flash,.chero.focus-flash{background:var(--warnbg)}
+.arow.focus-flash,.chero.focus-flash,.q.focus-flash,.bal-card.focus-flash{background:var(--warnbg)}
 .arow-top{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .ainfo{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start}
 .ainfo .ico-badge{width:34px;height:34px;border-radius:9px}
@@ -546,6 +552,16 @@ if(!Array.isArray(S.undoStack))S.undoStack=[];
 const urlInviteCode=normCode(new URLSearchParams(location.search).get('code')||'');
 if(urlInviteCode&&!S.unlocked)S.inviteCode=urlInviteCode;
 if(!S.unlocked)S.step=0;
+if(S.pending&&typeof S.pending==='object'){
+  Object.entries(S.pending).forEach(([k,v])=>{
+    const curA=(S.a[k]==null?'':String(S.a[k]).trim());
+    if(curA===''&&v!=null&&String(v).trim()!==''){
+      S.a[k]=String(v);
+      if(S.firstAnswers)S.firstAnswers[k]=String(v);
+      delete S.pending[k];
+    }
+  });
+}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const m=$('m');let t0=performance.now(),h0=null;
 const cur=()=>STEPS[S.step];
@@ -572,8 +588,10 @@ function updateActionBars(){
 function shouldGuard(key,nextVal){
   if(!S.completed)return false;
   if(cur()==='p5'&&!S.p5Initialized&&['t1','t2','t3','miss','cm'].includes(key))return false;
-  const orig=(S.firstAnswers&&S.firstAnswers[key]!=null)?String(S.firstAnswers[key]):'';
-  const nextStr=(nextVal==null?'':String(nextVal));
+  const orig=(S.firstAnswers&&S.firstAnswers[key]!=null)?String(S.firstAnswers[key]).trim():'';
+  /* تکمیل یک بخش یا سؤال بی‌پاسخ هرگز نباید در صف انتظار گیر کند؛ فوراً ثبت می‌شود */
+  if(orig==='')return false;
+  const nextStr=(nextVal==null?'':String(nextVal).trim());
   return orig!==nextStr;
 }
 
@@ -581,7 +599,7 @@ function setAnswer(key,nextVal,uiRefreshFn){
   const k=cur();
   const prevCommitted=S.a[key];
   const prevShown=getVal(key);
-  const nextClean=(nextVal==null||String(nextVal)==='')?undefined:String(nextVal);
+  const nextClean=(nextVal==null||String(nextVal).trim()==='')?undefined:String(nextVal);
   const prevStr=(prevShown==null?'':String(prevShown));
   const nextStr=(nextClean==null?'':nextClean);
   if(prevStr===nextStr)return;
@@ -595,8 +613,12 @@ function setAnswer(key,nextVal,uiRefreshFn){
 
   delete S.pending[key];
   if(nextClean===undefined)delete S.a[key];else S.a[key]=nextClean;
-  if(S.completed&&S.firstAnswers&&cur()==='p5'&&!S.p5Initialized&&['t1','t2','t3','miss','cm'].includes(key)){
-    if(nextClean===undefined)delete S.firstAnswers[key];else S.firstAnswers[key]=nextClean;
+  if(S.completed&&S.firstAnswers){
+    const orig=(S.firstAnswers[key]!=null)?String(S.firstAnswers[key]).trim():'';
+    const isFirstP5=(cur()==='p5'&&!S.p5Initialized&&['t1','t2','t3','miss','cm'].includes(key));
+    if(orig===''||isFirstP5){
+      if(nextClean===undefined)delete S.firstAnswers[key];else S.firstAnswers[key]=nextClean;
+    }
   }
   if(prevCommitted!==nextClean)S.chg[k]=(S.chg[k]||0)+1;
   if(uiRefreshFn)uiRefreshFn(nextClean);
@@ -877,9 +899,9 @@ const pA=hasVal?Math.min(90,Math.max(10,Number(raw))):50, pF=100-pA;
 return `<div class="eyebrow"><span class="chip">بخش ۲ از ۴</span></div><h1>وزن‌دهی شاخه‌ها و معیارهای ارزیابی</h1>
 <p class="lead">ابتدا سهم دو شاخه اصلی «جذابیت» و «امکان‌پذیری» را در تصمیم رسانه خود مشخص کنید و سپس در ادامه همین صفحه، اهمیت هر معیار را درون شاخه خودش تعیین نمایید.</p>
 
-<div class="bal-card">
+<div class="bal-card" id="q-wA_pct">
   <div class="step-kicker"><span class="chip">گام ۱ از ۲</span><b>جذابیت و امکان‌پذیری هر کدام چقدر در تصمیم شما وزن دارند؟</b></div>
-  <p class="sm mut" style="margin:0 0 12px">فرض کنید رسانه شما می‌خواهد برای راه‌اندازی یک کاربرد جدید تصمیم بگیرد و در کل ۱۰۰ امتیاز در دست دارد. با کشیدن نوار زیر، این ۱۰۰ درصد را میان دو شاخه تقسیم کنید.</p>
+  <p class="sm mut" style="margin:0 0 12px">فرض کنید رسانه شما می‌خواهد برای راه‌اندازی یک کاربرد جدید تصمیم بگیرد و در کل ۱۰۰ امتیاز در دست دارد. با کشیدن نوار زیر یا زدن روی هر عدد، این ۱۰۰ درصد را میان دو شاخه تقسیم کنید.</p>
   <div class="bal-top">
     <div class="bal-box A"><span class="lbl">جذابیت (چقدر به کارمان می‌آید؟)</span><span class="pct" id="pctA">${hasVal?fa(pA)+'٪':'—'}</span></div>
     <div class="bal-box F"><span class="lbl">امکان‌پذیری (چقدر می‌توانیم اجرا کنیم؟)</span><span class="pct" id="pctF">${hasVal?fa(pF)+'٪':'—'}</span></div>
@@ -889,7 +911,7 @@ return `<div class="eyebrow"><span class="chip">بخش ۲ از ۴</span></div><h
     <div class="bal-knob" id="balKnob" style="right:${pA}%;opacity:${hasVal?1:.55}"></div>
     <input id="balRng" type="range" min="0" max="100" step="10" value="${pA}" aria-label="تقسیم ۱۰۰ درصد میان جذابیت و امکان‌پذیری">
   </div>
-  <div class="bal-scale" aria-hidden="true">${[10,20,30,40,50,60,70,80,90].map(v=>`<span style="right:${v}%">${fa(v)}٪</span>`).join('')}</div>
+  <div class="bal-scale">${[10,20,30,40,50,60,70,80,90].map(v=>`<button type="button" data-balpick="${v}" style="right:${v}%" aria-label="جذابیت ${fa(v)} درصد">${fa(v)}٪</button>`).join('')}</div>
 </div>
 
 <div class="step-kicker" style="margin-top:22px"><span class="chip">گام ۲ از ۲</span><h2 style="margin:0;font-size:19px">درون هر شاخه، هر معیار چقدر برایتان مهم است؟</h2></div>
@@ -1017,18 +1039,49 @@ const rows=()=>STEPS.filter(k=>k!=='end').map(k=>({k,name:STEP_TITLE[k],part:PAR
 const unanswered=()=>ALLFIELDS.filter(x=>S.a[x]==null||String(S.a[x]).trim()==='');
 const unansweredLive=()=>ALLFIELDS.filter(x=>{const v=getVal(x);return v==null||String(v).trim()===''});
 
+function missingByPage(){
+  const list=[];
+  Object.entries(FIELDS).forEach(([pk,arr])=>{
+    const missFields=arr.filter(x=>{const v=getVal(x);return v==null||String(v).trim()===''});
+    if(missFields.length)list.push({pk,title:STEP_TITLE[pk],count:missFields.length,first:missFields[0]});
+  });
+  return list;
+}
+
+function unansPillsHtml(items){
+  return '<div class="unans-list">'+items.map(it=>`<button type="button" class="unans-btn" data-gomiss="${it.pk}" data-mfield="${it.first}">${it.title} (${fa(it.count)} مورد) ↖</button>`).join('')+'</div>';
+}
+
 function updateUnansWarning(){
   const box=$('unansWarn');
   if(!box)return;
-  const miss=unansweredLive();
-  if(!miss.length){box.hidden=true;box.innerHTML='';return}
-  const byPage=[];
-  Object.entries(FIELDS).forEach(([pk,arr])=>{
-    const cnt=arr.filter(x=>{const v=getVal(x);return v==null||String(v).trim()===''}).length;
-    if(cnt>0)byPage.push(`${STEP_TITLE[pk]} (${fa(cnt)} مورد)`);
-  });
+  const items=missingByPage();
+  const total=items.reduce((s,x)=>s+x.count,0);
+  if(!total){box.hidden=true;box.innerHTML='';return}
   box.hidden=false;
-  box.innerHTML=`یادآوری: <b>${fa(miss.length)}</b> مورد هنوز بدون پاسخ است: ${byPage.join('، ')} — در صورت تمایل می‌توانید همین حالا ارسال کنید یا پیش از ارسال آن‌ها را تکمیل نمایید.`;
+  box.innerHTML=`<div>یادآوری: <b>${fa(total)}</b> مورد هنوز بدون پاسخ است. برای رفتن مستقیم به هر بخش خالی، روی نام آن بزنید (یا در صورت تمایل همین حالا ارسال کنید):</div>${unansPillsHtml(items)}`;
+}
+
+function goToMissing(pk,fieldId){
+  const items=missingByPage();
+  const found=items.find(x=>x.pk===pk);
+  const target=fieldId||(found&&found.first)||null;
+  if(pk===cur()){
+    if(target){
+      const el=$('q-'+target);
+      if(el){
+        el.scrollIntoView({block:'center',behavior:'smooth'});
+        el.classList.add('focus-flash');
+        setTimeout(()=>el.classList.remove('focus-flash'),1600);
+      }
+    }
+    return;
+  }
+  if(cur()==='p5'||cur()==='end')S.ret=S.step;
+  S.reportRet=null;
+  S.focusTarget=target;
+  S.focusBlock='center';
+  go(STEPS.indexOf(pk));
 }
 
 function computeSAW(){
@@ -1103,7 +1156,7 @@ function payload(overrideStatus){
   const rs=rows(), saw=computeSAW();
   const st=overrideStatus||(S.submitted?'submitted':'draft');
   return {
-    questionnaire:'thesis-v42-4parts-inv',
+    questionnaire:'thesis-v43-4parts-inv',
     session_id:S.sid,
     invite_code:S.inviteCode||'',
     status:st,
@@ -1162,7 +1215,7 @@ function wideCsv(){
 function dl(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
 function buildReportHtml(isModal){
-  const rs=rows(),tot=rs.reduce((s,r)=>s+r.ms,0),hid=rs.reduce((s,r)=>s+r.hid,0),mx=Math.max(...rs.map(r=>r.ms),1),un=unanswered(),saw=computeSAW();
+  const rs=rows(),tot=rs.reduce((s,r)=>s+r.ms,0),hid=rs.reduce((s,r)=>s+r.hid,0),mx=Math.max(...rs.map(r=>r.ms),1),un=unansweredLive(),missPages=missingByPage(),saw=computeSAW();
   const partRows=PART_IDS.map(p=>{
     const pr=rs.filter(r=>r.part===p),ms=pr.reduce((s,r)=>s+r.ms,0);
     return `<div class="tr pt"><span>${fa(p)}. ${PARTN[p-1]}</span><span class="b"><i style="width:${(ms/Math.max(tot,1)*100).toFixed(1)}%"></i></span><span class="v">${mmss(ms)}</span><span class="v">${fa(Math.round(ms/Math.max(tot,1)*100))}٪</span><span></span></div>`+
@@ -1185,6 +1238,7 @@ function buildReportHtml(isModal){
   <div class="big">${mmss(tot)}</div>
   <p>زمان پنهان (جداگانه): ${mmss(hid)} · شروع: <span class="t">${S.start||'—'}</span> · پایان: <span class="t">${S.end||'—'}</span></p>
   <div class="diag">${chips}</div>
+  ${(!isModal&&missPages.length)?`<div class="unans-warn" style="margin:0 0 14px"><div>برای تکمیل مستقیم موارد بی‌پاسخ، روی هر بخش بزنید:</div>${unansPillsHtml(missPages)}</div>`:""}
   <div class="card" style="padding:14px 16px;overflow-x:auto">
     <h2 style="margin-bottom:6px">خلاصه محاسبه فردی SAW (درصد و معادل ۱ تا ۵)</h2>
     <p class="sm mut" style="margin-bottom:8px">وزن شاخه‌ها: جذابیت <b>${fmt2(saw.WA)}</b> · امکان‌پذیری <b>${fmt2(saw.WF)}</b> (در بخش ۴، گزینه‌های «اطلاع ندارم» در محاسبه نمره لحاظ نشده‌اند)</p>
@@ -1321,9 +1375,13 @@ function syncTextareasFromDom(){
     const el=$(k);
     if(el){
       const val=el.value;
-      if(val==null||val==='')delete S.a[k];else S.a[k]=val;
-      if(S.firstAnswers){if(val==null||val==='')delete S.firstAnswers[k];else S.firstAnswers[k]=val}
-      delete S.pending[k];
+      const orig=(S.firstAnswers&&S.firstAnswers[k]!=null)?String(S.firstAnswers[k]).trim():'';
+      const isFirstP5=(cur()==='p5'&&!S.p5Initialized&&['miss','cm'].includes(k));
+      if(!S.completed||isFirstP5||orig===''){
+        if(val==null||val.trim()==='')delete S.a[k];else S.a[k]=val;
+        if(S.firstAnswers){if(val==null||val.trim()==='')delete S.firstAnswers[k];else S.firstAnswers[k]=val}
+        delete S.pending[k];
+      }
     }
   });
 }
@@ -1610,8 +1668,32 @@ m.addEventListener('click',e=>{
     setAnswer(name,next,nv=>paintGsl(box,nv));
     return;
   }
+  const gom=e.target.closest('[data-gomiss]');
+  if(gom){goToMissing(gom.dataset.gomiss,gom.dataset.mfield);return}
+  const bpk=e.target.closest('[data-balpick]');
+  if(bpk){
+    const pA=Math.min(90,Math.max(10,Number(bpk.dataset.balpick)));
+    setAnswer('wA_pct',String(pA),nv=>paintBal(nv));
+    return;
+  }
   const goc=e.target.closest('[data-goc]');
   if(goc){goToCrit(goc.dataset.goc,goc.dataset.app!=null?+goc.dataset.app:null);return}
+});
+
+m.addEventListener('pointerup',e=>{
+  const t=e.target;
+  if(t.id==='balRng'&&(getVal('wA_pct')==null||getVal('wA_pct')==='')){
+    const pA=Math.min(90,Math.max(10,Math.round(Number(t.value)/10)*10));
+    setAnswer('wA_pct',String(pA),nv=>paintBal(nv));
+    return;
+  }
+  if(t.dataset&&t.dataset.rng){
+    const box=t.closest('.gsl'), name=box&&box.dataset.gsl;
+    if(name&&(getVal(name)==null||getVal(name)==='')){
+      const st=String(STOPS[Number(t.value)]);
+      setAnswer(name,st,nv=>paintGsl(box,nv));
+    }
+  }
 });
 
 m.addEventListener('input',e=>{
@@ -1629,10 +1711,15 @@ m.addEventListener('input',e=>{
     return;
   }
   if(t.dataset.k){
+    const orig=(S.firstAnswers&&S.firstAnswers[t.dataset.k]!=null)?String(S.firstAnswers[t.dataset.k]).trim():'';
     const isFirstP5=(cur()==='p5'&&!S.p5Initialized&&['miss','cm'].includes(t.dataset.k));
-    if(!S.completed||isFirstP5){
-      S.a[t.dataset.k]=t.value;
-      if(isFirstP5&&S.firstAnswers)S.firstAnswers[t.dataset.k]=t.value;
+    if(!S.completed||isFirstP5||orig===''){
+      const val=t.value;
+      if(val==null||val.trim()==='')delete S.a[t.dataset.k];else S.a[t.dataset.k]=val;
+      if(S.firstAnswers&&(isFirstP5||orig==='')){
+        if(val==null||val.trim()==='')delete S.firstAnswers[t.dataset.k];else S.firstAnswers[t.dataset.k]=val;
+      }
+      delete S.pending[t.dataset.k];
       renderStat();save();
     }
   }
@@ -1808,9 +1895,10 @@ function renderStat(){
     const p5o=$('p5-out');if(p5o)p5o.textContent=JSON.stringify(payload(),null,1);
     return;
   }
-  if(S.ret!=null&&isPart4Page(k)){
-    $('st').innerHTML=`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`;
-    $('nx').textContent='بازگشت به مرور امتیازها';
+  if(S.ret!=null&&S.ret!==S.step){
+    const retKey=STEPS[S.ret];
+    $('st').innerHTML=r?`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`:'';
+    $('nx').textContent=retKey==='p5'?'بازگشت به نظرخواهی و ارسال':(retKey==='end'?'بازگشت به گزارش نهایی':'بازگشت به مرور امتیازها');
     return;
   }
   $('st').innerHTML=r?`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`:'';
@@ -1828,16 +1916,18 @@ function render(restoreY=null){
   if(k==='end')bindReportActions(false);
   if(k==='p5')bindSubmitCard();
 
-  if(S.focusTarget!=null&&isPart4Page(k)){
+  if(S.focusTarget!=null){
     const targetId=S.focusTarget;
-    const blockMode=S.focusBlock||'start';
+    const blockMode=S.focusBlock||'center';
     S.focusTarget=null;S.focusBlock='center';
     const el=$('q-'+targetId);
     if(el){
       requestAnimationFrame(()=>{
         el.scrollIntoView({block:blockMode,behavior:'smooth'});
         const flashEl=targetId.startsWith('sec-')?el.querySelector('.chero'):el;
-        if(flashEl){flashEl.classList.add('focus-flash');setTimeout(()=>flashEl.classList.remove('focus-flash'),1400)}
+        if(flashEl){flashEl.classList.add('focus-flash');setTimeout(()=>flashEl.classList.remove('focus-flash'),1600)}
+        const txtInp=el.querySelector('input[type=text]');
+        if(txtInp)txtInp.focus({preventScroll:true});
       });
     }
   }else if(restoreY!=null){
@@ -1849,6 +1939,7 @@ function render(restoreY=null){
 
 function go(n,restoreY=null){
   if(!S.unlocked&&n!==0)return;
+  syncTextareasFromDom();
   const prevKey=cur();
   tick();
   if(prevKey==='p5'&&S.completed){S.p5Initialized=true}
@@ -1876,7 +1967,7 @@ $('nx').onclick=()=>{
     return;
   }
   if(k==='intro'&&!S.start)S.start=new Date().toISOString();
-  if(S.ret!=null&&isPart4Page(k)){const r=S.ret;S.ret=null;go(r);return}
+  if(S.ret!=null&&S.ret!==S.step){const r=S.ret;S.ret=null;go(r);return}
   S.reportRet=null;
   go(S.step+1);
 };
