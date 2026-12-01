@@ -108,6 +108,22 @@ ul.plain{margin:16px 0;padding-right:22px;display:grid;gap:6px}
 ul.plain li{line-height:1.78}
 .thanks-note{background:var(--Fbg);border:1px solid color-mix(in srgb,var(--F) 28%,var(--rule));border-radius:12px;padding:12px 16px;margin-top:16px;font-size:15px;font-weight:500;color:var(--ink)}
 
+/* Invite code gate */
+body.locked #parts,body.locked #toggleReport,body.locked #openApps{opacity:.38;pointer-events:none;user-select:none}
+.inv-card{background:var(--card);border:1.5px solid color-mix(in srgb,var(--F) 42%,var(--rule));border-top:5px solid var(--F);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow);margin:18px 0 6px}
+.inv-card.ok{border-color:color-mix(in srgb,var(--ok) 45%,var(--rule));border-top-color:var(--ok)}
+.inv-card.err{border-color:color-mix(in srgb,var(--red) 45%,var(--rule));border-top-color:var(--red)}
+.inv-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin-top:10px}
+.inv-row input{flex:1;min-width:180px;direction:ltr;text-align:center;font-weight:800;letter-spacing:.08em;font-size:16px}
+.inv-msg{margin-top:10px;padding:9px 13px;border-radius:10px;font-size:13.5px;line-height:1.7;display:none}
+.inv-msg.on{display:block}
+.inv-msg.err{background:var(--redbg);color:var(--ink);border-right:3.5px solid var(--red)}
+.inv-msg.warn{background:var(--warnbg);color:var(--ink);border-right:3.5px solid var(--warn)}
+.inv-msg.ok{background:color-mix(in srgb,var(--ok) 13%,var(--card));color:var(--ink);border-right:3.5px solid var(--ok)}
+.inv-ok-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.link-btn{all:unset;cursor:pointer;font-size:12.5px;color:var(--mut);text-decoration:underline}
+.link-btn:hover{color:var(--ink)}
+
 /* form elements */
 .q{padding:16px 0;border-bottom:1px solid var(--rule)}
 .q:last-child{border-bottom:0}
@@ -443,6 +459,7 @@ const SUBMIT_URL='https://script.google.com/macros/s/AKfycbwPYtnjONeIdY5DXnqLAwV
 const AUTO_SYNC_DRAFTS=true;
 
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const normCode=s=>String(s||'').trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).toUpperCase();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 
@@ -511,10 +528,12 @@ const FIELDS={
 const ALLFIELDS=Object.values(FIELDS).flat();
 
 /* ---------- وضعیت، زمان‌سنجی و تاریخچه بازگشت به قبل ---------- */
-const KEY='thesis-q-v41-4p';
+const KEY='thesis-q-v42-4p';
 const makeSid=()=>'r_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
-const fresh=()=>({
+const fresh=(keepCode)=>({
   sid:makeSid(),
+  inviteCode:keepCode?S.inviteCode:'',
+  unlocked:keepCode?Boolean(S.unlocked):false,
   step:0,a:{},pending:{},undoStack:[],t:{},hid:{},chg:{},visits:{},log:[],
   start:null,end:null,ret:null,reportRet:null,reportRetY:0,
   focusTarget:null,focusBlock:'center',
@@ -524,6 +543,9 @@ const fresh=()=>({
 let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=fresh()}
 if(!S.sid)S.sid=makeSid();
 if(!Array.isArray(S.undoStack))S.undoStack=[];
+const urlInviteCode=normCode(new URLSearchParams(location.search).get('code')||'');
+if(urlInviteCode&&!S.unlocked)S.inviteCode=urlInviteCode;
+if(!S.unlocked)S.step=0;
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const m=$('m');let t0=performance.now(),h0=null;
 const cur=()=>STEPS[S.step];
@@ -823,7 +845,21 @@ intro:()=>`<div class="masthead"><span class="kicker"><i></i> پژوهش کار�
 <li>مشارکت کاملاً داوطلبانه است و نام شما در هیچ گزارشی منتشر نمی‌شود.</li>
 <li>هر جا نیاز به یادآوری داشتید، دکمه «راهنما» در بالای صفحه و نوار بخش‌ها برای جابه‌جایی همیشه در دسترس است.</li>
 </ul>
-<div class="thanks-note">پیشاپیش از وقت، دقت و حوصله‌ای که برای تکمیل این پرسشنامه می‌گذارید، صمیمانه سپاسگزارم.</div>`,
+<div class="thanks-note">پیشاپیش از وقت، دقت و حوصله‌ای که برای تکمیل این پرسشنامه می‌گذارید، صمیمانه سپاسگزارم.</div>
+${S.unlocked?`<div class="inv-card ok" id="invCard">
+  <div class="inv-ok-bar">
+    <span><span class="chip ok">کد دعوت تأیید شد</span> <b class="t" style="margin-right:6px">${esc(S.inviteCode)}</b></span>
+    <button type="button" class="link-btn" id="chgInvBtn">تغییر کد دعوت</button>
+  </div>
+</div>`:`<div class="inv-card" id="invCard">
+  <label class="ql" for="invCode" style="margin-bottom:4px">کد دعوت اختصاصی</label>
+  <p class="sm mut" style="margin:0">این پرسشنامه ویژه خبرگان دعوت‌شده است. برای شروع، کد دعوت دریافتی از پژوهشگر را وارد کنید.</p>
+  <div class="inv-row">
+    <input type="text" id="invCode" value="${esc(S.inviteCode||'')}" autocomplete="off" spellcheck="false" placeholder="مثلاً: EXP01 یا MEDIA-1405">
+    <button type="button" class="btn pri" id="btnVerifyInv">تأیید کد و شروع</button>
+  </div>
+  <div class="inv-msg" id="invMsg" role="alert" aria-live="polite"></div>
+</div>`}`,
 
 p1:()=>`<div class="eyebrow"><span class="chip">بخش ۱ از ۴</span></div><h1>مشخصات حرفه‌ای</h1>
 <p class="mut">این اطلاعات فقط برای توصیف ترکیب متخصصان شرکت‌کننده در هر رسانه استفاده می‌شود.</p>
@@ -1067,8 +1103,9 @@ function payload(overrideStatus){
   const rs=rows(), saw=computeSAW();
   const st=overrideStatus||(S.submitted?'submitted':'draft');
   return {
-    questionnaire:'thesis-v41-4parts',
+    questionnaire:'thesis-v42-4parts-inv',
     session_id:S.sid,
+    invite_code:S.inviteCode||'',
     status:st,
     scale_mapping:{branch_weights:'10-90 pct split (step 10)',criterion_weights:'0/25/50/75/100 pct -> 0..4 proportional weight',performance_and_taxonomy:'0/25/50/75/100 pct -> 1..5 exact affine (x = 1 + p/25)'},
     started:S.start,finished:S.end,
@@ -1094,14 +1131,14 @@ function payload(overrideStatus){
 
 function wideCsv(){
   const p=payload(), saw=computeSAW(), s15=answersNumeric();
-  const cols=['session_id','status','started','finished','total_active_s','total_hidden_s','unanswered_count','na_p4','panel_exp_flag','zero_weight_flag','straight_line_criteria','media','role','exp','field','wA_pct','wF_pct','WA_norm','WF_norm'];
+  const cols=['session_id','invite_code','status','started','finished','total_active_s','total_hidden_s','unanswered_count','na_p4','panel_exp_flag','zero_weight_flag','straight_line_criteria','media','role','exp','field','wA_pct','wF_pct','WA_norm','WF_norm'];
   CR.forEach(c=>cols.push('w'+c.k+'_pct','w'+c.k+'_0to4','w'+c.k+'_norm'));
   CR.forEach(c=>APPS.forEach((_,i)=>cols.push(c.k+'_a'+(i+1)+'_pct',c.k+'_a'+(i+1)+'_1to5')));
   APPS.forEach((_,i)=>cols.push('A_'+(i+1)+'_1to5','F_'+(i+1)+'_1to5','S_'+(i+1)+'_1to5','A_'+(i+1)+'_pct','F_'+(i+1)+'_pct','S_'+(i+1)+'_pct','rank_'+(i+1)));
   cols.push('t1_1to5','t2_1to5','t3_1to5','miss','cm');
 
   const vals=[
-    S.sid,S.submitted?'submitted':'draft',
+    S.sid,S.inviteCode||'',S.submitted?'submitted':'draft',
     p.started||'',p.finished||'',p.total_active_seconds,p.total_hidden_seconds,
     p.diagnostics.unanswered_count,saw.naCount,
     p.diagnostics.panel_experience_under_3y_editorial_or_tech?'WARN':'OK',
@@ -1169,8 +1206,8 @@ function bindExportBlock(pfx){
   const refreshJson=()=>JSON.stringify(payload(),null,1);
   outEl.textContent=refreshJson();
   const dlc=$(pfx+'dlc'), dlj=$(pfx+'dlj'), cp=$(pfx+'cp'), cpm=$(pfx+'cpm');
-  if(dlc)dlc.onclick=()=>dl('questionnaire_v41_4parts_wide.csv',wideCsv(),'text/csv;charset=utf-8');
-  if(dlj)dlj.onclick=()=>dl('questionnaire_v41_4parts_full.json',refreshJson(),'application/json');
+  if(dlc)dlc.onclick=()=>dl('questionnaire_v42_wide.csv',wideCsv(),'text/csv;charset=utf-8');
+  if(dlj)dlj.onclick=()=>dl('questionnaire_v42_full.json',refreshJson(),'application/json');
   if(cp)cp.onclick=()=>{
     const j=refreshJson();
     outEl.textContent=j;
@@ -1185,6 +1222,96 @@ function bindReportActions(isModal){
   if(isModal){
     bindExportBlock('m-');
     $('rclose').onclick=()=>{history.replaceState(null,'',location.pathname+location.search);$('rep').classList.remove('on')};
+  }
+}
+
+
+/* ---------- بررسی سرورمحور کد دعوت اختصاصی (کدها هرگز در HTML ذخیره نمی‌شوند) ---------- */
+let verifyBusy=false;
+async function verifyInviteCode(rawCode,autoSilent){
+  const code=normCode(rawCode);
+  const card=$('invCard'), msg=$('invMsg'), btn=$('btnVerifyInv'), nxBtn=$('nx');
+  const setMsg=(cls,txt)=>{
+    if(card)card.className='inv-card'+(cls==='err'?' err':(cls==='ok'?' ok':''));
+    if(msg){msg.className='inv-msg on '+cls;msg.textContent=txt}
+  };
+  if(!code){
+    if(!autoSilent)setMsg('err','لطفاً کد دعوت اختصاصی خود را وارد کنید.');
+    return false;
+  }
+  if(!SUBMIT_URL){
+    setMsg('warn','نشانی سرور ثبت آنلاین تنظیم نشده است.');
+    return false;
+  }
+  if(verifyBusy)return false;
+  verifyBusy=true;
+  if(btn){btn.disabled=true;btn.textContent='در حال بررسی کد...'}
+  if(nxBtn&&cur()==='intro'){nxBtn.disabled=true;nxBtn.textContent='در حال بررسی کد...'}
+  if(autoSilent)setMsg('warn','در حال بررسی خودکار کد دعوت از لینک...');
+
+  try{
+    const ctrl=new AbortController();
+    const timer=setTimeout(()=>ctrl.abort(),15000);
+    const res=await fetch(SUBMIT_URL,{
+      method:'POST',
+      headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({action:'verify',invite_code:code}),
+      redirect:'follow',
+      signal:ctrl.signal
+    });
+    clearTimeout(timer);
+    if(!res.ok){
+      setMsg('warn','خطا در ارتباط با سامانه تأیید کد (کد '+res.status+'). لطفاً دوباره تلاش کنید.');
+      return false;
+    }
+    let data=null;
+    try{data=await res.json()}catch(_){}
+    if(!data||typeof data.valid!=='boolean'){
+      setMsg('warn','اسکریپت گوگل‌شیت هنوز به نسخه دارای کد دعوت به‌روزرسانی (New version) نشده است.');
+      return false;
+    }
+    if(data.valid){
+      S.inviteCode=code;
+      S.unlocked=true;
+      save();
+      if(autoSilent){
+        render();
+      }else{
+        if(!S.start)S.start=new Date().toISOString();
+        go(1);
+      }
+      return true;
+    }else{
+      setMsg('err','کد دعوت واردشده معتبر نیست. لطفاً کد را دقیق بررسی کنید و دوباره تلاش کنید.');
+      return false;
+    }
+  }catch(err){
+    setMsg('warn','ارتباط با سرور برای بررسی کد برقرار نشد. اتصال اینترنت خود را بررسی کرده و دوباره تلاش کنید.');
+    return false;
+  }finally{
+    verifyBusy=false;
+    if(btn){btn.disabled=false;btn.textContent='تأیید کد و شروع'}
+    if(nxBtn&&cur()==='intro'){nxBtn.disabled=false;renderStat()}
+  }
+}
+
+function bindInviteCard(){
+  const inp=$('invCode'), btn=$('btnVerifyInv'), chg=$('chgInvBtn');
+  if(inp){
+    inp.addEventListener('input',()=>{S.inviteCode=inp.value;save()});
+    inp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();verifyInviteCode(inp.value,false)}});
+  }
+  if(btn&&inp){
+    btn.onclick=()=>verifyInviteCode(inp.value,false);
+  }
+  if(chg){
+    chg.onclick=()=>{
+      S.unlocked=false;
+      S.step=0;
+      save();
+      render();
+      const el=$('invCode');if(el){el.focus();el.select()}
+    };
   }
 }
 
@@ -1206,6 +1333,7 @@ function csvRowObject(overrideStatus){
   const p=payload(st), saw=computeSAW(), s15=answersNumeric();
   const obj={
     session_id:S.sid,
+    invite_code:S.inviteCode||'',
     status:st,
     updated_at:new Date().toISOString(),
     started:p.started||'',finished:p.finished||'',
@@ -1297,13 +1425,13 @@ async function sendToSheet(mode){
 
 /* ذخیره خودکار پیش‌نویس فقط پیش از ارسال نهایی انجام می‌شود و هرگز ایمیل تکراری نمی‌فرستد */
 function autoSyncDraft(){
-  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.start||S.submitted)return;
+  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.unlocked||!S.inviteCode||!S.start||S.submitted)return;
   if(Object.keys(S.a).length===0)return;
   sendToSheet('draft');
 }
 
 function beaconDraftOnExit(){
-  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.start||S.submitted||Object.keys(S.a).length===0)return;
+  if(!SUBMIT_URL||!AUTO_SYNC_DRAFTS||!S.unlocked||!S.inviteCode||!S.start||S.submitted||Object.keys(S.a).length===0)return;
   try{
     syncTextareasFromDom();
     const blob=new Blob([JSON.stringify(csvRowObject('draft'))],{type:'text/plain;charset=utf-8'});
@@ -1362,7 +1490,7 @@ function bindSubmitCard(){
       card.className='sub-card err';
       btn.textContent='پایان و ارسال نهایی پرسشنامه';
       msg.className='sub-msg on warn';
-      msg.innerHTML='ارسال آنلاین با خطای اتصال مواجه شد؛ اما تمامی پاسخ‌های شما در مرورگر محفوظ است. می‌توانید دوباره تلاش کنید یا فایل پاسخ‌ها را از کادر زیر دانلود نمایید.';
+      msg.innerHTML=(res.reason==='invalid_invite_code')?'کد دعوت ثبت‌شده معتبر نیست. لطفاً به صفحه اول برگردید و کد دعوت صحیح را وارد کنید.':'ارسال آنلاین با خطای اتصال مواجه شد؛ اما تمامی پاسخ‌های شما در مرورگر محفوظ است. می‌توانید دوباره تلاش کنید یا فایل پاسخ‌ها را از کادر زیر دانلود نمایید.';
       fb.classList.add('on');
       const rty=$('fbRetry');if(rty)rty.hidden=false;
     }
@@ -1627,6 +1755,7 @@ $('parts').addEventListener('mouseout',e=>{
   }
 });
 $('parts').addEventListener('click',e=>{
+  if(!S.unlocked)return;
   const b=e.target.closest('[data-step]');if(!b)return;
   htip.classList.remove('on');
   const sk=b.dataset.step;
@@ -1637,6 +1766,7 @@ $('parts').addEventListener('click',e=>{
 });
 
 $('toggleReport').onclick=()=>{
+  if(!S.unlocked)return;
   if(cur()==='end'){
     const backStep=(S.reportRet!=null&&S.reportRet!==STEPS.indexOf('end'))?S.reportRet:Math.max(0,S.step-1);
     const backY=S.reportRetY||0;
@@ -1657,7 +1787,7 @@ let resetArmed=0;
 $('ftEdit').onclick=()=>{S.reportRet=null;go(STEPS.indexOf('rev'))};
 $('ftReset').onclick=()=>{
   if(resetArmed&&Date.now()-resetArmed<4000){
-    resetArmed=0;S=fresh();save();
+    resetArmed=0;S=fresh(true);save();
     if(location.hash==='#report')history.replaceState(null,'',location.pathname+location.search);
     $('rep').classList.remove('on');t0=performance.now();render();
   }else{
@@ -1684,7 +1814,7 @@ function renderStat(){
     return;
   }
   $('st').innerHTML=r?`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`:'';
-  $('nx').textContent=k==='intro'?(S.start?'ادامه':'شروع پرسشنامه'):(S.step===STEPS.length-2?'ادامه به نظرخواهی و پایان':'بعدی');
+  $('nx').textContent=k==='intro'?(!S.unlocked?'تأیید کد و شروع پرسشنامه':(S.start?'ادامه':'شروع پرسشنامه')):(S.step===STEPS.length-2?'ادامه به نظرخواهی و پایان':'بعدی');
 }
 
 function render(restoreY=null){
@@ -1693,6 +1823,8 @@ function render(restoreY=null){
   renderParts();renderStat();updateActionBars();
   $('bk').style.visibility=S.step===0?'hidden':'visible';
   $('ft').style.display='';
+  document.body.classList.toggle('locked',!S.unlocked);
+  if(k==='intro')bindInviteCard();
   if(k==='end')bindReportActions(false);
   if(k==='p5')bindSubmitCard();
 
@@ -1716,6 +1848,7 @@ function render(restoreY=null){
 }
 
 function go(n,restoreY=null){
+  if(!S.unlocked&&n!==0)return;
   const prevKey=cur();
   tick();
   if(prevKey==='p5'&&S.completed){S.p5Initialized=true}
@@ -1737,6 +1870,11 @@ function go(n,restoreY=null){
 
 $('nx').onclick=()=>{
   const k=cur();
+  if(k==='intro'&&!S.unlocked){
+    const inp=$('invCode');
+    verifyInviteCode(inp?inp.value:S.inviteCode,false);
+    return;
+  }
   if(k==='intro'&&!S.start)S.start=new Date().toISOString();
   if(S.ret!=null&&isPart4Page(k)){const r=S.ret;S.ret=null;go(r);return}
   S.reportRet=null;
@@ -1749,7 +1887,7 @@ const dr=$('drw');
 $('ta').innerHTML=appCards(true);
 $('tc').innerHTML=['A','F'].map(b=>`<div class="br ${b}" style="margin-top:8px"><h2>${BR[b].n}</h2><p class="sm mut" style="margin:4px 0 8px">${BR[b].q}</p>${CR.filter(c=>c.b===b).map(c=>`<details style="margin:8px 0"><summary style="cursor:pointer;font-size:15px;font-weight:700">${c.n}</summary><p class="sm mut" style="margin:4px 0">${c.d}</p>${anchList(c)}</details>`).join('')}</div>`).join('');
 dr.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{dr.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b})});
-$('openApps').onclick=()=>{dr.classList.add('on');$('cls').focus()};
+$('openApps').onclick=()=>{if(!S.unlocked)return;dr.classList.add('on');$('cls').focus()};
 $('cls').onclick=()=>{dr.classList.remove('on');$('openApps').focus()};
 dr.onclick=e=>{if(e.target===dr)dr.classList.remove('on')};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')dr.classList.remove('on')});
@@ -1768,10 +1906,11 @@ function reportModal(){
   bindReportActions(true);
   $('rep').classList.add('on');
 }
-const checkHash=()=>{if(location.hash==='#report')reportModal();else $('rep').classList.remove('on')};
+const checkHash=()=>{if(location.hash==='#report'&&S.unlocked)reportModal();else $('rep').classList.remove('on')};
 window.addEventListener('hashchange',checkHash);
 window.addEventListener('pagehide',()=>{tick();beaconDraftOnExit()});
 render();checkHash();
+if(urlInviteCode&&!S.unlocked){verifyInviteCode(urlInviteCode,true)}
 }
 </script>
 </body>
