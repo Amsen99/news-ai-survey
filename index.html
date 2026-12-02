@@ -69,7 +69,7 @@ body.view-mode .ib.rep-btn{display:inline-flex}
 .htip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.22);white-space:nowrap;opacity:0;transform:translateY(-3px);transition:opacity .12s,transform .12s}
 .htip.on{opacity:1;transform:translateY(0)}
 
-main{max-width:920px;margin:0 auto;padding:26px 16px 136px}
+main{max-width:920px;margin:0 auto;padding:12px 16px 136px}
 .page{animation:fade .26s ease-out}
 @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.page{animation:none}.pbar-fill,.pbar-hover,.htip{transition:none}}
@@ -104,7 +104,7 @@ p{margin:0 0 12px;max-width:none}
 .unans-btn:focus-visible{outline:3px solid var(--F);outline-offset:2px}
 
 /* intro */
-.masthead{border-top:3px solid var(--ink);border-bottom:1px solid var(--rule);padding:12px 0;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.masthead{border-bottom:1px solid var(--rule);padding:4px 0 10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .masthead .kicker{font-size:12.5px;font-weight:800;letter-spacing:.02em;color:var(--mut);display:flex;align-items:center;gap:8px}
 .masthead .kicker i{display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--A);transform:rotate(45deg)}
 .def{background:var(--pan);border-radius:12px;padding:14px 16px;margin:16px 0}
@@ -205,8 +205,10 @@ section.app-sec{scroll-margin-top:168px;margin-bottom:26px}
 .rail-cards.F .rail-lv-list li .lv-pct{color:var(--F)}
 .rail-cards.A .rail-lv-list li.sel{background:color-mix(in srgb,var(--Abg) 75%,var(--pan))}
 .rail-cards.A .rail-lv-list li.sel .rail-lv-opt{color:var(--ink);font-weight:600}
+.rail-cards.A .rail-lv-list li.sel .rail-lv-opt b{color:var(--A)}
 .rail-cards.F .rail-lv-list li.sel{background:color-mix(in srgb,var(--Fbg) 75%,var(--pan))}
 .rail-cards.F .rail-lv-list li.sel .rail-lv-opt{color:var(--ink);font-weight:600}
+.rail-cards.F .rail-lv-list li.sel .rail-lv-opt b{color:var(--F)}
 .rail-cards.A .rail-lv-list li.hl{background:var(--Abg);box-shadow:inset -3px 0 0 var(--A)}
 .rail-cards.A .rail-lv-list li.hl .rail-lv-opt{color:var(--ink);font-weight:600}
 .rail-cards.F .rail-lv-list li.hl{background:var(--Fbg);box-shadow:inset -3px 0 0 var(--F)}
@@ -488,20 +490,20 @@ details.cdet[open] summary::before{content:"−";font-weight:800}
 .scale i{flex:1;height:10px;border-radius:99px;background:linear-gradient(to left,color-mix(in srgb,var(--F) 22%,var(--pan)),var(--F))}
 
 /* review heatmap + live matrix */
-.hm{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed;margin:10px 0}
-.hm th{font-size:11.5px;font-weight:700;color:var(--mut);padding:4px 0;line-height:1.35;vertical-align:bottom;white-space:nowrap}
+.hm{width:95%;border-collapse:separate;border-spacing:4px 3px;table-layout:fixed;margin:8px 0}
+.hm th{font-size:12.2px;font-weight:700;color:var(--mut);padding:3px 0;line-height:1.35;vertical-align:bottom;white-space:nowrap;letter-spacing:-.01em}
 .hm th.A{color:var(--A)}.hm th.F{color:var(--F)}
-.hm th.rn{text-align:right;width:24%;white-space:normal}
-.hm th button{all:unset;cursor:pointer;display:block;width:100%;text-align:center;padding:4px 0;border-radius:6px;white-space:nowrap}
+.hm th.rn{text-align:right;width:29%;white-space:nowrap;padding-left:6px}
+.hm th button{all:unset;cursor:pointer;display:block;width:100%;text-align:center;padding:3px 0;border-radius:6px;white-space:nowrap}
 .hm th button:hover{background:var(--pan);text-decoration:underline}
-.hm td{height:42px;text-align:center;border-radius:8px;font-weight:800;font-size:13.5px;padding:0}
-.hm td button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:100%;border-radius:8px}
+.hm td{height:40px;text-align:center;border-radius:8px;font-weight:800;font-size:13.5px;padding:0}
+.hm td button{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:100%;border-radius:9px}
 .hm td button:focus-visible{outline:3px solid var(--F);outline-offset:1px}
 .hm td.e{border:1.5px dashed var(--rule);color:var(--mut);font-weight:400}
 .hm td.na{background:var(--nabg);color:var(--na);font-size:11.5px;font-weight:700}
-.hm .albl{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.4}
-.hm .albl .num{width:25px;height:25px;font-size:12.5px}
-.hm .gap{width:10px}
+.hm .albl{display:flex;gap:7px;align-items:center;font-size:13px;font-weight:700;color:var(--ink);line-height:1.35;white-space:nowrap}
+.hm .albl .num{width:24px;height:24px;font-size:12px}
+.hm .gap{width:8px}
 .live-matrix-svg{width:100%;max-width:460px;height:auto;display:block;margin:8px auto}
 
 /* footer nav + red apply + undo + last page dual buttons */
@@ -564,10 +566,10 @@ pre{background:var(--pan);padding:12px;border-radius:10px;overflow:auto;max-heig
 .plbl{font-size:10px;text-align:center}
 .arow-top,.arow-split{grid-template-columns:minmax(0,1fr);gap:10px}
 .tr{grid-template-columns:118px minmax(0,1fr) 50px 50px 50px;gap:6px;padding:6px 4px}
-.hm{min-width:580px}
-.hm th.rn{width:155px}
+.hm{min-width:740px}
+.hm th.rn{width:225px}
 .hm .albl .num{display:none}
-.hm td{height:38px;font-size:12.5px}
+.hm td{height:44px;font-size:12.5px}
 .btn{padding:0 12px;font-size:13.5px}
 }
 </style>
@@ -697,7 +699,7 @@ const FIELDS={
 const ALLFIELDS=Object.values(FIELDS).flat();
 
 /* ---------- وضعیت، زمان‌سنجی و تاریخچه بازگشت به پیش از تغییرات ---------- */
-const KEY='thesis-q-v56-app';
+const KEY='thesis-q-v59-app';
 const makeSid=()=>{
   const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
   let out='';
@@ -751,21 +753,24 @@ const logEnter=k=>{S.log.push({page:k,at:new Date().toISOString()});if(S.log.len
 const getVal=key=>Object.prototype.hasOwnProperty.call(S.pending,key)?S.pending[key]:S.a[key];
 
 /* ---------- مدیریت تغییرات پس از تکمیل + دکمه قرمز + Undo چندمرحله‌ای ---------- */
+const isGuardedPart=()=>PART[cur()]===2||PART[cur()]===3;
+
 function updateActionBars(){
+  const showBars=isGuardedPart();
   const n=Object.keys(S.pending).length;
   const rw=$('redWrap');
-  rw.classList.toggle('on',n>0);
-  if(n>0)$('applyPending').textContent=n>1?('اعمال '+fa(n)+' تغییر در نتیجه نهایی'):'اعمال تغییر در نتیجه نهایی';
+  rw.classList.toggle('on',showBars&&n>0);
+  if(showBars&&n>0)$('applyPending').textContent=n>1?('اعمال '+fa(n)+' تغییر در نتیجه نهایی'):'اعمال تغییر در نتیجه نهایی';
 
   const uw=$('undoWrap');
   const uCount=S.undoStack.length;
-  uw.classList.toggle('on',uCount>0);
-  if(uCount>0)$('undoBtn').textContent=uCount>1?('بازگشت به پیش از تغییرات ('+fa(uCount)+')'):'بازگشت به پیش از تغییرات';
+  uw.classList.toggle('on',showBars&&uCount>0);
+  if(showBars&&uCount>0)$('undoBtn').textContent=uCount>1?('بازگشت به پیش از تغییرات ('+fa(uCount)+')'):'بازگشت به پیش از تغییرات';
 }
 
 function shouldGuard(key,nextVal){
   if(!S.completed)return false;
-  if(cur()==='p5'&&!S.p5Initialized&&['t1','t2','t3','miss','cm'].includes(key))return false;
+  if(!isGuardedPart())return false;
   const orig=(S.firstAnswers&&S.firstAnswers[key]!=null)?String(S.firstAnswers[key]).trim():'';
   /* تکمیل یک بخش یا سؤال بی‌پاسخ هرگز نباید در صف انتظار گیر کند؛ فوراً ثبت می‌شود */
   if(orig==='')return false;
@@ -875,7 +880,7 @@ const appCards=ex=>'<ol class="apps">'+APPS.map((a,i)=>`<li>${appIconEl(i)}<div>
 const crList=b=>'<ul class="crl">'+CR.filter(c=>c.b===b).map(c=>`<li><b>${c.n}:</b> ${c.d}</li>`).join('')+'</ul>';
 const anchList=c=>'<ol class="anch">'+c.a.map((t,i)=>`<li><b>${fa(STOPS[i])}٪</b><span>${t}</span></li>`).join('')+'</ol>';
 const filled=k=>(FIELDS[k]||[]).filter(x=>{const v=getVal(x);return v!=null&&String(v).trim()!==''}).length;
-const masthead=t=>`<div class="masthead"><span class="kicker"><i></i> پژوهش کارشناسی ارشد · چارچوب تصمیم‌گیری رسانه خبری</span>${t?`<span class="chip">${t}</span>`:''}</div>`;
+const masthead=(t,badge)=>`<div class="masthead">${badge?`<span class="chip">${badge}</span>`:`<span class="kicker"><i></i> پژوهش کارشناسی ارشد · چارچوب تصمیم‌گیری رسانه خبری</span>`}${t?`<span class="chip">${t}</span>`:''}</div>`;
 const critFilled=ck=>APPS.filter((_,i)=>{const v=getVal(ck+'_'+i);return v!=null&&v!==''}).length;
 const appBranchFilled=(ai,b)=>CR.filter(c=>c.b===b).filter(c=>{const v=getVal(c.k+'_'+ai);return v!=null&&v!==''}).length;
 const IS_APP_CENTRIC=true;
@@ -1159,7 +1164,7 @@ const renderCritWeightItem=c=>`<div class="q" id="q-w${c.k}" data-c="${c.k}" dat
 const R={
 intro:()=>`${masthead('زمان تقریبی: ۲۰ دقیقه')}
 <h1>کدام کاربردهای هوش مصنوعی عاملی برای رسانه شما ارزشمند و قابل اجرا هستند؟</h1>
-<p class="lead">این پرسشنامه بخشی از یک پایان‌نامه کارشناسی ارشد است و هدف آن، ارزیابی میزان جذابیت و امکان‌پذیری هشت کاربرد هوش مصنوعی عاملی از دیدگاه خبرگان رسانه‌های خبری است.</p>
+<p class="lead">این پرسشنامه بخشی از یک پایان‌نامه کارشناسی ارشد است و هدف آن، ارزیابی هفت معیار جذابیت و امکان‌پذیری و هشت کاربرد هوش مصنوعی عاملی از دیدگاه خبرگان رسانه‌های خبری است.</p>
 <div class="def"><b>منظور از «هوش مصنوعی عاملی» (<span class="en">Agentic AI</span>) چیست؟</b>برخلاف ابزارهای معمولی که فقط یک پاسخ می‌دهند و متوقف می‌شوند، هوش مصنوعی عاملی برای رسیدن به یک هدف خبری، چند گام را پشت سر هم انجام می‌دهد و وسط کار، بر اساس نتیجه‌ای که گرفته، خودش تصمیم می‌گیرد سراغ چه ابزار، منبع یا گام بعدی برود.</div>
 <ul class="plain">
 <li>تکمیل این پرسشنامه حدود ۲۰ دقیقه زمان می‌برد.</li>
@@ -1169,8 +1174,8 @@ intro:()=>`${masthead('زمان تقریبی: ۲۰ دقیقه')}
 </ul>
 <div class="thanks-note">پیشاپیش از وقت، دقت و حوصله‌ای که برای تکمیل این پرسشنامه می‌گذارید، صمیمانه سپاسگزارم.</div>`,
 
-p1:()=>`${masthead('')}
-<div class="eyebrow"><span class="chip">بخش ۱ از ۴</span></div><h1>مشخصات حرفه‌ای</h1>
+p1:()=>`${masthead('','بخش ۱ از ۴ · مشخصات حرفه‌ای')}
+<h1>مشخصات حرفه‌ای</h1>
 <p class="mut">این اطلاعات فقط برای توصیف ترکیب متخصصان شرکت‌کننده در هر رسانه استفاده می‌شود.</p>
 <div class="card">
 <div class="q" id="q-media"><label class="ql" for="media">نام رسانه محل فعالیت شما</label><input type="text" id="media" data-k="media" value="${esc(getVal('media')||'')}" autocomplete="organization" placeholder="نام خبرگزاری، روزنامه یا رسانه برخط"></div>
@@ -1183,8 +1188,8 @@ p2:()=>{
 const raw=getVal('wA_pct');
 const hasVal=(raw!=null&&raw!=='');
 const pA=hasVal?Math.min(90,Math.max(10,Number(raw))):50, pF=100-pA;
-return `${masthead('زمان تقریبی: ۵ دقیقه')}
-<div class="eyebrow"><span class="chip">بخش ۲ از ۴</span></div><h1>وزن‌دهی شاخه‌ها و معیارهای ارزیابی</h1>
+return `${masthead('زمان تقریبی: ۵ دقیقه','بخش ۲ از ۴ · وزن‌دهی و معیارها')}
+<h1>وزن‌دهی شاخه‌ها و معیارهای ارزیابی</h1>
 <p class="lead">ابتدا سهم دو شاخه اصلی «جذابیت» و «امکان‌پذیری» را در تصمیم رسانه خود مشخص کنید و سپس در ادامه، اهمیت هر معیار را درون شاخه خودش تعیین نمایید.</p>
 
 <div class="bal-card" id="q-wA_pct">
@@ -1228,9 +1233,9 @@ return `${masthead('زمان تقریبی: ۵ دقیقه')}
 </div>`},
 
 bA:()=>{
-  return `${masthead('زمان تقریبی: ۶ دقیقه')}
+  return `${masthead('زمان تقریبی: ۶ دقیقه','بخش ۳ از ۴ · ارزیابی جذابیت')}
   <div class="branch-banner A">
-    <div class="eyebrow"><span class="chip A">شاخه جذابیت</span><span class="chip">بخش ۳ از ۴ · ارزیابی جذابیت</span></div>
+    <div class="eyebrow"><span class="chip A">شاخه جذابیت</span></div>
     <h1>ارزیابی جذابیت کاربردها (۳ معیار)</h1>
     <p class="sm" style="margin:0;line-height:1.85">در ادامه، هر هشت کاربرد هوش مصنوعی عاملی همراه با تعریف کوتاه، مثال عینی و خروجی آن آورده شده است. برای هر کاربرد، هر سه معیار شاخه جذابیت (<b>ارزش حرفه‌ای</b>، <b>صرفه‌جویی در زمان و فرایند</b> و <b>تناسب با راهبرد رسانه</b>) را امتیازدهی کنید تا مشخص شود پیاده‌سازی درست آن کاربرد چقدر برای رسانه شما ارزش‌آفرین است.</p>
   </div>
@@ -1243,9 +1248,9 @@ bA:()=>{
 },
 
 bF:()=>{
-  return `${masthead('زمان تقریبی: ۸ دقیقه')}
+  return `${masthead('زمان تقریبی: ۸ دقیقه','بخش ۳ از ۴ · ارزیابی امکان‌پذیری')}
   <div class="branch-banner F">
-    <div class="eyebrow"><span class="chip F">شاخه امکان‌پذیری</span><span class="chip">بخش ۳ از ۴ · ارزیابی امکان‌پذیری</span></div>
+    <div class="eyebrow"><span class="chip F">شاخه امکان‌پذیری</span></div>
     <h1>ارزیابی امکان‌پذیری کاربردها (۴ معیار)</h1>
     <p class="sm" style="margin:0;line-height:1.85">همانند توضیح صفحه قبل، در این صفحه نیز همان هشت کاربرد با تعریف، مثال و خروجی خود قرار گرفته‌اند تا همان روند امتیازدهی را این‌بار برای چهار معیار شاخه امکان‌پذیری (<b>آمادگی فناوری و داده</b>، <b>آمادگی تیم و سازمان</b>، <b>مقرون‌به‌صرفه بودن از نظر بودجه</b> و <b>مهارپذیری ریسک و ظرفیت نظارت</b>) انجام دهید و بسنجید رسانه شما با وضعیت فعلی چقدر توان اجرای مسئولانه هر کاربرد را دارد.</p>
   </div>
@@ -1268,16 +1273,15 @@ else if(v!=null&&v!==''){
 }else{cell=`<td class="e"><button type="button" data-goc="${c.k}" data-app="${i}" title="${c.n}: بی‌پاسخ">–</button></td>`}
 return (ci===3?'<td class="gap" aria-hidden="true"></td>':'')+cell
 }).join('')+'</tr>';
-return `${masthead('')}
-<div class="eyebrow"><span class="chip">بخش ۴ از ۴ · مرور امتیازها</span></div><h1>همه امتیازهای شما در یک نگاه</h1>
+return `${masthead('','بخش ۴ از ۴ · مرور امتیازها')}
+<h1>همه امتیازهای شما در یک نگاه</h1>
 <p class="lead">جدول زیر همه انتخاب‌های شما را کنار هم نشان می‌دهد. اگر خواستید امتیازی را اصلاح کنید، کافی است روی همان خانه یا نام معیار بزنید.</p>
 <div class="card" style="padding:12px 10px;overflow-x:auto"><table class="hm"><thead><tr><th class="rn">کاربرد</th>${CR.map((c,ci)=>(ci===3?'<th class="gap"></th>':'')+`<th class="${c.b}" scope="col"><button type="button" data-goc="${c.k}" title="رفتن به ابتدای بخش ${c.n}">${c.s}</button></th>`).join('')}</tr></thead><tbody>${APPS.map((_,i)=>row(i)).join('')}</tbody></table>
 <p class="sm mut" style="margin:6px 8px 0">سه ستون اول جذابیت و چهار ستون بعد امکان‌پذیری است. خانه «نامشخص» همان گزینه «اطلاع ندارم» و خط‌چین یعنی بی‌پاسخ.</p></div>
-${renderSawSummaryCard()}
 ${renderMatrixCard()}`},
 
-p5:()=>`${masthead('')}
-<div class="eyebrow"><span class="chip">بخش ۴ از ۴ · نظرخواهی</span></div><h1>این پرسشنامه به نظرتان چطور بود؟</h1>
+p5:()=>`${masthead('','بخش ۴ از ۴ · نظرخواهی')}
+<h1>این پرسشنامه را چطور ارزیابی می‌کنید؟</h1>
 <div class="card">`+
 TAX.map(t=>`<div class="q" id="q-${t[0]}"><span class="ql">${t[2]}<span class="qd">${t[1]}</span></span>${gradientSlider({name:t[0],tone:'N',labels:T_LBLS,shortLabels:T_LBLS,allowNA:false,val:getVal(t[0]),emptyLabel:'نظری ندارم'})}
 ${t[0]==='t2'?`<label class="ql" for="miss" style="margin-top:14px;font-weight:500">اگر کاربرد مهمی در خبر هست که اینجا از قلم افتاده، بنویسید <span class="qd">اختیاری</span></label><textarea id="miss" data-k="miss">${esc(getVal('miss')||'')}</textarea>`:''}</div>`).join('')+
@@ -1333,6 +1337,7 @@ const unansweredLive=()=>ALLFIELDS.filter(x=>{const v=getVal(x);return v==null||
 function missingByPage(){
   const list=[];
   Object.entries(FIELDS).forEach(([pk,arr])=>{
+    if(pk==='p5')return;
     const missFields=arr.filter(x=>{const v=getVal(x);return v==null||String(v).trim()===''});
     if(missFields.length)list.push({pk,title:STEP_TITLE[pk],count:missFields.length,first:missFields[0]});
   });
@@ -1447,7 +1452,7 @@ function payload(overrideStatus){
   const rs=rows(), saw=computeSAW();
   const st=overrideStatus||(S.submitted?'submitted':'draft');
   return {
-    questionnaire:'thesis-v56-appcentric',
+    questionnaire:'thesis-v59-appcentric',
     session_id:S.sid,
     invite_code:S.inviteCode||'',
     status:st,
@@ -1529,6 +1534,7 @@ function buildReportHtml(isModal){
   <p>زمان پنهان (جداگانه): ${mmss(hid)} · شروع: <span class="t">${S.start||'—'}</span> · پایان: <span class="t">${S.end||'—'}</span></p>
   <div class="diag">${chips}</div>
   ${(!isModal&&missPages.length)?`<div class="unans-warn" style="margin:0 0 14px"><div>برای تکمیل مستقیم موارد بی‌پاسخ، روی هر بخش بزنید:</div>${unansPillsHtml(missPages)}</div>`:""}
+  ${renderSawSummaryCard()}
   <div style="margin:18px 0"><div class="tr h"><span>بخش و صفحه</span><span></span><span class="v">زمان</span><span class="v">تغییر</span><span class="v">بازدید</span></div>${partRows}</div>
   ${isModal?`<div class="row">
     <button class="btn pri" id="${pfx}dlc" type="button">دانلود CSV تحلیلی (افقی)</button>
@@ -1545,8 +1551,8 @@ function bindExportBlock(pfx){
   const refreshJson=()=>JSON.stringify(payload(),null,1);
   outEl.textContent=refreshJson();
   const dlc=$(pfx+'dlc'), dlj=$(pfx+'dlj'), cp=$(pfx+'cp'), cpm=$(pfx+'cpm');
-  if(dlc)dlc.onclick=()=>dl('questionnaire_v56_wide.csv',wideCsv(),'text/csv;charset=utf-8');
-  if(dlj)dlj.onclick=()=>dl('questionnaire_v56_full.json',refreshJson(),'application/json');
+  if(dlc)dlc.onclick=()=>dl('questionnaire_v59_wide.csv',wideCsv(),'text/csv;charset=utf-8');
+  if(dlj)dlj.onclick=()=>dl('questionnaire_v59_full.json',refreshJson(),'application/json');
   if(cp)cp.onclick=()=>{
     const j=refreshJson();
     outEl.textContent=j;
@@ -2215,8 +2221,9 @@ m.addEventListener('click',e=>{
   if(gom){goToMissing(gom.dataset.gomiss,gom.dataset.mfield);return}
   const bpk=e.target.closest('[data-balpick]');
   if(bpk){
-    const pA=Math.min(90,Math.max(10,Number(bpk.dataset.balpick)));
-    setAnswer('wA_pct',String(pA),nv=>paintBal(nv));
+    const pA=String(Math.min(90,Math.max(10,Number(bpk.dataset.balpick))));
+    const next=(String(getVal('wA_pct')||'')===pA)?undefined:pA;
+    setAnswer('wA_pct',next,nv=>paintBal(nv));
     return;
   }
   const goc=e.target.closest('[data-goc]');
@@ -2257,11 +2264,10 @@ m.addEventListener('input',e=>{
   }
   if(t.dataset.k){
     const orig=(S.firstAnswers&&S.firstAnswers[t.dataset.k]!=null)?String(S.firstAnswers[t.dataset.k]).trim():'';
-    const isFirstP5=(cur()==='p5'&&!S.p5Initialized&&['miss','cm'].includes(t.dataset.k));
-    if(!S.completed||isFirstP5||orig===''){
+    if(!S.completed||!isGuardedPart()||orig===''){
       const val=t.value;
       if(val==null||val.trim()==='')delete S.a[t.dataset.k];else S.a[t.dataset.k]=val;
-      if(S.firstAnswers&&(isFirstP5||orig==='')){
+      if(S.firstAnswers&&(!isGuardedPart()||orig==='')){
         if(val==null||val.trim()==='')delete S.firstAnswers[t.dataset.k];else S.firstAnswers[t.dataset.k]=val;
       }
       delete S.pending[t.dataset.k];
@@ -2819,7 +2825,7 @@ $('bk').onclick=()=>{S.ret=null;S.reportRet=null;go(Math.max(0,S.step-1))};
 const dr=$('drw');
 $('ti').innerHTML=`<div class="hsec">
 <h3>هوش مصنوعی عاملی چیست؟</h3>
-<p>برخلاف ابزارهای معمولی که فقط به یک درخواست پاسخ می‌دهند و متوقف می‌شوند، <b>هوش مصنوعی عاملی</b> برای رسیدن به یک هدف خبری مشخص، کار را در چند گام پیوسته پیش می‌برد، نتیجه هر مرحله را می‌سنجد و بر پایه آن تصمیم می‌گیرد سراغ چه ابزار، منبع یا قدم بعدی برود.</p>
+<p>برخلاف ابزارهای معمولی که فقط به یک درخواست پاسخ می‌دهند و متوقف می‌شوند، هوش مصنوعی عاملی برای رسیدن به یک هدف خبری مشخص، کار را در چند گام پیوسته پیش می‌برد، نتیجه هر مرحله را می‌سنجد و بر پایه آن تصمیم می‌گیرد سراغ چه ابزار، منبع یا قدم بعدی برود.</p>
 </div>
 <div class="hsec">
 <h3>جایگاه آن در رسانه و خبرگزاری</h3>
