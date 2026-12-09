@@ -15,20 +15,20 @@
 --B:#2563eb;--Bbg:#e8f1fd;
 --N:#2c2a33;--on:#ffffff;--ok:#0b6b3a;--warn:#9a5b00;--warnbg:#fdf3dc;--red:#b91c1c;--redbg:#fde8e8;--na:#6b6760;--nabg:#ebe7df;
 --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.045);
---app0:#0284c7;--app1:#6b3e26;--app2:#be123c;--app3:#4f46e5;--app4:#15803d;--app5:#a16207;--app6:#c026d3;--app7:#4d7c0f;
+--app0:#1d8eca;--app1:#7c5139;--app2:#c73256;--app3:#615ae7;--app4:#2c8d50;--app5:#af7420;--app6:#c541d5;--app7:#5f8b27;
 color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
 --bg:#111215;--card:#1a1b1f;--ink:#ececf0;--mut:#a4a2aa;--pan:#24252b;--rule:#35363d;
 --A:#fb9b5a;--A2:#c85a20;--Abg:#3a2318;--F:#3dd5c3;--F2:#15847a;--Fbg:#12302d;
 --B:#60a5fa;--Bbg:#17253d;
 --N:#ececf0;--on:#111215;--ok:#6fd39c;--warn:#f5be58;--warnbg:#362912;--red:#f87171;--redbg:#3b1518;--na:#a4a2aa;--nabg:#2a2b32;
---app0:#38bdf8;--app1:#d4a373;--app2:#fb7185;--app3:#818cf8;--app4:#4ade80;--app5:#facc15;--app6:#e879f9;--app7:#a3e635;--shadow:none;color-scheme:dark}}
+--app0:#50c3f6;--app1:#d7ac82;--app2:#f98394;--app3:#9099f7;--app4:#5fdf8e;--app5:#f8d136;--app6:#ea8af8;--app7:#aee74f;--shadow:none;color-scheme:dark}}
 :root[data-theme=dark]{
 --bg:#111215;--card:#1a1b1f;--ink:#ececf0;--mut:#a4a2aa;--pan:#24252b;--rule:#35363d;
 --A:#fb9b5a;--A2:#c85a20;--Abg:#3a2318;--F:#3dd5c3;--F2:#15847a;--Fbg:#12302d;
 --B:#60a5fa;--Bbg:#17253d;
 --N:#ececf0;--on:#111215;--ok:#6fd39c;--warn:#f5be58;--warnbg:#362912;--red:#f87171;--redbg:#3b1518;--na:#a4a2aa;--nabg:#2a2b32;
---app0:#38bdf8;--app1:#d4a373;--app2:#fb7185;--app3:#818cf8;--app4:#4ade80;--app5:#facc15;--app6:#e879f9;--app7:#a3e635;--shadow:none;color-scheme:dark}
+--app0:#50c3f6;--app1:#d7ac82;--app2:#f98394;--app3:#9099f7;--app4:#5fdf8e;--app5:#f8d136;--app6:#ea8af8;--app7:#aee74f;--shadow:none;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:168px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 Vazirmatn,Tahoma,sans-serif;overflow-x:clip;transition:background .2s,color .2s}
@@ -50,7 +50,7 @@ body.view-mode .ib.rep-btn{display:inline-flex}
 .ib:focus-visible,.btn:focus-visible{outline:3px solid var(--F);outline-offset:2px}
 
 /* Continuous single progress bar per part with invisible proportional hover/click zones */
-.parts{max-width:920px;margin:0 auto;padding:0 16px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.parts{max-width:920px;margin:0 auto;padding:0 16px 10px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pcol{display:flex;flex-direction:column;gap:4px}
 .pbar-wrap{position:relative;height:14px;display:flex;align-items:center}
 .pbar-track{position:relative;width:100%;height:6px;border-radius:99px;background:var(--pan);overflow:hidden;transition:height .15s}
@@ -136,7 +136,7 @@ ul.plain li{line-height:1.78}
 .link-btn:hover{color:var(--ink)}
 body.on-intro main{padding-bottom:170px}
 body.on-intro .fin{justify-content:space-between;gap:6px 10px}
-body.on-intro #bk,body.on-intro #st,body.on-intro .ft-mid{display:none}
+body.on-intro #bk,body.on-intro #st{display:none}
 
 /* Justify ONLY مثال: and خروجی: inside app explanation cards */
 .app-ex-box .ex-row span:last-child{text-align:justify}
@@ -443,7 +443,8 @@ section.crit-sec{scroll-margin-top:168px;margin-bottom:24px}
 .chero .cd{font-size:13.5px;color:var(--mut);margin:0}
 
 .anch{list-style:none;margin:6px 0 2px;padding:0;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-.anch li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:8px;padding:6px 12px;font-size:13.5px;line-height:1.65;border-top:1px solid var(--rule);background:var(--pan)}
+.anch li{display:flex;align-items:baseline;gap:5px;padding:6px 12px;font-size:13.5px;line-height:1.65;border-top:1px solid var(--rule);background:var(--pan)}
+.anch li>b{flex:none}
 .anch li:first-child{border-top:0}
 .anch b{font-weight:800;font-size:13.5px}
 .A .anch b{color:var(--A)}.F .anch b{color:var(--F)}
@@ -528,7 +529,7 @@ details.cdet[open] summary::before{content:"−";font-weight:800}
 /* review heatmap + live matrix */
 .hm{width:95%;border-collapse:separate;border-spacing:4px 3px;table-layout:fixed;margin:8px 0}
 .hm th{font-size:12.2px;font-weight:700;color:var(--mut);padding:3px 0;line-height:1.35;vertical-align:bottom;white-space:nowrap;letter-spacing:-.01em}
-.hm th.A{color:var(--A)}.hm th.F{color:var(--F)}
+.hm th.A,.hm th.F{color:var(--ink)}
 .hm th.rn{text-align:right;width:29%;white-space:nowrap;padding-left:6px}
 .hm th button{all:unset;cursor:pointer;display:block;width:100%;text-align:center;padding:3px 0;border-radius:6px;white-space:nowrap}
 .hm th button:hover{background:var(--pan);text-decoration:underline}
@@ -542,26 +543,17 @@ details.cdet[open] summary::before{content:"−";font-weight:800}
 .hm .gap{width:8px}
 .live-matrix-svg{width:100%;max-width:460px;height:auto;display:block;margin:8px auto}
 
-/* footer nav + red apply + undo + last page dual buttons */
+/* footer nav + last page dual buttons */
 nav.ft{position:fixed;bottom:0;left:0;right:0;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--rule);z-index:8}
 .fin{max-width:920px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .btn{min-height:44px;padding:0 16px;border-radius:11px;border:1.5px solid var(--ink);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:600}
 .btn:hover{background:var(--pan)}
 .btn.pri{background:var(--ink);color:var(--bg);font-weight:800}
 .btn.pri:hover{opacity:.9;background:var(--ink)}
-.btn.red{background:var(--red);border-color:var(--red);color:var(--on);font-weight:800}
-.btn.red:hover{opacity:.92;background:var(--red)}
-.btn.undo{border-color:var(--warn);color:var(--warn);background:var(--warnbg);font-weight:700}
-.btn.undo:hover{background:color-mix(in srgb,var(--warn) 18%,var(--card))}
 .btn.smbtn{min-height:38px;padding:0 12px;font-size:13px;border-radius:9px}
 .stat{flex:1;text-align:center;font-size:13.5px;color:var(--mut);min-width:100px}
 .stat b{color:var(--ink)}
-.ft-mid{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .ft-end{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.red-wrap{display:none;align-items:center;gap:6px;flex-wrap:wrap}
-.red-wrap.on{display:inline-flex}
-.undo-wrap{display:none;align-items:center}
-.undo-wrap.on{display:inline-flex}
 
 /* drawer */
 .drw{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:30}
@@ -693,10 +685,797 @@ html[dir=ltr] .drw .in{right:auto;left:0;box-shadow:10px 0 30px rgba(0,0,0,.2)}
 .ib.lang-btn{min-width:44px;padding:0 10px;font-weight:800;font-size:13px;letter-spacing:.02em}
 .ib.lang-btn #langLbl{display:inline-block;line-height:1;transform:translateY(1.5px)}
 html[dir=ltr] .ib.lang-btn #langLbl{transform:translateY(0)}
+
+/* ========== Editorial Typography, Dynamic Scroll Bar, Intro Cards, 4x2 App Bar & Review Insights ========== */
+body{
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+
+
+/* Dynamic scroll-progress bar at top of header (RTL: right->left, LTR: left->right) */
+.scroll-prog{
+  position:relative;width:100%;height:3.5px;
+  background:color-mix(in srgb,var(--rule) 55%,transparent);
+  overflow:hidden;
+}
+.scroll-prog-fill{
+  position:absolute;top:0;bottom:0;right:0;width:0%;
+  background:linear-gradient(to left,var(--A),var(--F),var(--B));
+  transition:width .08s linear;
+}
+html[dir=ltr] .scroll-prog-fill{
+  right:auto;left:0;
+  background:linear-gradient(to right,var(--A),var(--F),var(--B));
+}
+
+/* Intro page: tinted definition box + 2x2 icon tiles */
+.def{
+  border:1px solid color-mix(in srgb,var(--A) 22%,var(--rule));
+  background:linear-gradient(135deg,color-mix(in srgb,var(--Abg) 52%,var(--card)),var(--pan));
+  border-radius:14px;padding:15px 18px;
+}
+.def b{color:var(--A);font-size:14px;margin-bottom:4px}
+.intro-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.intro-tile{
+  display:flex;align-items:flex-start;gap:11px;
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:13px 14px;box-shadow:var(--shadow);
+}
+.intro-tile .it-ico{
+  width:36px;height:36px;border-radius:10px;flex:none;
+  display:grid;place-items:center;
+  background:var(--Fbg);color:var(--F);
+  border:1px solid color-mix(in srgb,var(--F) 24%,var(--rule));
+}
+.intro-tile:nth-child(2) .it-ico{background:var(--Abg);color:var(--A);border-color:color-mix(in srgb,var(--A) 24%,var(--rule))}
+.intro-tile:nth-child(3) .it-ico{background:var(--Bbg);color:var(--B);border-color:color-mix(in srgb,var(--B) 24%,var(--rule))}
+.intro-tile:nth-child(4) .it-ico{background:var(--pan);color:var(--ink);border-color:var(--rule)}
+.intro-tile .it-ico svg{width:18px;height:18px}
+.intro-tile b{display:block;font-size:14px;line-height:1.4;margin-bottom:2px}
+.intro-tile span{display:block;font-size:13px;line-height:1.62;color:var(--mut)}
+@media(max-width:640px){.intro-grid{grid-template-columns:1fr}}
+
+/* Part 3: 4x2 8-Application Overview & Quick-Jump Card (below green/blue hints) */
+.eval-bar{
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:12px 14px;margin:0 0 16px;box-shadow:var(--shadow);
+}
+.eval-bar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.eval-bar-stat{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13.5px;font-weight:700}
+.app-stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.astep{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:7px 10px;border-radius:11px;border:1.5px solid var(--rule);
+  background:var(--bg);font-size:12.4px;font-weight:700;color:var(--mut);
+  transition:all .14s;min-height:38px;
+}
+.astep:hover{border-color:var(--ac,var(--ink));color:var(--ink);background:var(--card)}
+.astep.cur{
+  background:var(--card);
+  border-color:var(--ac);color:var(--ink);
+}
+.astep.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--rule))}
+.astep-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.astep-bd{
+  flex:none;font-size:11px;font-weight:800;padding:1px 6px;border-radius:99px;
+  background:var(--pan);color:var(--mut);direction:ltr;unicode-bidi:isolate;
+}
+.astep.cur .astep-bd{background:var(--ac);color:var(--on)}
+.astep.done .astep-bd{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+@media(max-width:760px){.app-stepper{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Review page (Part 4, Page 1): 4 live insight cards */
+.ins-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.ins-tile{
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px;
+}
+.ins-tile .ik{font-size:12px;font-weight:700;color:var(--mut)}
+.ins-tile .iv{font-size:21px;font-weight:800;line-height:1.25;color:var(--ink)}
+.ins-tile.A .iv{color:var(--A)}.ins-tile.F .iv{color:var(--F)}.ins-tile.ok .iv{color:var(--ok);font-size:15px;line-height:1.45}
+
+/* ========== Unified Part 2: Compact Collapsible Weights + Focused 1-by-1 Applications ========== */
+.wt-det{
+  background:var(--card);border:1px solid var(--rule);border-radius:16px;
+  box-shadow:var(--shadow);margin:0 0 16px;overflow:hidden;
+}
+.wt-det>summary{
+  list-style:none;cursor:pointer;padding:13px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:color-mix(in srgb,var(--pan) 55%,var(--card));
+  border-bottom:1px solid transparent;user-select:none;transition:background .15s;
+}
+.wt-det[open]>summary{border-bottom-color:var(--rule)}
+.wt-det>summary::-webkit-details-marker{display:none}
+.wt-det>summary:hover{background:var(--pan)}
+.wt-sum-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.wt-sum-l b{font-size:15.5px;color:var(--ink)}
+.wt-sum-r{display:flex;align-items:center;gap:8px}
+.wt-tog-lbl{font-size:12px;font-weight:700;color:var(--mut)}
+.wt-det[open] .wt-tog-lbl::before{content:"▲ "}
+.wt-det:not([open]) .wt-tog-lbl::before{content:"▼ "}
+.wt-body{padding:14px 16px 16px}
+.bal-mini{
+  background:var(--bg);border:1px solid var(--rule);border-radius:12px;
+  padding:12px 14px;margin-bottom:14px;scroll-margin-top:168px;transition:background .2s;
+}
+.bal-mini.focus-flash{background:var(--warnbg)}
+.bal-mini-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;font-size:13.5px}
+.bal-mini-top{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.bal-mini .bal-box{padding:8px 12px;border-radius:10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.bal-mini .bal-box .lbl{font-size:12.8px}
+.bal-mini .bal-box .pct{font-size:21px;margin:0}
+.bal-mini .bal-bar-wrap{height:28px;margin:2px 0}
+.bal-mini .bal-scale{height:22px;font-size:11.5px;margin-top:1px}
+.wt-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.wt-col{
+  border:1px solid var(--rule);border-radius:12px;padding:11px 12px;
+  background:var(--bg);border-top:4px solid var(--ink);
+}
+.wt-col.A{border-top-color:var(--A)}.wt-col.F{border-top-color:var(--F)}
+.wt-col-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.wt-col-hd b{font-size:14px}
+.wt-row{padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent);scroll-margin-top:168px;border-radius:8px;transition:background .2s;display:flex;flex-direction:column}
+.wt-row:last-child{border-bottom:0;padding-bottom:8px}
+.wt-row.focus-flash{background:var(--warnbg)}
+.wt-row-hd{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+.wt-row-nm{display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700;color:var(--ink)}
+.wt-row-nm .wico{width:17px;height:17px;display:inline-flex;flex:none}
+.wt-col.A .wico{color:var(--A)}.wt-col.F .wico{color:var(--F)}
+.wt-row-val{font-size:11.5px;font-weight:700;color:var(--mut);white-space:nowrap}
+.wt-col.A .wt-row-val.on{color:var(--A)}.wt-col.F .wt-row-val.on{color:var(--F)}
+.wt-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.wt-pill{
+  border:1.5px solid var(--rule);background:var(--card);border-radius:7px;
+  min-height:34px;padding:2px 2px;font-size:12px;font-weight:700;color:var(--mut);
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1.15;transition:all .12s;
+}
+.wt-pill:hover{border-color:var(--ink);color:var(--ink)}
+.wt-pill small{font-size:9.3px;font-weight:500;opacity:.85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wt-col.A .wt-pill.on{background:var(--A);border-color:var(--A);color:var(--on)}
+.wt-col.F .wt-pill.on{background:var(--F);border-color:var(--F);color:var(--on)}
+body.view-mode .wt-pill{cursor:default}
+
+/* Focused 1-by-1 Applications + Optional Show-All Toggle */
+.eval-mode-btn{
+  border:1.5px solid var(--rule);background:var(--pan);color:var(--ink);
+  border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:5px;transition:all .14s;
+}
+.eval-mode-btn:hover{border-color:var(--ink);background:var(--card)}
+.eval-mode-btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.eval-grid.is-focused section.app-sec{display:none;margin-bottom:14px}
+.eval-grid.is-focused section.app-sec.is-cur{display:block;animation:fade .22s ease-out}
+.app-ex-det{margin-top:8px}
+.app-ex-det>summary{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:12.8px;font-weight:700;color:var(--ac,var(--F));
+  background:color-mix(in srgb,var(--ac,var(--F)) 10%,var(--card));
+  border:1px solid color-mix(in srgb,var(--ac,var(--F)) 28%,var(--rule));
+  border-radius:99px;padding:3px 12px;cursor:pointer;list-style:none;user-select:none;
+  transition:all .14s;
+}
+.app-ex-det>summary::-webkit-details-marker{display:none}
+.app-ex-det>summary:hover{background:color-mix(in srgb,var(--ac,var(--F)) 18%,var(--card))}
+.app-ex-det>summary::before{content:"+";font-weight:800}
+.app-ex-det[open]>summary::before{content:"−"}
+.app-ex-det .app-ex-box{margin-top:8px;animation:fade .16s ease-out}
+.app-nav-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:12px;padding:12px 14px;border-radius:14px;
+  background:var(--card);border:1px solid var(--rule);box-shadow:var(--shadow);
+}
+.app-nav-bar .an-mid{font-size:13px;font-weight:700;color:var(--mut)}
+.app-nav-bar .an-mid.ok{color:var(--ok)}
+.app-nav-btn{
+  min-height:40px;padding:0 16px;border-radius:10px;border:1.5px solid var(--rule);
+  background:var(--bg);color:var(--ink);font-size:13.8px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:all .14s;
+}
+.app-nav-btn:hover:not(:disabled){border-color:var(--ink);background:var(--card)}
+.app-nav-btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.app-nav-btn.pri.ready{background:var(--ok);border-color:var(--ok);color:var(--on)}
+.app-nav-btn:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:800px){.wt-cols{grid-template-columns:1fr}}
+@media(max-width:560px){.bal-mini-top{grid-template-columns:1fr}}
+
+/* ========== Exp2: Readable Weights + Compact Stacked Accordion Applications ========== */
+.wt-row-d{font-size:12px;color:var(--mut);line-height:1.55;margin:0 0 6px}
+.bal-mini-desc{font-size:12.5px;color:var(--mut);line-height:1.6;margin:0 0 8px}
+
+/* Stacked Accordion Application Cards */
+.app-acc-list{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+details.app-acc{
+  background:var(--card);
+  border-style:solid;
+  border-width:4px 1px 1px 1px;
+  border-color:var(--ac,var(--ink)) color-mix(in srgb,var(--ac,var(--ink)) 48%,transparent) color-mix(in srgb,var(--ac,var(--ink)) 48%,transparent) color-mix(in srgb,var(--ac,var(--ink)) 48%,transparent);
+  border-radius:14px;
+  box-shadow:var(--shadow);overflow:visible;position:relative;scroll-margin-top:168px;
+  transition:border-color .16s;
+}
+details.app-acc[open],details.app-acc:hover{
+  border-color:var(--ac,var(--ink)) color-mix(in srgb,var(--ac,var(--ink)) 68%,transparent) color-mix(in srgb,var(--ac,var(--ink)) 68%,transparent) color-mix(in srgb,var(--ac,var(--ink)) 68%,transparent);
+}
+
+/* Floating Option Pop-up Tooltip (Criteria Weights & Applications) */
+.opt-pop{
+  position:fixed;z-index:60;pointer-events:none;
+  max-width:min(340px,calc(100vw - 24px));
+  padding:8px 12px;border-radius:11px;
+  background:var(--card);color:var(--ink);
+  border:1.5px solid var(--rule);
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+  font-size:12.5px;line-height:1.6;
+  opacity:0;transform:translateY(4px);
+  transition:opacity .12s ease,transform .12s ease;
+}
+.opt-pop.on{opacity:1;transform:translateY(0)}
+.opt-pop.A{background:color-mix(in srgb,var(--Abg) 82%,var(--card));border-color:color-mix(in srgb,var(--A) 55%,var(--rule))}
+.opt-pop.A b{color:var(--A);font-weight:800}
+.opt-pop.F{background:color-mix(in srgb,var(--Fbg) 82%,var(--card));border-color:color-mix(in srgb,var(--F) 55%,var(--rule))}
+.opt-pop.F b{color:var(--F);font-weight:800}
+.opt-pop.na{background:var(--nabg);color:var(--na);border-color:color-mix(in srgb,var(--na) 45%,var(--rule))}
+.opt-pop.na b{color:var(--ink);font-weight:800}
+.sec-intro-card{margin:16px 0 12px;padding:15px 18px}
+.sec-intro-card h2{margin:0 0 5px;font-size:clamp(19px,3.2vw,23px)}
+.sec-intro-card p{margin:0}
+details.app-acc>summary{
+  list-style:none;cursor:pointer;padding:12px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  user-select:none;transition:background .15s;border-radius:10px;
+}
+details.app-acc[open]>summary{
+  border-bottom:1px solid var(--rule);border-radius:10px 10px 0 0;
+  background:color-mix(in srgb,var(--ac) 6%,var(--card));
+}
+details.app-acc>summary::-webkit-details-marker{display:none}
+details.app-acc>summary:hover{background:color-mix(in srgb,var(--ac) 8%,var(--card))}
+.acc-sum-main{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.acc-sum-main .ico-badge{
+  width:38px;height:38px;border-radius:10px;flex:none;
+  background:color-mix(in srgb,var(--ac) 13%,var(--card));
+  color:var(--ac);border-color:color-mix(in srgb,var(--ac) 32%,var(--rule));
+}
+.acc-sum-main .ico-badge svg{width:19px;height:19px}
+.acc-sum-txt{min-width:0;flex:1}
+.acc-sum-txt h2{margin:0;font-size:17px;line-height:1.35;color:var(--ink)}
+.acc-sum-txt p{margin:2px 0 0;font-size:13.2px;color:var(--mut);line-height:1.5}
+.acc-sum-r{display:flex;align-items:center;gap:8px;flex:none}
+.acc-cnt{
+  font-size:12px;font-weight:800;padding:2px 9px;border-radius:99px;
+  background:var(--pan);color:var(--mut);direction:ltr;unicode-bidi:isolate;
+}
+.acc-cnt.ok{background:color-mix(in srgb,var(--ok) 16%,var(--card));color:var(--ok)}
+.acc-chev{font-size:12px;color:var(--mut);transition:transform .18s}
+details.app-acc[open] .acc-chev{transform:rotate(180deg)}
+
+.acc-body{padding:12px 16px 14px}
+.acc-body .app-ex-box{margin:0 0 12px;border-right-color:color-mix(in srgb,var(--ac) 52%,var(--rule))}
+html[dir=ltr] .acc-body .app-ex-box{border-left-color:color-mix(in srgb,var(--ac) 52%,var(--rule))}
+
+/* Compact 2-column criterion rows inside each application */
+.c-group-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:800;margin:8px 0 4px;
+}
+.c-group-hd.A{background:var(--Abg);color:var(--A)}
+.c-group-hd.F{background:var(--Fbg);color:var(--F)}
+.c-group-hd small{font-weight:500;color:var(--mut);font-size:11.5px}
+
+.crow{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,46%);gap:12px;align-items:center;
+  padding:8px 6px;border-bottom:1px solid color-mix(in srgb,var(--rule) 75%,transparent);
+  border-radius:8px;transition:background .15s;scroll-margin-top:168px;position:relative;
+}
+.crow:last-child,.crow:has(+.c-group-hd){border-bottom:0}
+.crow.focus-flash{background:var(--warnbg)}
+.crow-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.crow-ttl{display:flex;align-items:center;gap:6px;font-size:13.8px;font-weight:700;color:var(--ink)}
+.crow-ttl .cico{width:17px;height:17px;display:inline-flex;flex:none}
+.crow.A .cico{color:var(--A)}.crow.F .cico{color:var(--F)}
+.crow-q{font-size:12.3px;color:var(--mut);line-height:1.5;margin:0}
+.crow-lv-prev{
+  font-size:11.8px;line-height:1.5;margin-top:3px;padding:4px 8px;border-radius:7px;
+  display:none;
+}
+.crow-lv-prev.on{display:block}
+.crow.A .crow-lv-prev.hl{background:var(--Abg);color:var(--ink);border-right:3px solid var(--A)}
+.crow.F .crow-lv-prev.hl{background:var(--Fbg);color:var(--ink);border-right:3px solid var(--F)}
+.crow-lv-prev.na{background:var(--nabg);color:var(--na);border-right:3px solid var(--na)}
+html[dir=ltr] .crow.A .crow-lv-prev.hl{border-right:0;border-left:3px solid var(--A)}
+html[dir=ltr] .crow.F .crow-lv-prev.hl{border-right:0;border-left:3px solid var(--F)}
+html[dir=ltr] .crow-lv-prev.na{border-right:0;border-left:3px solid var(--na)}
+
+.crow-ctrl{display:flex;align-items:center;gap:5px}
+.crow-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;flex:1}
+.cpill{
+  border:1.5px solid var(--rule);background:var(--card);border-radius:7px;
+  min-height:36px;padding:2px 2px;font-size:12.2px;font-weight:700;color:var(--mut);
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1.15;transition:all .12s;
+}
+.cpill:hover{border-color:var(--ink);color:var(--ink)}
+.cpill small{font-size:9px;font-weight:500;opacity:.85;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.crow.A .cpill.on{background:var(--A);border-color:var(--A);color:var(--on)}
+.crow.F .cpill.on{background:var(--F);border-color:var(--F);color:var(--on)}
+.crow .na-btn{min-height:36px;padding:0 8px;font-size:11.5px;border-radius:7px}
+body.view-mode .cpill{cursor:default}
+
+@media(max-width:780px){
+  .crow{grid-template-columns:1fr;gap:7px;padding:10px 4px}
+  .crow-ctrl{width:100%}
+}
+
+/* ========== v28: Exact Weight Alignment + Compact Survey Pills ========== */
+.tax-card{padding:12px 16px;margin:12px 0}
+.tax-q{padding:9px 4px;border-bottom:1px solid color-mix(in srgb,var(--rule) 75%,transparent);scroll-margin-top:168px;border-radius:8px;transition:background .2s}
+.tax-q:last-child{border-bottom:0;padding-bottom:2px}
+.tax-q.focus-flash{background:var(--warnbg)}
+.tax-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,46%);gap:12px;align-items:center}
+.tax-hd{display:flex;flex-direction:column;gap:1px;min-width:0}
+.tax-hd .tql{font-weight:700;font-size:13.8px;line-height:1.5;color:var(--ink)}
+.tax-hd .tqd{font-size:11.8px;color:var(--mut);font-weight:500}
+.tax-pills{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.tpill{
+  border:1.5px solid var(--rule);background:var(--card);border-radius:7px;
+  min-height:34px;padding:2px 2px;font-size:12px;font-weight:700;color:var(--mut);
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1.15;transition:all .12s;text-align:center;
+}
+.tpill:hover{border-color:var(--ink);color:var(--ink)}
+.tpill small{font-size:9px;font-weight:500;opacity:.86;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tpill.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.tpill:focus-visible{outline:3px solid var(--F);outline-offset:2px}
+body.view-mode .tpill{cursor:default}
+.opt-ta-wrap{margin-top:8px}
+.opt-ta-wrap .ql{font-size:13px;margin-bottom:4px;font-weight:600}
+.opt-ta-wrap .qd{display:inline;font-size:12px;margin-inline-start:6px}
+.opt-ta-wrap textarea{min-height:52px;padding:7px 10px;font-size:14px;line-height:1.55}
+@media(max-width:760px){
+  .tax-row{grid-template-columns:1fr;gap:7px}
+}
+@media(max-width:560px){
+  .tax-pills{gap:3px}
+  .tpill{padding:2px 1px;font-size:11.5px;min-height:33px}
+  .tpill small{font-size:8.6px}
+}
+
+/* ========== v30: Compact & Visually Engaging Professional Profile (p1) ========== */
+.p1-hero{
+  --p1h:#3b5bdb;--p1hbg:#edf2ff;
+  display:flex;align-items:center;gap:14px;
+  background:var(--card);
+  border:1px solid var(--rule);
+  border-radius:14px;padding:14px 18px;margin:0 0 12px;box-shadow:var(--shadow);
+}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .p1-hero{--p1h:#748ffc;--p1hbg:#1d2542}}
+:root[data-theme=dark] .p1-hero{--p1h:#748ffc;--p1hbg:#1d2542}
+.p1-hero-ico{
+  width:44px;height:44px;border-radius:12px;flex:none;
+  display:grid;place-items:center;
+  background:var(--p1hbg);color:var(--p1h);
+  border:1px solid color-mix(in srgb,var(--p1h) 30%,var(--rule));
+}
+.p1-hero-ico svg{width:22px;height:22px}
+.p1-hero h1{margin:0 0 2px;font-size:clamp(21px,3.6vw,26px);line-height:1.3}
+.p1-hero p{margin:0;font-size:13.5px;line-height:1.6}
+
+.p1-card{padding:14px 18px;margin:0;border-radius:14px}
+.p1-card .q{padding:11px 0}
+.p1-card .q:first-child{padding-top:2px}
+.p1-card .q:last-child{padding-bottom:2px}
+.p1-ql{
+  display:flex;align-items:center;gap:8px;
+  font-weight:700;font-size:14.2px;margin-bottom:7px;color:var(--ink);
+}
+.p1-qico{
+  width:26px;height:26px;border-radius:8px;flex:none;
+  display:grid;place-items:center;
+  background:var(--pan);color:var(--F);
+  border:1px solid color-mix(in srgb,var(--F) 22%,var(--rule));
+}
+.p1-qico.A{background:var(--Abg);color:var(--A);border-color:color-mix(in srgb,var(--A) 22%,var(--rule))}
+.p1-qico.B{background:var(--Bbg);color:var(--B);border-color:color-mix(in srgb,var(--B) 22%,var(--rule))}
+.p1-qico.F{background:var(--Fbg);color:var(--F);border-color:color-mix(in srgb,var(--F) 22%,var(--rule))}
+.p1-qico svg{width:14px;height:14px}
+
+.p1-card input[type=text]{padding:9px 12px;font-size:14.8px}
+.p1-card .roles{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.p1-card .rc-btn{padding:9px 12px;border-radius:10px;display:flex;flex-direction:column;gap:1px}
+.p1-card .rc-btn b{font-size:14px;line-height:1.35}
+.p1-card .rc-btn small{font-size:12px;line-height:1.45;margin-top:0}
+.p1-card .rc-btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.p1-card .rc-btn.on small{color:color-mix(in srgb,var(--bg) 78%,transparent)}
+.p1-card .seg{gap:5px}
+.p1-card .opt-btn{min-height:36px;padding:0 11px;font-size:13.4px;border-radius:9px}
+.p1-card .opt-btn.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+@media(max-width:640px){
+  .p1-card .roles{grid-template-columns:1fr}
+  .p1-hero{padding:12px 14px}
+}
+
+/* ========== v48 Redesign: Clean Weights + Single-Header Matrix Cards + Crisp Tactile Options ========== */
+.v46-hd{
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:14px 18px;margin:0 0 12px;box-shadow:var(--shadow);
+}
+.v46-hd h1{margin:0 0 4px;font-size:clamp(19px,3.2vw,24px);line-height:1.35}
+.v46-hd p{margin:0;font-size:13.5px;line-height:1.68;text-align:justify}
+.v46-wcard{
+  background:var(--card);border:1px solid var(--rule);border-radius:16px;
+  padding:14px 16px 16px;box-shadow:var(--shadow);margin:0 0 14px;
+}
+.bal-mini-desc{font-size:12.8px;color:var(--mut);line-height:1.7;margin:0 0 10px;text-align:justify}
+
+/* Compact 4x2 progress jump bar */
+.v46-bar{
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:10px 12px;margin:0 0 14px;box-shadow:var(--shadow);
+}
+.v46-bar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.v46-jchip{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 10px;border-radius:10px;border:1.5px solid var(--rule);
+  background:var(--bg);font-size:12.2px;font-weight:700;color:var(--mut);
+  transition:all .14s;min-height:36px;
+}
+.v46-jchip:hover{border-color:var(--ac,var(--ink));color:var(--ink);background:var(--card)}
+.v46-jchip.done{border-color:color-mix(in srgb,var(--ok) 48%,var(--rule));color:var(--ink);background:var(--card)}
+.v46-jchip .jl{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.v46-jchip .jdot{width:8px;height:8px;border-radius:50%;flex:none;background:var(--ac);opacity:.48;transition:opacity .14s}
+.v46-jchip.done .jdot,.v46-jchip.part .jdot{opacity:1}
+.v46-jchip .jnm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v46-jchip .jbd{
+  flex:none;font-size:10.6px;font-weight:800;padding:1px 6px;border-radius:99px;
+  background:var(--pan);color:var(--mut);direction:ltr;unicode-bidi:isolate;
+}
+.v46-jchip.done .jbd{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.v46-jchip.part .jbd{background:color-mix(in srgb,var(--ac) 16%,var(--card));color:var(--ink)}
+
+/* Compact, Breathable Application Card */
+.v46-list{display:flex;flex-direction:column;gap:16px}
+.v46-card{
+  background:var(--card);
+  border-style:solid;border-width:4px 1px 1px 1px;
+  border-color:var(--ac,var(--ink)) color-mix(in srgb,var(--ac,var(--ink)) 36%,var(--rule)) color-mix(in srgb,var(--ac,var(--ink)) 36%,var(--rule)) color-mix(in srgb,var(--ac,var(--ink)) 36%,var(--rule));
+  border-radius:16px;box-shadow:var(--shadow);overflow:hidden;
+  scroll-margin-top:168px;transition:border-color .18s;
+}
+.v46-card.is-done{
+  border-color:var(--ac,var(--ink)) color-mix(in srgb,var(--ok) 40%,var(--rule)) color-mix(in srgb,var(--ok) 40%,var(--rule)) color-mix(in srgb,var(--ok) 40%,var(--rule));
+}
+.v46-card-hd{
+  padding:13px 16px 12px;border-bottom:1px solid var(--rule);
+  background:color-mix(in srgb,var(--ac) 5%,var(--card));
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.v46-card-main{display:flex;align-items:flex-start;gap:11px;flex:1;min-width:0}
+.v46-card-main .ico-badge{
+  width:38px;height:38px;border-radius:10px;flex:none;margin-top:1px;
+  background:color-mix(in srgb,var(--ac) 14%,var(--card));
+  color:var(--ac);border-color:color-mix(in srgb,var(--ac) 34%,var(--rule));
+}
+.v46-card-main .ico-badge svg{width:19px;height:19px}
+.v46-card-txt{min-width:0;flex:1}
+.v46-card-txt h2{margin:0 0 4px;font-size:16.8px;line-height:1.35;color:var(--ink)}
+.v46-card-sum{margin:0;font-size:13.2px;color:var(--mut);line-height:1.7;text-align:justify}
+.v46-card-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex:none}
+.v46-pbar{width:68px;height:5px;border-radius:99px;background:var(--pan);overflow:hidden}
+.v46-pbar i{display:block;height:100%;width:0%;background:var(--ac);border-radius:99px;transition:width .22s ease-out,background .2s}
+.v46-card.is-done .v46-pbar i{background:var(--ok)}
+.v46-cnt{
+  font-size:11.6px;font-weight:800;padding:1px 8px;border-radius:99px;
+  background:var(--pan);color:var(--mut);direction:ltr;unicode-bidi:isolate;white-space:nowrap;
+}
+.v46-cnt.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+
+/* Single Percentage Scale Header Bar at Top of Each Card Body */
+.v48-scale-hd{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,54%);gap:12px;align-items:center;
+  padding:8px 14px 7px;
+  border-bottom:1px solid var(--rule);
+  border-inline-start:3px solid transparent;
+  background:color-mix(in srgb,var(--pan) 55%,var(--card));
+}
+.v48-hd-lbl{
+  font-size:11.8px;font-weight:800;color:var(--mut);
+  padding-inline-start:8px;
+}
+.v48-hd-ctrl{
+  display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px;align-items:center;
+  padding-inline-end:8px;
+}
+.v48-hd-stops{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:3px;padding:0 3px;
+}
+.v48-hd-st,.v48-hd-na{
+  text-align:center;font-size:12px;font-weight:800;color:var(--mut);
+  padding:4px 2px;border-radius:7px;line-height:1.2;
+  transition:background .13s,color .13s,transform .13s,box-shadow .13s;
+}
+.v48-hd-na{font-size:10.8px;white-space:nowrap}
+.v48-hd-st.lit-A{background:var(--A);color:var(--on);transform:translateY(-1px);box-shadow:0 2px 6px color-mix(in srgb,var(--A) 32%,transparent)}
+.v48-hd-st.lit-F{background:var(--F);color:var(--on);transform:translateY(-1px);box-shadow:0 2px 6px color-mix(in srgb,var(--F) 32%,transparent)}
+.v48-hd-na.lit-na{background:var(--na);color:var(--on);transform:translateY(-1px)}
+
+/* Sleek v46 Branch Sub-Bar (Dot + Label + Thin Divider Line) */
+.v46-body{padding:6px 14px 12px}
+.v46-bdiv{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 4px 3px;margin-top:6px;font-size:12px;font-weight:800;
+}
+.v46-bdiv:first-child{margin-top:2px}
+.v46-bdiv::after{content:"";flex:1;height:1px;background:var(--rule);opacity:.75}
+.v46-bdiv.A{color:var(--A)}.v46-bdiv.F{color:var(--F)}
+.v46-bdiv i{width:7px;height:7px;border-radius:50%;flex:none;background:currentColor}
+
+/* Clean Criterion Row Aligned Pixel-for-Pixel with Top Scale Header */
+.v46-row{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,54%);gap:12px;align-items:center;
+  padding:7px 8px;margin:2px 0;border-radius:10px;
+  border-inline-start:3px solid transparent;
+  transition:background .15s,border-color .15s;
+  scroll-margin-top:168px;
+}
+.v46-row:hover{background:color-mix(in srgb,var(--pan) 48%,transparent)}
+.v46-row.A.is-set{border-inline-start-color:color-mix(in srgb,var(--A) 60%,transparent);background:color-mix(in srgb,var(--Abg) 26%,transparent)}
+.v46-row.F.is-set{border-inline-start-color:color-mix(in srgb,var(--F) 60%,transparent);background:color-mix(in srgb,var(--Fbg) 26%,transparent)}
+.v46-row.is-na{border-inline-start-color:color-mix(in srgb,var(--na) 50%,transparent);background:color-mix(in srgb,var(--nabg) 38%,transparent)}
+.v46-row.focus-flash{background:var(--warnbg)!important}
+
+.v46-info{display:flex;align-items:center;gap:8px;min-width:0}
+.v46-ico{
+  width:26px;height:26px;border-radius:8px;flex:none;
+  display:grid;place-items:center;background:var(--pan);
+  transition:background .14s,color .14s;
+}
+.v46-ico svg{width:14px;height:14px}
+.v46-row.A .v46-ico{background:var(--Abg);color:var(--A)}
+.v46-row.F .v46-ico{background:var(--Fbg);color:var(--F)}
+.v46-txt{display:flex;flex-direction:column;min-width:0;line-height:1.35}
+.v46-nm{font-size:13.4px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:5px}
+.v46-chk{font-size:11px;font-weight:800;color:var(--ok);opacity:0;transform:scale(.6);transition:opacity .15s,transform .15s}
+.v46-row.is-set .v46-chk,.v46-row.is-na .v46-chk{opacity:1;transform:scale(1)}
+.v46-cue{font-size:12px;color:var(--mut);line-height:1.5;margin-top:1px}
+
+/* Tactile Option Bar (.tpbar) — Clean Single Selection (NO dimming/filling of preceding options) */
+.v46-ctrl{display:grid;grid-template-columns:minmax(0,1fr) 74px;gap:6px;align-items:stretch}
+.tpbar{
+  display:grid;grid-template-columns:repeat(5,1fr);gap:3px;
+  padding:3px;border-radius:11px;
+  background:var(--pan);border:1px solid var(--rule);
+  transition:border-color .14s;
+}
+.tpbar.A:hover{border-color:color-mix(in srgb,var(--A) 42%,var(--rule))}
+.tpbar.F:hover{border-color:color-mix(in srgb,var(--F) 42%,var(--rule))}
+.tp-opt{
+  position:relative;border:0;border-radius:8px;
+  background:var(--card);color:var(--ink);
+  min-height:40px;padding:4px 3px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;line-height:1.25;font-size:11.2px;font-weight:600;
+  transition:background .13s,color .13s,transform .1s,box-shadow .13s;
+}
+.tp-opt span.tp-main{display:block;font-weight:700;font-size:11.2px;line-height:1.25}
+.tp-opt small{
+  font-size:9px;font-weight:500;opacity:.82;margin-top:1px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 2px;
+}
+.tp-opt:active{transform:scale(.96)}
+.tp-opt:focus-visible{outline:2.5px solid var(--F);outline-offset:-1px;z-index:2}
+
+/* Hover: ONLY the hovered option lights up */
+.tpbar.A .tp-opt:hover:not(.on){
+  background:var(--Abg);color:var(--A);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--A) 55%,transparent);
+}
+.tpbar.F .tp-opt:hover:not(.on){
+  background:var(--Fbg);color:var(--F);
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--F) 55%,transparent);
+}
+
+/* Active Selected Option: ONLY the selected option is filled */
+.tpbar.A .tp-opt.on{
+  background:var(--A);color:var(--on);font-weight:800;
+  box-shadow:0 2px 8px color-mix(in srgb,var(--A) 34%,transparent);
+  transform:translateY(-1px);z-index:1;
+}
+.tpbar.F .tp-opt.on{
+  background:var(--F);color:var(--on);font-weight:800;
+  box-shadow:0 2px 8px color-mix(in srgb,var(--F) 34%,transparent);
+  transform:translateY(-1px);z-index:1;
+}
+.tp-opt.on span.tp-main{font-weight:800}
+.tp-opt.on small{opacity:.95;font-weight:600}
+
+/* Compact Aligned N/A Toggle under the «اطلاع ندارم» Header */
+.tp-na{
+  width:100%;min-height:46px;padding:0 4px;border-radius:10px;
+  border:1.5px dashed color-mix(in srgb,var(--na) 45%,var(--rule));
+  background:var(--bg);color:var(--na);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;
+  font-size:11px;font-weight:700;transition:all .13s;
+}
+.tp-na-dot{
+  width:22px;height:22px;border-radius:50%;flex:none;
+  display:grid;place-items:center;
+  border:1.5px solid color-mix(in srgb,var(--na) 55%,var(--rule));
+  background:var(--card);color:var(--na);font-size:12px;font-weight:800;line-height:1;
+  transition:all .13s;
+}
+.tp-na-mob{display:none}
+.tp-na:hover{border-color:var(--na);background:var(--nabg)}
+.tp-na:hover .tp-na-dot{border-color:var(--na);color:var(--ink)}
+.tp-na.on{border-style:solid;background:var(--na);border-color:var(--na);color:var(--on)}
+.tp-na.on .tp-na-dot{background:color-mix(in srgb,var(--on) 20%,transparent);border-color:var(--on);color:var(--on)}
+body.view-mode .tp-opt,body.view-mode .tp-na{cursor:default}
+
+/* Weight Rows (Page w2) — Uniform Sizing & Laser-Aligned Columns A & F */
+.v46-wrow{
+  padding:10px 4px;border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent);
+  scroll-margin-top:168px;border-radius:8px;transition:background .18s;
+  display:flex;flex-direction:column;gap:5px;
+}
+.v46-wrow:last-child{border-bottom:0}
+.v46-wrow.focus-flash{background:var(--warnbg)}
+.v46-wrow-hd{display:flex;align-items:center;gap:6px;min-width:0}
+.v46-wrow-hd .wico{width:17px;height:17px;display:inline-flex;flex:none}
+.wt-col.A .wico{color:var(--A)}.wt-col.F .wico{color:var(--F)}
+.v46-wrow-hd b{font-size:13.6px;color:var(--ink)}
+.v46-wrow .wt-row-d{margin:0 0 4px}
+.v46-wrow .tpbar{flex:none;margin-top:auto}
+.v46-wrow .tp-opt{min-height:38px;font-size:12px;font-weight:700}
+
+@media(max-width:820px){
+  .v46-bar-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v48-scale-hd{display:none}
+  .v46-row{grid-template-columns:1fr;gap:6px;padding:8px 6px}
+  .v46-ctrl{grid-template-columns:minmax(0,1fr) auto;width:100%}
+  .v46-row .tp-opt::before{
+    content:attr(data-pct);display:block;font-size:10.5px;font-weight:800;opacity:.75;margin-bottom:1px;
+  }
+  .v46-row .tp-opt.on::before{opacity:.95}
+  .tp-na{padding:0 10px;width:auto}
+  .tp-na-dot{display:none}
+  .tp-na-mob{display:inline}
+}
+@media(max-width:480px){
+  .v46-card-hd{padding:10px 12px}
+  .v46-body{padding:6px 10px 10px}
+  .tp-opt{font-size:10.4px;min-height:36px;padding:3px 2px}
+  .tp-opt span.tp-main{font-size:10.2px}
+  .tp-opt small{font-size:8.2px}
+  .tp-na{padding:0 8px;font-size:10.5px}
+}
+
+
+/* ========== v49 Ideal Hybrid: Fixed Criterion Cards × 8 Applications + Sticky Header ========== */
+.v49-jump{
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  padding:9px 10px;margin:0 0 14px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;
+}
+.v49-jchip{
+  all:unset;box-sizing:border-box;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;
+  padding:7px 4px;border-radius:10px;border:1.5px solid var(--rule);
+  background:var(--bg);color:var(--mut);text-align:center;
+  transition:all .14s;min-height:58px;
+}
+.v49-jchip:hover{border-color:var(--ink);color:var(--ink);background:var(--card)}
+.v49-jchip.done{border-color:color-mix(in srgb,var(--ok) 48%,var(--rule));background:var(--card)}
+.v49-jchip .ji{width:15px;height:15px;display:grid;place-items:center;flex:none}
+.v49-jchip.A .ji{color:var(--A)}.v49-jchip.F .ji{color:var(--F)}
+.v49-jchip .jn{font-size:10.8px;font-weight:700;color:var(--ink);line-height:1.25}
+.v49-jchip .jb{
+  font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;
+  background:var(--pan);color:var(--mut);direction:ltr;unicode-bidi:isolate;
+}
+.v49-jchip.done .jb{background:color-mix(in srgb,var(--ok) 18%,var(--card));color:var(--ok)}
+.v49-jchip.part.A .jb{background:var(--Abg);color:var(--A)}
+.v49-jchip.part.F .jb{background:var(--Fbg);color:var(--F)}
+
+/* Branch Section Divider on eval (v46 sleek style) */
+.v49-bdiv{
+  display:flex;align-items:center;gap:8px;
+  padding:4px 4px 2px;margin:14px 0 6px;font-size:13px;font-weight:800;
+}
+.v49-bdiv:first-child{margin-top:2px}
+.v49-bdiv::after{content:"";flex:1;height:1.5px;background:var(--rule);opacity:.8}
+.v49-bdiv.A{color:var(--A)}.v49-bdiv.F{color:var(--F)}
+.v49-bdiv i{width:8px;height:8px;border-radius:50%;flex:none;background:currentColor}
+
+/* Fixed Criterion Card (overflow:visible so sticky header glides smoothly!) */
+.v49-card{
+  background:var(--card);
+  border-style:solid;border-width:4.5px 1px 1px 1px;
+  border-color:var(--ink) var(--rule) var(--rule) var(--rule);
+  border-radius:16px;box-shadow:var(--shadow);
+  margin:0 0 16px;scroll-margin-top:168px;
+  transition:border-color .18s;
+}
+.v49-card.A{border-top-color:var(--A)}
+.v49-card.F{border-top-color:var(--F)}
+.v49-card.is-done{border-color:var(--ok) color-mix(in srgb,var(--ok) 40%,var(--rule)) color-mix(in srgb,var(--ok) 40%,var(--rule)) color-mix(in srgb,var(--ok) 40%,var(--rule))}
+.v49-card-hd{
+  padding:13px 16px 11px;border-bottom:1px solid var(--rule);
+  border-radius:12px 12px 0 0;
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.v49-card.A .v49-card-hd{background:color-mix(in srgb,var(--Abg) 45%,var(--card))}
+.v49-card.F .v49-card-hd{background:color-mix(in srgb,var(--Fbg) 45%,var(--card))}
+.v49-card-main{display:flex;align-items:flex-start;gap:11px;flex:1;min-width:0}
+.v49-card-main .ico-badge{width:38px;height:38px;border-radius:10px;flex:none;margin-top:1px}
+.v49-card-main .ico-badge svg{width:19px;height:19px}
+.v49-card-txt{min-width:0;flex:1}
+.v49-card-txt h2{margin:0 0 2px;font-size:16.8px;line-height:1.35;color:var(--ink)}
+.v49-card-q{margin:0 0 2px;font-size:13.4px;font-weight:600;color:var(--ink);line-height:1.55}
+.v49-card-d{margin:0;font-size:12px;color:var(--mut);line-height:1.5}
+.v49-card.A .v46-pbar i{background:var(--A)}
+.v49-card.F .v46-pbar i{background:var(--F)}
+.v49-card.is-done .v46-pbar i{background:var(--ok)}
+
+/* Sticky Single-Header Scale Bar (Shows % + Criterion's Exact Level Descriptors ONCE!) */
+.v49-scale-hd{
+  position:sticky;top:98px;z-index:5;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,54%);gap:12px;align-items:center;
+  padding:7px 14px;
+  border-bottom:1px solid var(--rule);
+  border-inline-start:3px solid transparent;
+  background:color-mix(in srgb,var(--pan) 92%,var(--card));
+  backdrop-filter:blur(8px);
+}
+.v49-hd-st{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  text-align:center;padding:4px 2px;border-radius:8px;line-height:1.2;
+  color:var(--mut);cursor:help;
+  transition:background .13s,color .13s,transform .13s,box-shadow .13s;
+}
+.v49-hd-st b{font-size:12px;font-weight:800;line-height:1.15}
+.v49-hd-st span{font-size:9.3px;font-weight:600;line-height:1.2;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.v49-hd-st.lit-A{background:var(--A);color:var(--on);transform:translateY(-1px);box-shadow:0 2px 6px color-mix(in srgb,var(--A) 32%,transparent)}
+.v49-hd-st.lit-F{background:var(--F);color:var(--on);transform:translateY(-1px);box-shadow:0 2px 6px color-mix(in srgb,var(--F) 32%,transparent)}
+.v49-hd-st.lit-A span,.v49-hd-st.lit-F span{opacity:1}
+
+/* Application Rows inside Each Fixed Criterion Card */
+.v49-body{padding:6px 14px 12px;border-radius:0 0 15px 15px}
+.v49-row .v46-info{cursor:help}
+.v49-row .v46-ico{
+  background:color-mix(in srgb,var(--ac) 14%,var(--card))!important;
+  color:var(--ac)!important;
+  border:1px solid color-mix(in srgb,var(--ac) 30%,var(--rule));
+}
+.v49-row .tp-opt{min-height:38px}
+.v49-row .tp-opt span.tp-pct-num{font-size:12.4px;font-weight:800;line-height:1.15}
+.v49-row .tp-opt small.tp-mob-lbl{display:none}
+.v49-row .tp-na{min-height:44px}
+
+@media(max-width:860px){
+  .v49-jump{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:820px){
+  .v49-scale-hd{display:none}
+  .v49-row .tp-opt small.tp-mob-lbl{
+    display:block;font-size:8.6px;font-weight:500;opacity:.85;margin-top:1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;padding:0 2px;
+  }
+  .v49-row .tp-opt::before{display:none!important}
+}
+@media(max-width:520px){
+  .v49-jump{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
 </style>
 </head>
 <body>
 <header>
+<div class="scroll-prog" aria-hidden="true"><div class="scroll-prog-fill" id="scrollProg"></div></div>
 <div class="hin">
 <button class="ttl-btn" id="goIntro" type="button" title="بازگشت به صفحه اول">ارزیابی کاربردهای هوش مصنوعی عاملی در رسانه خبری</button>
 <button class="ib rep-btn" id="toggleReport" type="button" aria-pressed="false">گزارش نهایی</button>
@@ -708,6 +1487,7 @@ html[dir=ltr] .ib.lang-btn #langLbl{transform:translateY(0)}
 </header>
 <div class="vban" id="vban" hidden></div>
 <div class="htip" id="htip" role="tooltip"></div>
+<div class="opt-pop" id="optPop" role="tooltip" aria-hidden="true"></div>
 
 <main id="m"></main>
 
@@ -715,15 +1495,6 @@ html[dir=ltr] .ib.lang-btn #langLbl{transform:translateY(0)}
   <button class="btn" id="bk" type="button">قبلی</button>
   <div class="ft-auth" id="ftAuth"></div>
   <span class="stat" id="st" aria-live="polite"></span>
-  <div class="ft-mid">
-    <div class="red-wrap" id="redWrap">
-      <button class="btn red smbtn" id="applyPending" type="button">اعمال تغییر در نتیجه نهایی</button>
-      <button class="btn smbtn" id="cancelPending" type="button">عدم تغییر</button>
-    </div>
-    <div class="undo-wrap" id="undoWrap">
-      <button class="btn undo smbtn" id="undoBtn" type="button">بازگشت به پیش از تغییرات</button>
-    </div>
-  </div>
   <div class="ft-end" id="ftEnd">
     <button class="btn pri" id="nx" type="button">بعدی</button>
     <button class="btn" id="ftEdit" type="button" hidden>ویرایش پاسخ‌ها</button>
@@ -760,8 +1531,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const $=id=>document.getElementById(id);
 
 /* ---------- محتوا ---------- */
-const APPS_FA=[["پایش، کشف و گردآوری خبر", "رصد مداوم منابع بیرونی و پیشنهاد سوژه‌های مهم به تحریریه", "هر روز بخشنامه‌ها و قوانین جدید، گزارش‌های رسمی، خبرگزاری‌ها و شبکه‌های اجتماعی را رصد می‌کند، موضوع‌های تازه و مهم را تشخیص می‌دهد و در اول وقت، فهرست اولویت‌بندی‌شده سوژه‌ها را به دبیر تحریریه می‌دهد.", "فهرست سوژه‌های پیشنهادی یا خبرهای خام اولویت‌بندی‌شده برای تحریریه."], ["بازیابی پیشینه و حافظه سازمانی", "جست‌وجو در آرشیو خود رسانه و منابع بیرونی برای جمع‌آوری سابقه خبر", "خبرنگار می‌خواهد درباره یک طرح جدید بنویسد؛ هوش مصنوعی عاملی به‌طور خودکار آرشیو سال‌های قبل رسانه، گفت‌وگوهای پیشین و خبرهای مرتبط را می‌گردد و خلاصه دقیق سابقه ماجرا را با لینک به خبرهای قبلی جلوی دست او می‌گذارد.", "پرونده سابقه و پیشینه مستند درباره موضوعی که خبرنگار روی آن کار می‌کند."], ["تحلیل اسناد و داده‌ها", "بررسی حجم زیادی از اسناد یا جدول‌های آماری و بیرون کشیدن سرنخ مستند", "لایحه بودجه یا هزاران صفحه گزارش و قرارداد منتشر شده است؛ هوش مصنوعی عاملی فایل‌ها را بررسی می‌کند، عددهای غیرعادی یا تناقض‌ها را پیدا می‌کند و سرنخ‌های خبری را دقیقاً با شماره صفحه و سند به خبرنگار تحویل می‌دهد.", "یافته تحلیلی، سرنخ خبری یا پاسخ مستند و ارجاع‌دار از دل اسناد و داده‌ها."], ["آماده‌سازی شواهد راستی‌آزمایی", "بررسی درستی یک ادعا، آمار یا تصویر مشکوک و تهیه پرونده شواهد", "یک ادعای آماری یا عکس و ویدئوی مشکوک در فضای مجازی دست‌به‌دست می‌شود؛ هوش مصنوعی عاملی سراغ منابع معتبر و ابزارهای تشخیص دست‌کاری می‌رود، شواهد موافق و مخالف را کنار هم می‌چیند و یک گزارش مستند برای تصمیم‌گیری دبیر آماده می‌کند.", "گزارش شواهد یا نتیجه پیشنهادی درباره درستی یک ادعا یا اصالت عکس و ویدئو."], ["نگارش و بازبینی تحریری", "نوشتن پیش‌نویس خبر و ویرایش آن بر اساس سبک و استانداردهای رسانه", "خبرنگار یادداشت‌ها و مصاحبه‌اش را به هوش مصنوعی عاملی می‌دهد تا پیش‌نویس خبر را بنویسد، خودش متن را از نظر شیوه‌نامه رسانه، لحن و ایرادهای احتمالی بازبینی کند و اگر نکته‌ای کم بود، پیش از تحویل به دبیر اعلام کند.", "پیش‌نویس یا متن بازبینی‌شده و آماده برای تصمیم نهایی دبیر."], ["تبدیل و بسته‌بندی چندقالبی", "تبدیل خبرهای آماده به ویدئو، صوت یا محتوای شبکه‌های اجتماعی بدون گزارشگری تازه", "یک گزارش متنی خوب روی سایت منتشر شده؛ هوش مصنوعی عاملی خبرهای مناسب را انتخاب می‌کند، سناریوی یک‌دقیقه‌ای می‌نویسد، عکس و ویدئوی مرتبط پیدا می‌کند و نسخه آماده برای ریلز، پادکست کوتاه یا خبرنامه را تحویل می‌دهد.", "نسخه چندرسانه‌ای یا سکویی (ویدئوی کوتاه، صوت یا خبرنامه) از خبرهای موجود."], ["پاسخ‌گویی تعاملی به مخاطب", "پاسخ مستقیم به پرسش هر خواننده بر پایه آرشیو و خبرهای خود رسانه", "خواننده زیر یک خبر اقتصادی می‌پرسد «این مصوبه روی قیمت مسکن چه اثری دارد؟» یا نسخه صوتی خلاصه خبر را می‌خواهد؛ هوش مصنوعی عاملی در لحظه از روی خبرهای منتشرشده خود رسانه، پاسخ، خلاصه، ترجمه یا صوت می‌سازد.", "پاسخ، خلاصه، ترجمه یا نسخه صوتی اختصاصی در لحظه درخواست هر مخاطب."], ["رصد واکنش‌ها پس از انتشار", "دنبال کردن واکنش مخاطبان به خبر منتشرشده و پیشنهاد اقدام بعدی برای تحریریه", "پس از انتشار یک خبر مهم، هوش مصنوعی عاملی کامنت‌ها و بحث‌های شبکه‌های اجتماعی را دنبال می‌کند و اگر ببیند مخاطبان دچار ابهام شده‌اند یا بحث به سمت خاصی رفته، به سردبیر هشدار می‌دهد و سوژه خبر تکمیلی را پیشنهاد می‌کند.", "هشدار یا پیشنهاد پیگیری تحریریه بر پایه بازخورد واقعی مخاطبان پس از انتشار."]];
-const APP_SHORT=["۱. پایش و کشف", "۲. بازیابی پیشینه", "۳. تحلیل اسناد", "۴. راستی‌آزمایی", "۵. نگارش و بازبینی", "۶. بسته‌بندی چندقالبی", "۷. پاسخ به مخاطب", "۸. رصد واکنش‌ها"];
+const APPS_FA=[["پایش، کشف و گردآوری خبر", "رصد مداوم منابع بیرونی و پیشنهاد سوژه‌های مهم به تحریریه", "هوش مصنوعی عاملی هر روز بخشنامه‌ها و قوانین جدید، گزارش‌های رسمی، خبرگزاری‌ها و شبکه‌های اجتماعی را رصد می‌کند، موضوع‌های تازه و مهم را تشخیص می‌دهد و در اول وقت، فهرست اولویت‌بندی‌شده سوژه‌ها را به دبیر تحریریه می‌دهد.", "فهرست سوژه‌های پیشنهادی یا خبرهای خام اولویت‌بندی‌شده برای تحریریه."], ["بازیابی پیشینه و حافظه سازمانی", "جست‌وجو در آرشیو خود رسانه و منابع بیرونی برای جمع‌آوری سابقه خبر", "خبرنگار می‌خواهد درباره یک طرح جدید بنویسد؛ هوش مصنوعی عاملی به‌طور خودکار آرشیو سال‌های قبل رسانه، گفت‌وگوهای پیشین و خبرهای مرتبط را می‌گردد و خلاصه دقیق سابقه ماجرا را با لینک به خبرهای قبلی جلوی دست او می‌گذارد.", "پرونده سابقه و پیشینه مستند درباره موضوعی که خبرنگار روی آن کار می‌کند."], ["تحلیل اسناد و داده‌ها", "بررسی حجم زیادی از اسناد یا جدول‌های آماری و بیرون کشیدن سرنخ مستند", "لایحه بودجه یا هزاران صفحه گزارش و قرارداد منتشر شده است؛ هوش مصنوعی عاملی فایل‌ها را بررسی می‌کند، عددهای غیرعادی یا تناقض‌ها را پیدا می‌کند و سرنخ‌های خبری را دقیقاً با شماره صفحه و سند به خبرنگار تحویل می‌دهد.", "یافته تحلیلی، سرنخ خبری یا پاسخ مستند و ارجاع‌دار از دل اسناد و داده‌ها."], ["آماده‌سازی شواهد راستی‌آزمایی", "بررسی درستی یک ادعا، آمار یا تصویر مشکوک و تهیه پرونده شواهد", "یک ادعای آماری یا عکس و ویدئوی مشکوک در فضای مجازی دست‌به‌دست می‌شود؛ هوش مصنوعی عاملی سراغ منابع معتبر و ابزارهای تشخیص دست‌کاری می‌رود، شواهد موافق و مخالف را کنار هم می‌چیند و یک گزارش مستند برای تصمیم‌گیری دبیر آماده می‌کند.", "گزارش شواهد یا نتیجه پیشنهادی درباره درستی یک ادعا یا اصالت عکس و ویدئو."], ["نگارش و بازبینی تحریری", "نوشتن پیش‌نویس خبر و ویرایش آن بر اساس سبک و استانداردهای رسانه", "خبرنگار یادداشت‌ها و مصاحبه‌اش را به هوش مصنوعی عاملی می‌دهد تا پیش‌نویس خبر را بنویسد، خودش متن را از نظر شیوه‌نامه رسانه، لحن و ایرادهای احتمالی بازبینی کند و اگر نکته‌ای کم بود، پیش از تحویل به دبیر اعلام کند.", "پیش‌نویس یا متن بازبینی‌شده و آماده برای تصمیم نهایی دبیر."], ["تبدیل و بسته‌بندی چندقالبی", "تبدیل خبرهای آماده به ویدئو، صوت یا محتوای شبکه‌های اجتماعی بدون گزارشگری تازه", "یک گزارش متنی خوب روی سایت منتشر شده؛ هوش مصنوعی عاملی خبرهای مناسب را انتخاب می‌کند، سناریوی یک‌دقیقه‌ای می‌نویسد، عکس و ویدئوی مرتبط پیدا می‌کند و نسخه آماده برای ریلز، پادکست کوتاه یا خبرنامه را تحویل می‌دهد.", "نسخه چندرسانه‌ای یا سکویی (ویدئوی کوتاه، صوت یا خبرنامه) از خبرهای موجود."], ["پاسخ‌گویی تعاملی به مخاطب", "پاسخ مستقیم به پرسش هر خواننده بر پایه آرشیو و خبرهای خود رسانه", "خواننده زیر یک خبر اقتصادی می‌پرسد «این مصوبه روی قیمت مسکن چه اثری دارد؟» یا نسخه صوتی خلاصه خبر را می‌خواهد؛ هوش مصنوعی عاملی در لحظه از روی خبرهای منتشرشده خود رسانه، پاسخ، خلاصه، ترجمه یا صوت می‌سازد.", "پاسخ، خلاصه، ترجمه یا نسخه صوتی اختصاصی در لحظه درخواست هر مخاطب."], ["رصد واکنش‌ها پس از انتشار", "دنبال کردن واکنش مخاطبان به خبر منتشرشده و پیشنهاد اقدام بعدی برای تحریریه", "پس از انتشار یک خبر مهم، هوش مصنوعی عاملی کامنت‌ها و بحث‌های شبکه‌های اجتماعی را دنبال می‌کند و اگر ببیند مخاطبان دچار ابهام شده‌اند یا بحث به سمت خاصی رفته، به سردبیر هشدار می‌دهد و سوژه خبر تکمیلی را پیشنهاد می‌کند.", "هشدار یا پیشنهاد پیگیری تحریریه بر پایه بازخورد واقعی مخاطبان پس از انتشار."]];
+const APP_SHORT_FA=["۱. پایش و کشف", "۲. بازیابی پیشینه", "۳. تحلیل اسناد", "۴. راستی‌آزمایی", "۵. نگارش و بازبینی", "۶. بسته‌بندی چندقالبی", "۷. پاسخ به مخاطب", "۸. رصد واکنش‌ها"];
+const APP_SHORT_EN=["1. News Monitoring", "2. Background Archive", "3. Document & Data", "4. Fact-Checking", "5. Drafting & Copy", "6. Multi-Format", "7. Audience Response", "8. Post-Pub Tracking"];
 const APP_ICONS=["<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 12l5-5\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 3v2M21 12h-2M12 21v-2M3 12h2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 6.5L12 3l8 3.5-8 3.5-8-3.5z\"/><path d=\"M4 12l8 3.5 8-3.5\"/><path d=\"M4 17.5L12 21l8-3.5\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"M9 17v-3M12 17v-5M15 17v-2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z\"/><path d=\"M9 12.2l2 2 4-4.2\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M10 9l5 2.5-5 2.5V9z\"/><path d=\"M8 21h8\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 1 1 21 11.5z\"/><path d=\"M8 10h8M8 14h5\"/></svg>", "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 12h4l2.5-6 4 12 2.5-6H21\"/></svg>"];
 const CR_ICONS={"c1": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2l2.9 6.2L22 9.2l-5 4.9 1.2 6.9L12 17.7 5.8 21 7 14.1 2 9.2l7.1-1L12 2z\"/></svg>", "c2": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3.5 2\"/></svg>", "c3": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polygon points=\"16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8\"/></svg>", "c4": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5\"/><path d=\"M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6\"/></svg>", "c5": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/></svg>", "c6": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2.5\"/><path d=\"M6 12h.01M18 12h.01\"/></svg>", "c7": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3l8 4v5c0 5-3.4 8.2-8 9.5C7.4 20.2 4 17 4 12V7l8-4z\"/><path d=\"M12 8v4\"/><circle cx=\"12\" cy=\"15.5\" r=\".6\" fill=\"currentColor\"/></svg>"};
 
@@ -790,30 +1562,44 @@ const TAX_FA=[
 
 const STOPS=[0,25,50,75,100];
 const W_LBLS_FA=['بی‌اهمیت','کم','متوسط','زیاد','بسیار زیاد'];
+const W_DESC_FA=[
+  '<b>۰٪ بی‌اهمیت:</b> این معیار در تصمیم‌گیری رسانه ما نقشی ندارد.',
+  '<b>۲۵٪ کم:</b> فقط در حاشیه تصمیم قرار می‌گیرد و وزن اندکی دارد.',
+  '<b>۵۰٪ متوسط:</b> به‌اندازه معمول در ارزیابی کاربردها اثرگذار است.',
+  '<b>۷۵٪ زیاد:</b> یکی از معیارهای اصلی و تعیین‌کننده برای رسانه ماست.',
+  '<b>۱۰۰٪ بسیار زیاد:</b> اولویت درجه یک و حیاتی‌ترین عامل در تصمیم ماست.'
+];
+const W_DESC_EN=[
+  '<b>0% Not important:</b> Plays no role in our newsroom’s adoption decision.',
+  '<b>25% Low:</b> A secondary consideration with minor weight.',
+  '<b>50% Moderate:</b> Carries standard, balanced weight in our evaluation.',
+  '<b>75% High:</b> One of the main deciding factors for our newsroom.',
+  '<b>100% Very high:</b> A top-priority, critical driver of our decision.'
+];
 const T_LBLS_FA=['کاملاً مخالف','مخالف','میانه','موافق','کاملاً موافق'];
 
 const pctTo15Perf=p=>(p==null||p===''||p==='NA')?null:(1+Number(p)/25);
 const pctToWeightRaw=p=>(p==null||p===''||p==='NA')?null:(Number(p)/25);
 
 /* ---------- ساختار جدید صفحه‌ها (بخش ۳: معیارها و کاربردها؛ بخش ۴: مستقیم ارزیابی کاربردها) ---------- */
-const STEPS=['intro','p1','p2','eval','rev','p5'];
+const STEPS=['intro','p1','w2','eval','rev','p5'];
 const LAST_KEY='p5';
-const PART_STEPS={1:['intro','p1'],2:['p2'],3:['eval'],4:['rev','p5']};
-const PART_IDS=[1,2,3,4];
+const PART_STEPS={1:['intro','p1'],2:['w2','eval'],3:['rev','p5']};
+const PART_IDS=[1,2,3];
 const PART={};
 Object.entries(PART_STEPS).forEach(([p,arr])=>arr.forEach(s=>PART[s]=Number(p)));
-const PARTN_FA=['مشخصات','وزن‌دهی و معیارها','ارزیابی کاربردها','جمع‌بندی نهایی'];
+const PARTN_FA=['مشخصات','وزن‌دهی و ارزیابی','جمع‌بندی نهایی'];
 const STEP_TITLE_FA={
   intro:'مقدمه',
   p1:'مشخصات حرفه‌ای',
-  p2:'وزن‌دهی شاخه‌ها و معیارها',
-  eval:'ارزیابی هشت کاربرد (۷ معیار)',
+  w2:'وزن‌دهی شاخه‌ها و ۷ معیار',
+  eval:'ارزیابی ۸ کاربرد',
   rev:'مرور همه امتیازها',
   p5:'نظرخواهی و ثبت نهایی'
 };
 
 
-const APPS_EN=[["News Monitoring, Discovery & Gathering", "Continuously tracking external sources and pitching high-priority story leads to the newsroom", "Monitors new regulations, official reports, wire services, and social media every day, spots emerging stories, and delivers a prioritized list of story pitches to the news editor at the start of the day.", "A prioritized list of story pitches or raw news leads for the newsroom."], ["Background Retrieval & Institutional Memory", "Searching the newsroom's own archive and external sources to compile story context", "Before a reporter covers a new policy, the agentic AI searches years of the outlet's past coverage, interviews, and related articles, handing over a concise, linked background brief.", "A sourced background dossier on the topic the reporter is covering."], ["Document & Data Analysis", "Scanning large volumes of documents or datasets to surface sourced story leads", "When a budget bill or thousands of pages of contracts are released, the agentic AI combs through the files, flags anomalies or contradictions, and hands reporters leads cited to the exact page and document.", "An analytical finding, story lead, or cited answer extracted from documents and data."], ["Fact-Checking Evidence Preparation", "Verifying a suspect claim, statistic, or visual and assembling an evidence file", "When a viral statistic or questionable photo or video circulates online, the agentic AI cross-checks authoritative sources and manipulation-detection tools, lays out supporting and contradicting evidence, and prepares a sourced brief for an editor's call.", "An evidence brief or preliminary assessment of a claim's accuracy or media authenticity."], ["Editorial Drafting & Copy Review", "Drafting stories and editing them against the newsroom's style and editorial standards", "A reporter feeds notes and interview transcripts to the agentic AI, which drafts the piece, checks it against house style, tone, and potential gaps, and flags anything missing before handing it to an editor.", "A drafted or revised text ready for final editorial sign-off."], ["Multi-Format Adaptation & Packaging", "Turning finished reporting into video, audio, or social formats without new reporting", "Once an in-depth text report goes live, the agentic AI selects suitable stories, writes a one-minute script, finds matching photos and video, and delivers ready-made versions for short-form video, short podcasts, or newsletters.", "A multimedia or platform-ready version (short video, audio, or newsletter) of existing reporting."], ["Interactive Audience Response", "Answering reader questions directly based on the newsroom's own reporting and archive", "Under an economics story, a reader asks \"How will this new resolution affect housing prices?\" or requests an audio summary; the agentic AI instantly generates an answer, summary, translation, or audio version from the outlet’s own published coverage.", "An on-demand answer, summary, translation, or audio version tailored to each reader's request."], ["Post-Publication Audience Monitoring", "Tracking audience reactions after publication and suggesting editorial follow-ups", "After a major story is published, the agentic AI tracks reader comments and social media discussions; if it sees that readers are confused or that the discussion has taken a particular turn, it alerts the editor and proposes a follow-up story.", "An editorial alert or follow-up pitch grounded in real post-publication audience feedback."]];
+const APPS_EN=[["News Monitoring, Discovery & Gathering", "Continuously tracking external sources and pitching high-priority story leads to the newsroom", "The agentic AI monitors new regulations, official reports, wire services, and social media every day, spots emerging stories, and delivers a prioritized list of story pitches to the news editor at the start of the day.", "A prioritized list of story pitches or raw news leads for the newsroom."], ["Background Retrieval & Institutional Memory", "Searching the newsroom's own archive and external sources to compile story context", "Before a reporter covers a new policy, the agentic AI searches years of the outlet's past coverage, interviews, and related articles, handing over a concise, linked background brief.", "A sourced background dossier on the topic the reporter is covering."], ["Document & Data Analysis", "Scanning large volumes of documents or datasets to surface sourced story leads", "When a budget bill or thousands of pages of contracts are released, the agentic AI combs through the files, flags anomalies or contradictions, and hands reporters leads cited to the exact page and document.", "An analytical finding, story lead, or cited answer extracted from documents and data."], ["Fact-Checking Evidence Preparation", "Verifying a suspect claim, statistic, or visual and assembling an evidence file", "When a viral statistic or questionable photo or video circulates online, the agentic AI cross-checks authoritative sources and manipulation-detection tools, lays out supporting and contradicting evidence, and prepares a sourced brief for an editor's call.", "An evidence brief or preliminary assessment of a claim's accuracy or media authenticity."], ["Editorial Drafting & Copy Review", "Drafting stories and editing them against the newsroom's style and editorial standards", "A reporter feeds notes and interview transcripts to the agentic AI, which drafts the piece, checks it against house style, tone, and potential gaps, and flags anything missing before handing it to an editor.", "A drafted or revised text ready for final editorial sign-off."], ["Multi-Format Adaptation & Packaging", "Turning finished reporting into video, audio, or social formats without new reporting", "Once an in-depth text report goes live, the agentic AI selects suitable stories, writes a one-minute script, finds matching photos and video, and delivers ready-made versions for short-form video, short podcasts, or newsletters.", "A multimedia or platform-ready version (short video, audio, or newsletter) of existing reporting."], ["Interactive Audience Response", "Answering reader questions directly based on the newsroom's own reporting and archive", "Under an economics story, a reader asks \"How will this new resolution affect housing prices?\" or requests an audio summary; the agentic AI instantly generates an answer, summary, translation, or audio version from the outlet’s own published coverage.", "An on-demand answer, summary, translation, or audio version tailored to each reader's request."], ["Post-Publication Audience Monitoring", "Tracking audience reactions after publication and suggesting editorial follow-ups", "After a major story is published, the agentic AI tracks reader comments and social media discussions; if it sees that readers are confused or that the discussion has taken a particular turn, it alerts the editor and proposes a follow-up story.", "An editorial alert or follow-up pitch grounded in real post-publication audience feedback."]];
 const BR_EN={"A": {"n": "Attractiveness", "q": "If implemented well, how valuable would this application be for your newsroom?"}, "F": {"n": "Feasibility", "q": "Given your current setup, how capable is your newsroom of running it responsibly?"}};
 const CR_EN=[{"k": "c1", "b": "A", "n": "Editorial Value", "s": "Editorial Value", "q": "How much would this application improve the quality, accuracy, and depth of your journalism?", "d": "Accuracy and credibility, public-interest value, reporting depth, evidence quality, and coverage of underreported stories", "short": ["No impact", "Slight impact", "Targeted impact", "Broad impact", "Transformative"], "a": ["<b>No impact:</b> Makes no difference to the accuracy, depth, credibility, or public value of our journalism.", "<b>Slight impact:</b> Brings only occasional, minor quality improvements to a few stories.", "<b>Targeted impact:</b> Clearly improves accuracy, depth, or evidence quality in a subset of stories.", "<b>Broad impact:</b> Raises quality, depth, credibility, and public value across most relevant stories.", "<b>Transformative:</b> Substantially elevates the newsroom's editorial standard and unlocks deep, underreported coverage."]}, {"k": "c2", "b": "A", "n": "Time & Workflow Savings", "s": "Time & Workflow", "q": "Even after factoring in human review time, how much time and cost would this save?", "d": "Net savings in newsroom time and production costs after deducting editorial review and oversight", "short": ["No savings", "Minor savings", "Clear (one stage)", "Clear (multi-stage)", "Major savings"], "a": ["<b>No savings:</b> Once review time is counted, it adds more work than it saves.", "<b>Minor savings:</b> Trims a small amount of time in a single minor step.", "<b>Clear (one stage):</b> Visibly reduces time or cost in one stage of news production.", "<b>Clear (multi-stage):</b> Saves team time and effort across several stages of the workflow.", "<b>Major savings:</b> Fundamentally cuts newsroom time and cost even with thorough human review."]}, {"k": "c3", "b": "A", "n": "Strategic Fit", "s": "Strategic Fit", "q": "How well does this application align with your mission, audience, and editorial independence?", "d": "Alignment with newsroom mission and priorities, audience expectations, ownership model, and editorial independence", "short": ["Misaligned", "Weak fit", "Neutral", "Well aligned", "Fully aligned"], "a": ["<b>Misaligned:</b> Conflicts with our editorial policy, ownership model, audience needs, or independence.", "<b>Weak fit:</b> Sits largely outside our core priorities rather than advancing them.", "<b>Neutral:</b> Does not conflict with our strategy, but is not a core priority either.", "<b>Well aligned:</b> Fits well with our newsroom's mission and audience needs.", "<b>Fully aligned:</b> Directly serves our top priorities, fits our ownership model, and safeguards editorial independence."]}, {"k": "c4", "b": "F", "n": "Tech & Data Readiness", "s": "Tech & Data", "q": "How ready are your digital archives, data, and technical infrastructure for this application?", "d": "Archive and data organization, integration with current systems, data-access licensing, and external vendor dependency", "short": ["Not ready", "Very difficult", "Partially ready", "Mostly ready", "Fully ready"], "a": ["<b>Not ready:</b> We lack the required archives, data, or infrastructure, or face major licensing or dependency blockers.", "<b>Very difficult:</b> Most of the needed data and infrastructure is missing and would be very hard to build.", "<b>Partially ready:</b> Some pieces are in place, but moderate technical work is needed in one or two key areas.", "<b>Mostly ready:</b> Most data and infrastructure are in place and integration with our systems is straightforward.", "<b>Fully ready:</b> Our archive and infrastructure are ready, with no major licensing or vendor-dependency risks."]}, {"k": "c5", "b": "F", "n": "Team & Organizational Readiness", "s": "Team Readiness", "q": "How ready is your team in terms of skills, newsroom culture, and clear ownership?", "d": "Technical and editorial skills, openness to new tools, change management, and having a clear process owner", "short": ["Not ready", "Serious resistance or gaps", "Trainable", "Good readiness", "Fully ready"], "a": ["<b>Not ready:</b> We lack the skills, team buy-in, and a clear owner for this workflow.", "<b>Serious resistance or skill gaps:</b> Severe skill gaps or newsroom resistance would block sustainable adoption.", "<b>Trainable:</b> A baseline exists and the workflow could launch with focused training and support.", "<b>Good readiness:</b> The team has solid skills and openness, needing only light coordination and follow-up training.", "<b>Fully ready:</b> Both skills and enthusiasm are in place, and process ownership is clearly defined."]}, {"k": "c6", "b": "F", "n": "Cost-Effectiveness & Budget Fit", "s": "Budget Fit", "q": "How well do the setup, subscription, and maintenance costs fit your newsroom's budget?", "d": "Total setup, daily operating, and maintenance costs relative to your actual newsroom budget", "short": ["Unaffordable", "External funding", "Needs reallocation", "Within budget", "Highly cost-effective"], "a": ["<b>Unaffordable:</b> The cost is completely beyond our newsroom's budget.", "<b>Needs external funding:</b> Only feasible with dedicated outside funding or by cutting other projects.", "<b>Needs reallocation:</b> Could be covered by shifting part of our existing budget.", "<b>Within budget:</b> Fits comfortably within our current operating budget.", "<b>Highly cost-effective:</b> The cost is negligible compared to our newsroom's budget."]}, {"k": "c7", "b": "F", "n": "Risk Manageability & Oversight", "s": "Risk & Oversight", "q": "How low or controllable are the legal risks and the risk of news errors in this application?", "d": "Risk of publishing inaccuracies or legal liability, auditability of agentic AI decisions, human escalation, audience transparency, and accountability", "short": ["Unmanageable", "Weak oversight", "Partially manageable", "Highly manageable", "Safe & controllable"], "a": ["<b>Unmanageable risk:</b> Legal or reputational exposure is very high and we lack effective oversight tools.", "<b>Weak oversight:</b> Risk is high and our current safeguards are insufficient to catch and trace errors.", "<b>Partially manageable:</b> Current review rules contain some risk, though notable gaps remain.", "<b>Highly manageable:</b> Existing safeguards keep risks largely under control and workflows remain auditable.", "<b>Safe & controllable:</b> Risk is minimal or fully manageable, with transparent and accountable decisions throughout."]}];
 const ROLES_EN=[{"v": 1, "t": "Editorial", "d": "Editor-in-chief, section editor, or senior reporter"}, {"v": 2, "t": "Technology & Data", "d": "Engineering, product, infrastructure, or data lead"}, {"v": 3, "t": "Management & Strategy", "d": "Executive leadership, strategy, or budget owner"}, {"v": 4, "t": "Legal, Standards & Quality", "d": "Legal counsel, editorial standards, or quality assurance"}];
@@ -822,12 +1608,13 @@ const FIELD_EN=["General News", "Politics & International", "Business & Economy"
 const TAX_EN=[["t1", "Clarity of definitions", "The descriptions of these eight applications were clear and easy to understand."], ["t2", "Completeness of the list", "These eight applications cover the most important uses of agentic AI in journalism."], ["t3", "Decision-making utility", "This taxonomy helps media leaders make better decisions when selecting AI projects."]];
 const W_LBLS_EN=["Not important", "Low", "Moderate", "High", "Very high"];
 const T_LBLS_EN=["Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree"];
-const PARTN_EN=["Profile", "Criteria & Weights", "Applications", "Review & Submit"];
-const STEP_TITLE_EN={"intro": "Introduction", "p1": "Professional Profile", "p2": "Branch & Criterion Weights", "eval": "Evaluating 8 Applications (7 Criteria)", "rev": "Score Overview", "p5": "Feedback & Submit"};
-let APPS=APPS_FA,BR=BR_FA,CR=CR_FA,ROLES=ROLES_FA,EXP=EXP_FA,FIELD=FIELD_FA,TAX=TAX_FA,W_LBLS=W_LBLS_FA,T_LBLS=T_LBLS_FA,PARTN=PARTN_FA,STEP_TITLE=STEP_TITLE_FA;
+const PARTN_EN=["Profile", "Weights & Evaluation", "Review & Submit"];
+const STEP_TITLE_EN={"intro": "Introduction", "p1": "Professional Profile", "w2": "Branch & Criteria Weights", "eval": "Evaluate 8 Applications", "rev": "Score Overview", "p5": "Feedback & Submit"};
+let APPS=APPS_FA,APP_SHORT=APP_SHORT_FA,BR=BR_FA,CR=CR_FA,ROLES=ROLES_FA,EXP=EXP_FA,FIELD=FIELD_FA,TAX=TAX_FA,W_LBLS=W_LBLS_FA,T_LBLS=T_LBLS_FA,PARTN=PARTN_FA,STEP_TITLE=STEP_TITLE_FA;
 function syncLangData(){
   const en=isEn();
   APPS=en?APPS_EN:APPS_FA;
+  APP_SHORT=en?APP_SHORT_EN:APP_SHORT_FA;
   BR=en?BR_EN:BR_FA;
   CR=en?CR_EN:CR_FA;
   ROLES=en?ROLES_EN:ROLES_FA;
@@ -843,13 +1630,13 @@ syncLangData();
 
 const FIELDS={
   p1:['media','role','exp','field'],
-  p2:['wA_pct',...CR.map(c=>'w'+c.k)],
+  w2:['wA_pct',...CR.map(c=>'w'+c.k)],
   eval:CR.flatMap(c=>APPS.map((_,i)=>c.k+'_'+i)),
   p5:TAX.map(t=>t[0])
 };
 const ALLFIELDS=Object.values(FIELDS).flat();
 
-/* ---------- وضعیت، زمان‌سنجی و تاریخچه بازگشت به پیش از تغییرات ---------- */
+/* ---------- وضعیت و زمان‌سنجی ---------- */
 const KEY='agentic-ai-news-media-framework';
 const makeSid=()=>{
   const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -861,16 +1648,15 @@ const fresh=(keepCode)=>({
   sid:makeSid(),
   inviteCode:keepCode?S.inviteCode:'',
   unlocked:keepCode?Boolean(S.unlocked):false,
-  step:0,a:{},pending:{},undoStack:[],t:{},hid:{},chg:{},visits:{},log:[],
+  step:0,a:{},t:{},hid:{},chg:{},visits:{},log:[],
   start:null,end:null,ret:null,reportRet:null,reportRetY:0,
   focusTarget:null,focusBlock:'center',
-  completed:false,firstAnswers:null,p5Initialized:false,
+  completed:false,
   submitted:false,submittedAt:null,lastSyncAt:null
 });
 let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY))||{})}catch(e){S=fresh()}
 if(!S.sid)S.sid=makeSid();
 if(S.step<0||S.step>=STEPS.length)S.step=0;
-if(!Array.isArray(S.undoStack))S.undoStack=[];
 const QP=new URLSearchParams(location.search);
 const urlInviteCode=normCode(QP.get('code')||'');
 const urlCustomId=normCode(QP.get('id')||'').replace(/[^A-Za-z0-9_-]/g,'');
@@ -883,16 +1669,6 @@ if(!VIEW_MODE){
   if(urlCustomId&&!S.submitted)S.sid=urlCustomId;
   if(urlInviteCode&&!S.unlocked)S.inviteCode=urlInviteCode;
 }
-if(S.pending&&typeof S.pending==='object'){
-  Object.entries(S.pending).forEach(([k,v])=>{
-    const curA=(S.a[k]==null?'':String(S.a[k]).trim());
-    if(curA===''&&v!=null&&String(v).trim()!==''){
-      S.a[k]=String(v);
-      if(S.firstAnswers)S.firstAnswers[k]=String(v);
-      delete S.pending[k];
-    }
-  });
-}
 const save=()=>{if(VIEW_MODE)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const m=$('m');let t0=performance.now(),h0=null;
 const cur=()=>STEPS[S.step];
@@ -901,95 +1677,22 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){tick();h0=
 setInterval(()=>{if(!document.hidden)tick()},5000);
 const logEnter=k=>{S.log.push({page:k,at:new Date().toISOString()});if(S.log.length>400)S.log.shift()};
 
-const getVal=key=>Object.prototype.hasOwnProperty.call(S.pending,key)?S.pending[key]:S.a[key];
-
-/* ---------- مدیریت تغییرات پس از تکمیل + دکمه قرمز + Undo چندمرحله‌ای ---------- */
-const isGuardedPart=()=>PART[cur()]===2||PART[cur()]===3;
-
-function updateActionBars(){
-  const showBars=isGuardedPart();
-  const n=Object.keys(S.pending).length;
-  const rw=$('redWrap');
-  rw.classList.toggle('on',showBars&&n>0);
-  if(showBars&&n>0)$('applyPending').textContent=isEn()?(n>1?('Apply '+n+' changes to final results'):'Apply change to final results'):(n>1?('اعمال '+fa(n)+' تغییر در نتیجه نهایی'):'اعمال تغییر در نتیجه نهایی');
-
-  const uw=$('undoWrap');
-  const uCount=S.undoStack.length;
-  uw.classList.toggle('on',showBars&&uCount>0);
-  if(showBars&&uCount>0)$('undoBtn').textContent=isEn()?(uCount>1?('Undo changes ('+uCount+')'):'Undo changes'):(uCount>1?('بازگشت به پیش از تغییرات ('+fa(uCount)+')'):'بازگشت به پیش از تغییرات');
-}
-
-function shouldGuard(key,nextVal){
-  if(!S.completed)return false;
-  if(!isGuardedPart())return false;
-  const orig=(S.firstAnswers&&S.firstAnswers[key]!=null)?String(S.firstAnswers[key]).trim():'';
-  /* تکمیل یک بخش یا سؤال بی‌پاسخ هرگز نباید در صف انتظار گیر کند؛ فوراً ثبت می‌شود */
-  if(orig==='')return false;
-  const nextStr=(nextVal==null?'':String(nextVal).trim());
-  return orig!==nextStr;
-}
+const getVal=key=>S.a[key];
 
 function setAnswer(key,nextVal,uiRefreshFn){
   if(VIEW_MODE)return;
   const k=cur();
   const prevCommitted=S.a[key];
-  const prevShown=getVal(key);
   const nextClean=(nextVal==null||String(nextVal).trim()==='')?undefined:String(nextVal);
-  const prevStr=(prevShown==null?'':String(prevShown));
+  const prevStr=(prevCommitted==null?'':String(prevCommitted));
   const nextStr=(nextClean==null?'':nextClean);
   if(prevStr===nextStr)return;
 
-  if(shouldGuard(key,nextClean)){
-    S.pending[key]=nextClean;
-    if(uiRefreshFn)uiRefreshFn(nextClean);
-    updateActionBars();renderStat();save();
-    return;
-  }
-
-  delete S.pending[key];
   if(nextClean===undefined)delete S.a[key];else S.a[key]=nextClean;
-  if(prevCommitted!==nextClean)S.chg[k]=(S.chg[k]||0)+1;
+  S.chg[k]=(S.chg[k]||0)+1;
   if(uiRefreshFn)uiRefreshFn(nextClean);
-  updateActionBars();renderStat();save();
+  renderStat();save();
 }
-
-$('applyPending').onclick=()=>{
-  const y=window.scrollY||0;
-  const k=cur();
-  S.undoStack.push(JSON.parse(JSON.stringify(S.a)));
-  Object.entries(S.pending).forEach(([key,val])=>{
-    if(val===undefined)delete S.a[key];else S.a[key]=val;
-    S.chg[k]=(S.chg[k]||0)+1;
-  });
-  S.firstAnswers=JSON.parse(JSON.stringify(S.a));
-  S.pending={};
-  updateActionBars();save();
-  autoSyncDraft();
-  if(cur()==='end'||cur()==='rev')render(y);
-  else{
-    $('st').innerHTML='<b style="color:var(--ok)">'+T('تغییرات در نتیجه نهایی اعمال شد','Changes applied to final results')+'</b>';
-    setTimeout(()=>renderStat(),2000);
-  }
-};
-
-$('cancelPending').onclick=()=>{
-  const y=window.scrollY||0;
-  S.pending={};
-  updateActionBars();save();
-  render(y);
-};
-
-$('undoBtn').onclick=()=>{
-  if(!S.undoStack.length)return;
-  const y=window.scrollY||0;
-  const prevSnap=S.undoStack.pop();
-  S.a=prevSnap;
-  S.firstAnswers=JSON.parse(JSON.stringify(prevSnap));
-  S.pending={};
-  updateActionBars();save();
-  autoSyncDraft();
-  render(y);
-};
 
 /* ---------- اجزای رابط ---------- */
 const optSeg=(name,vals,labels)=>'<div class="seg" role="group">'+vals.map((v,i)=>`<button type="button" class="opt-btn ${getVal(name)==String(v)?'on':''}" data-opt="${name}" data-v="${v}" aria-pressed="${getVal(name)==String(v)}">${labels?labels[i]:fa(v)}</button>`).join('')+'</div>';
@@ -998,7 +1701,7 @@ function badgeLabel(val,shortLabels,emptyLabel){
   if(val==='NA')return T('اطلاع ندارم','Don’t know');
   const idx=(val!=null&&val!=='')?STOPS.indexOf(Number(val)):-1;
   if(idx<0)return emptyLabel||T('انتخاب نشده','Not selected');
-  return shortLabels?(pct(STOPS[idx])+' · '+shortLabels[idx]):pct(STOPS[idx]);
+  return shortLabels?(pct(STOPS[idx])+' . '+shortLabels[idx]):pct(STOPS[idx]);
 }
 
 function gradientSlider({name,tone,labels,shortLabels,allowNA,val,emptyLabel}){
@@ -1031,10 +1734,49 @@ const appCards=ex=>'<ol class="apps">'+APPS.map((a,i)=>`<li data-ai="${i}">${app
 const crList=b=>'<ul class="crl">'+CR.filter(c=>c.b===b).map(c=>`<li><b>${c.n}:</b> ${c.d}</li>`).join('')+'</ul>';
 const anchList=c=>'<ol class="anch">'+c.a.map((t,i)=>`<li><b>${pct(STOPS[i])}</b><span>${t}</span></li>`).join('')+'</ol>';
 const filled=k=>(FIELDS[k]||[]).filter(x=>{const v=getVal(x);return v!=null&&String(v).trim()!==''}).length;
-const masthead=(t,badge)=>`<div class="masthead">${badge?`<span class="chip">${badge}</span>`:`<span class="kicker"><i></i> ${T('پژوهش کارشناسی ارشد · چارچوب تصمیم‌گیری رسانه خبری',"Master's Thesis Research · News Media Decision-Making Framework")}</span>`}${t?`<span class="chip">${t}</span>`:''}</div>`;
+const masthead=(t,badge)=>`<div class="masthead">${badge?`<span class="chip">${badge}</span>`:`<span class="kicker"><i></i> ${T('پژوهش کارشناسی ارشد . چارچوب تصمیم‌گیری رسانه خبری',"Master's Thesis Research . News Media Decision-Making Framework")}</span>`}${t?`<span class="chip">${t}</span>`:''}</div>`;
 const critFilled=ck=>APPS.filter((_,i)=>{const v=getVal(ck+'_'+i);return v!=null&&v!==''}).length;
 const appBranchFilled=(ai,b)=>CR.filter(c=>c.b===b&&getVal(c.k+'_'+ai)!=null&&getVal(c.k+'_'+ai)!=='').length;
-const IS_APP_CENTRIC=true;
+const appTotalFilled=ai=>appBranchFilled(ai,'A')+appBranchFilled(ai,'F');
+const IS_APP_CENTRIC=false;
+const APP_ONE_FA=[
+  'رصد مداوم بخشنامه‌ها، قوانین جدید، گزارش‌های رسمی، خبرگزاری‌ها و شبکه‌های اجتماعی، تشخیص موضوع‌های تازه و مهم و تحویل فهرست اولویت‌بندی‌شده سوژه‌ها به دبیر تحریریه.',
+  'جست‌وجوی خودکار در آرشیو سال‌های قبل رسانه، مصاحبه‌های پیشین و منابع بیرونی مرتبط و ارائه خلاصه مستند سابقه خبر همراه با لینک به مطالب قبلی به خبرنگار.',
+  'بررسی حجم زیادی از اسناد و جدول‌های آماری (مانند لایحه بودجه، گزارش‌ها و قراردادها)، کشف عددهای غیرعادی یا تناقض‌ها و تحویل سرنخ‌های خبری با شماره صفحه و سند.',
+  'بررسی درستی ادعاهای آماری یا عکس و ویدئوی مشکوک در فضای مجازی از طریق منابع معتبر و ابزارهای تشخیص دست‌کاری و تهیه پرونده شواهد موافق و مخالف برای تصمیم‌گیری دبیر.',
+  'نگارش پیش‌نویس خبر از روی یادداشت‌ها و مصاحبه‌های خبرنگار، بازبینی خودکار متن بر اساس شیوه‌نامه و لحن رسانه و اعلام نکات ناقص پیش از تحویل به دبیر.',
+  'تبدیل خبرهای متنی منتشرشده به محتوای چندرسانه‌ای بدون گزارشگری تازه؛ شامل انتخاب خبر مناسب، نوشتن سناریوی کوتاه، یافتن عکس و ویدئوی مرتبط و آماده‌سازی نسخه ریلز، پادکست کوتاه یا خبرنامه.',
+  'پاسخ‌گویی مستقیم به پرسش خوانندگان (مانند اثر یک مصوبه بر قیمت مسکن) و ساخت آنی خلاصه، ترجمه یا نسخه صوتی اختصاصی صرفاً بر پایه خبرهای منتشرشده خود رسانه.',
+  'پیگیری کامنت‌ها و بحث‌های شبکه‌های اجتماعی پس از انتشار خبر، تشخیص ابهام مخاطبان یا جهت‌گیری بحث‌ها، هشدار به سردبیر و پیشنهاد سوژه خبر تکمیلی.'
+];
+const APP_ONE_EN=[
+  'Continuously monitors new regulations, official reports, wire services, and social media, identifies emerging stories, and delivers a prioritized list of story pitches to the news editor.',
+  'Automatically searches years of the outlet’s archive, past interviews, and related external sources to hand reporters a concise, sourced background brief linked to prior coverage.',
+  'Scans large volumes of documents and datasets (such as budget bills, reports, and contracts) to flag anomalies or contradictions and deliver story leads cited to the exact page and document.',
+  'Checks viral statistical claims or suspect photos and videos against authoritative sources and forensics tools, assembling supporting and contradicting evidence for an editor’s decision.',
+  'Drafts stories from a reporter’s notes and interview transcripts, reviews copy against house style and tone, and flags missing elements before editor sign-off.',
+  'Repurposes published text stories into multimedia formats without new reporting—selecting suitable pieces, writing short scripts, matching visuals, and producing short videos, podcasts, or newsletters.',
+  'Answers reader questions (such as how a new policy affects housing prices) and generates on-demand summaries, translations, or audio strictly from the outlet’s own published reporting.',
+  'Tracks reader comments and social media discussions after publication, spots audience confusion or shifting angles, alerts the editor, and pitches follow-up stories.'
+];
+const CR_CUE_FA={
+  c1:'کیفیت، دقت و عمق خبر',
+  c2:'کاهش وقت و هزینه (با حساب بازبینی)',
+  c3:'هم‌سویی با مأموریت، مخاطب و استقلال',
+  c4:'آمادگی آرشیو، داده و زیرساخت فنی',
+  c5:'مهارت، پذیرش تحریریه و مالک فرایند',
+  c6:'تناسب هزینه با توان مالی رسانه',
+  c7:'مهار خطای خبری، ریسک حقوقی و شفافیت'
+};
+const CR_CUE_EN={
+  c1:'Quality, accuracy & reporting depth',
+  c2:'Net time & cost saved after review',
+  c3:'Mission, audience & editorial independence',
+  c4:'Archive, data & technical infrastructure',
+  c5:'Team skills, buy-in & clear ownership',
+  c6:'Setup & running costs within budget',
+  c7:'Controllable legal & editorial error risk'
+};
 
 /* سطوح قابل انتخاب برای هر معیار در بخش وزن‌دهی (شناور به سمت پایین، با درصد در سمت راست هر خط) */
 const renderCritLevels=(c,nm)=>{
@@ -1195,7 +1937,7 @@ function renderSawSummaryCard(){
   const sawRows=saw.apps.map(ap=>`<tr><td>${fa(ap.idx)}. ${ap.name}</td><td class="numc">${fmtPct(ap.Apct)} <span class="mut sm">(${fmt2(ap.A)})</span></td><td class="numc">${fmtPct(ap.Fpct)} <span class="mut sm">(${fmt2(ap.F)})</span></td><td class="numc"><b>${fmtPct(ap.Spct)}</b> <span class="mut sm">(${fmt2(ap.S)})</span></td><td class="numc">${ap.rank?fa(ap.rank):'—'}</td><td>${ap.quad}${ap.border?` <span class="chip warn">${T('مرزی','Borderline')}</span>`:''}</td></tr>`).join('');
   return `<div class="card" style="padding:14px 16px;overflow-x:auto">
     <h2 style="margin-bottom:6px">${T('خلاصه محاسبه فردی SAW (درصد و معادل ۱ تا ۵)','Individual SAW Summary (% & 1–5 Equivalent)')}</h2>
-    <p class="sm mut" style="margin-bottom:8px">${T(`وزن شاخه‌ها: جذابیت <b>${fmt2(saw.WA)}</b> · امکان‌پذیری <b>${fmt2(saw.WF)}</b> (گزینه‌های «اطلاع ندارم» در محاسبه نمره لحاظ نشده‌اند)`,`Branch weights: Attractiveness <b>${fmt2(saw.WA)}</b> · Feasibility <b>${fmt2(saw.WF)}</b> (“Don’t know” responses are excluded from score calculations)`)}</p>
+    <p class="sm mut" style="margin-bottom:8px">${T(`وزن شاخه‌ها: جذابیت <b>${fmt2(saw.WA)}</b> . امکان‌پذیری <b>${fmt2(saw.WF)}</b> (گزینه‌های «اطلاع ندارم» در محاسبه نمره لحاظ نشده‌اند)`,`Branch weights: Attractiveness <b>${fmt2(saw.WA)}</b> . Feasibility <b>${fmt2(saw.WF)}</b> (“Don’t know” responses are excluded from score calculations)`)}</p>
     <table class="stbl"><thead><tr><th>${T('کاربرد','Application')}</th><th class="numc">${T('جذابیت (A)','Attractiveness (A)')}</th><th class="numc">${T('امکان‌پذیری (F)','Feasibility (F)')}</th><th class="numc">${T('نمره کل (S)','Overall (S)')}</th><th class="numc">${T('رتبه','Rank')}</th><th>${T('ناحیه ماتریس (مرز ۵۰٪ / ۳)','Matrix Quadrant (50% / 3 cutoff)')}</th></tr></thead><tbody>${sawRows}</tbody></table>
   </div>`;
 }
@@ -1210,14 +1952,14 @@ function renderMatrixCard(){
   const dots=pts.map(ap=>{
     const cx=xOf(ap.Fpct).toFixed(1), cy=yOf(ap.Apct).toFixed(1);
     const fill=(ap.Apct>=50&&ap.Fpct>=50)?'var(--ok)':(ap.Apct>=50?'var(--A)':(ap.Fpct>=50?'var(--F)':'var(--mut)'));
-    return `<g><circle cx="${cx}" cy="${cy}" r="12" fill="${fill}" opacity=".92"/><text x="${cx}" y="${Number(cy)+4.5}" text-anchor="middle" fill="var(--on)" font-size="11" font-weight="800">${fa(ap.idx)}</text><title>${fa(ap.idx)}. ${ap.name} (${T('جذابیت','Attractiveness')} ${pct(Math.round(ap.Apct))} · ${T('امکان‌پذیری','Feasibility')} ${pct(Math.round(ap.Fpct))})</title></g>`;
+    return `<g><circle cx="${cx}" cy="${cy}" r="12" fill="${fill}" opacity=".92"/><text x="${cx}" y="${Number(cy)+4.5}" text-anchor="middle" fill="var(--on)" font-size="11" font-weight="800">${fa(ap.idx)}</text><title>${fa(ap.idx)}. ${ap.name} (${T('جذابیت','Attractiveness')} ${pct(Math.round(ap.Apct))} . ${T('امکان‌پذیری','Feasibility')} ${pct(Math.round(ap.Fpct))})</title></g>`;
   }).join('');
   return `<div class="card" style="padding:16px 18px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
       <h2 style="font-size:17px;margin:0">${T('نقشه زنده جایگاه کاربردها بر پایه پاسخ‌های شما','Live Application Map Based on Your Responses')}</h2>
       <span class="chip">${pts.length?T(fa(pts.length)+' از ۸ کاربرد روی نقشه قرار گرفت',pts.length+' of 8 applications plotted'):T('پس از پاسخ‌دهی نمایش داده می‌شود','Updates as you score')}</span>
     </div>
-    <p class="sm mut" style="margin:4px 0 8px">${T('محور افقی: امکان‌پذیری (۰ تا ۱۰۰٪) · محور عمودی: جذابیت (۰ تا ۱۰۰٪) · شماره‌ها همان شماره هشت کاربرد هستند.','Horizontal axis: Feasibility (0–100%) · Vertical axis: Attractiveness (0–100%) · Numbers match the 8 applications.')}</p>
+    <p class="sm mut" style="margin:4px 0 8px">${T('محور افقی: امکان‌پذیری (۰ تا ۱۰۰٪) . محور عمودی: جذابیت (۰ تا ۱۰۰٪) . شماره‌ها همان شماره هشت کاربرد هستند.','Horizontal axis: Feasibility (0–100%) . Vertical axis: Attractiveness (0–100%) . Numbers match the 8 applications.')}</p>
     <svg class="live-matrix-svg" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="${T('نمودار ماتریس جذابیت و امکان‌پذیری','Attractiveness vs. Feasibility Matrix')}">
       <rect x="${padL}" y="${padT}" width="${pw/2}" height="${ph/2}" fill="var(--Abg)" opacity=".55"/>
       <rect x="${padL+pw/2}" y="${padT}" width="${pw/2}" height="${ph/2}" fill="var(--Fbg)" opacity=".75"/>
@@ -1237,116 +1979,192 @@ function renderMatrixCard(){
   </div>`;
 }
 
+const weightsFilled=()=>['wA_pct',...CR.map(c=>'w'+c.k)].filter(k=>{const v=getVal(k);return v!=null&&String(v).trim()!==''}).length;
+const evalScoresFilled=()=>CR.reduce((s,c)=>s+APPS.filter((_,i)=>{const v=getVal(c.k+'_'+i);return v!=null&&v!==''}).length,0);
+
+const renderCompactWeightRow=c=>{
+  const nm='w'+c.k, v=getVal(nm);
+  const idx=(v!=null&&v!=='')?STOPS.indexOf(Number(v)):-1;
+  return `<div class="wt-row" id="q-${nm}" data-wrow="${nm}" data-b="${c.b}" data-c="${c.k}">
+    <div class="wt-row-hd">
+      <span class="wt-row-nm"><span class="wico" aria-hidden="true">${CR_ICONS[c.k]}</span>${c.n}</span>
+      <span class="wt-row-val${idx>=0?' on':''}" id="wv-${nm}">${idx>=0?(pct(STOPS[idx])+' . '+W_LBLS[idx]):T('انتخاب نشده','Not set')}</span>
+    </div>
+    <p class="wt-row-d">${c.d}</p>
+    <div class="wt-pills" role="group" aria-label="${esc(c.n)}">
+      ${STOPS.map((st,si)=>`<button type="button" class="wt-pill${idx===si?' on':''}" data-wpick="${nm}" data-v="${st}" aria-pressed="${idx===si}"><span>${pct(st)}</span><small>${W_LBLS[si]}</small></button>`).join('')}
+    </div>
+  </div>`;
+};
+
+const renderCompactCritRow=(c,ai)=>{
+  const nm=c.k+'_'+ai, v=getVal(nm);
+  const isNA=(v==='NA');
+  const idx=(!isNA&&v!=null&&v!=='')?STOPS.indexOf(Number(v)):-1;
+  return `<div class="crow ${c.b}" id="q-${nm}" data-c="${c.k}" data-ai="${ai}" data-b="${c.b}" data-nm="${nm}">
+    <div class="crow-info">
+      <span class="crow-ttl"><span class="cico" aria-hidden="true">${CR_ICONS[c.k]}</span>${c.n}</span>
+      <p class="crow-q">${c.q}</p>
+    </div>
+    <div class="crow-ctrl">
+      <div class="crow-pills" role="group" aria-label="${esc(c.n)}">
+        ${STOPS.map((st,si)=>`<button type="button" class="cpill${idx===si?' on':''}" data-cpick="${nm}" data-v="${st}" aria-pressed="${idx===si}"><span>${pct(st)}</span><small>${c.short[si]}</small></button>`).join('')}
+      </div>
+      <button type="button" class="na-btn${isNA?' on':''}" data-cna="${nm}" data-v="NA" aria-pressed="${isNA}">${T('اطلاع ندارم','N/A')}</button>
+    </div>
+  </div>`;
+};
+
 const renderAppBlock=(a,ai)=>{
   const csA=CR.filter(c=>c.b==='A'), csF=CR.filter(c=>c.b==='F');
-  const doneA=appBranchFilled(ai,'A'), doneF=appBranchFilled(ai,'F');
-  return `<section class="app-sec" id="q-app-${ai}">
-<div class="chero AF app-chero" id="ah-${ai}" data-ai="${ai}">
-  <div class="chero-top">
-    ${appIconEl(ai)}
-    <div class="chero-hd">
-      <h2>${fa(ai+1)}. ${a[0]}</h2>
+  const doneAll=appTotalFilled(ai), isDone=(doneAll===7);
+  return `<details class="app-acc" id="q-app-${ai}" data-ai="${ai}" open>
+  <summary>
+    <div class="acc-sum-main">
+      ${appIconEl(ai)}
+      <div class="acc-sum-txt">
+        <h2>${fa(ai+1)}. ${a[0]}</h2>
+        <p>${a[1]}</p>
+      </div>
     </div>
+    <div class="acc-sum-r">
+      <span class="acc-cnt${isDone?' ok':''}" id="acc-cnt-${ai}">${isDone?'✓ '+fa(7)+'/'+fa(7):(fa(doneAll)+'/'+fa(7))}</span>
+      <span class="acc-chev" aria-hidden="true">▼</span>
+    </div>
+  </summary>
+  <div class="acc-body">
+    <div class="app-ex-box">
+      <div class="ex-row"><span class="k">${T('مثـــال:','Example:')}</span><span>${a[2]}</span></div>
+      <div class="ex-row"><span class="k">${T('خروجی:','Output:')}</span><span>${a[3]}</span></div>
+    </div>
+    <div class="c-group-hd A"><span>${T('شاخه ۱ . جذابیت','Branch 1 . Attractiveness')}</span><small>${BR.A.q}</small></div>
+    ${csA.map(c=>renderCompactCritRow(c,ai)).join('')}
+    <div class="c-group-hd F"><span>${T('شاخه ۲ . امکان‌پذیری','Branch 2 . Feasibility')}</span><small>${BR.F.q}</small></div>
+    ${csF.map(c=>renderCompactCritRow(c,ai)).join('')}
   </div>
-  <p class="cq">${a[1]}</p>
-  <div class="app-ex-box">
-    <div class="ex-row"><span class="k">${T('مثـــال:','Example:')}</span><span>${a[2]}</span></div>
-    <div class="ex-row"><span class="k">${T('خروجی:','Output:')}</span><span>${a[3]}</span></div>
-  </div>
-</div>
-<div class="arlist AF" data-ai="${ai}">
-  <div class="br-div A" data-bdiv="A"><span class="br-app-ttl">${T(`کاربرد ${fa(ai+1)} از ۸`,`Application ${ai+1} of 8`)} · ${a[0]}</span><span class="br-cnt${doneA===3?' ok':''}" id="cnt-app-${ai}-A">${fa(doneA)}/${fa(3)}</span></div>
-  ${csA.map(c=>renderCritRowInApp(c,ai)).join('')}
-  <div class="br-div F" data-bdiv="F"><span class="br-app-ttl">${T(`کاربرد ${fa(ai+1)} از ۸`,`Application ${ai+1} of 8`)} · ${a[0]}</span><span class="br-cnt${doneF===4?' ok':''}" id="cnt-app-${ai}-F">${fa(doneF)}/${fa(4)}</span></div>
-  ${csF.map(c=>renderCritRowInApp(c,ai)).join('')}
-</div>
-</section>`;
+</details>`;
 };
 
 const renderCritWeightItem=c=>`<div class="q" id="q-w${c.k}" data-c="${c.k}" data-nm="w${c.k}"><span class="ql"><span style="display:inline-flex;vertical-align:middle;margin-inline-end:6px;color:var(--${c.b});width:18px;height:18px">${CR_ICONS[c.k]}</span>${c.n}<span class="qd">${c.d}</span></span>${gradientSlider({name:'w'+c.k,tone:c.b,labels:W_LBLS,shortLabels:W_LBLS,allowNA:false,val:getVal('w'+c.k)})}${renderCritLevels(c,'w'+c.k)}</div>`;
 
 const R={
-intro:()=>`${masthead(T('زمان تقریبی: ۲۰ دقیقه','Est. time: ~20 min'))}
+intro:()=>`${masthead(T('زمان تقریبی: ۱۵ دقیقه','Est. time: ~15 min'))}
 <h1>${T('کدام کاربردهای هوش مصنوعی عاملی برای رسانه شما ارزشمند و قابل اجرا هستند؟','Which Agentic AI Applications Are Valuable and Feasible for Your Newsroom?')}</h1>
 <p class="lead">${T('این پرسشنامه بخشی از یک پایان‌نامه کارشناسی ارشد است و هدف آن، ارزیابی هفت معیار جذابیت و امکان‌پذیری و هشت کاربرد هوش مصنوعی عاملی از دیدگاه خبرگان رسانه‌های خبری است.','This questionnaire is part of a master\'s thesis study evaluating seven attractiveness and feasibility criteria across eight agentic AI applications from the perspective of news media experts.')}</p>
-<div class="def"><b>${T('منظور از «هوش مصنوعی عاملی» (<span class="en">Agentic AI</span>) چیست؟','What is “Agentic AI”?')}</b>${T('برخلاف ابزارهای معمولی که فقط یک پاسخ می‌دهند و متوقف می‌شوند، هوش مصنوعی عاملی برای رسیدن به یک هدف خبری، چند گام را پشت سر هم انجام می‌دهد و وسط کار، بر اساس نتیجه‌ای که گرفته، خودش تصمیم می‌گیرد سراغ چه ابزار، منبع یا گام بعدی برود.','Unlike standard AI tools that give a single response and stop, agentic AI pursues an editorial goal across multiple steps—checking its intermediate results and deciding which tool, source, or next step to take on its own.')}</div>
-<ul class="plain">
-<li>${T('تکمیل این پرسشنامه حدود ۲۰ دقیقه زمان می‌برد.','Completing this questionnaire takes about 20 minutes.')}</li>
-<li>${T('هیچ پاسخ درست یا غلطی وجود ندارد؛ ملاک، شناخت واقعی شما از وضعیت امروز رسانه‌تان است.','There are no right or wrong answers; please answer based on your real-world view of your newsroom today.')}</li>
-<li>${T('مشارکت کاملاً داوطلبانه است و نام شما در هیچ گزارشی منتشر نمی‌شود.','Participation is completely voluntary, and your name will never be published in any report.')}</li>
-<li>${T('هر جا نیاز به یادآوری داشتید، دکمه «راهنما» در بالای صفحه همیشه در دسترس است.','Whenever you need a quick refresher, the “Guide” button in the top bar is always available.')}</li>
-</ul>
+<div class="def"><b>${T('منظور از «هوش مصنوعی عاملی» (<span class="en">Agentic AI</span>) چیست؟','What is “Agentic AI”?')}</b>${T('برخلاف ابزارهای معمولی که فقط یک پاسخ می‌دهند و متوقف می‌شوند، هوش مصنوعی عاملی برای رسیدن به یک هدف خبری، چند گام را پشت سر هم انجام می‌دهد و در میانه کار، بر اساس نتیجه‌ای که گرفته، خودش تصمیم می‌گیرد سراغ چه ابزار، منبع یا گام بعدی برود.','Unlike standard AI tools that give a single response and stop, agentic AI pursues an editorial goal across multiple steps—checking its intermediate results and deciding which tool, source, or next step to take on its own.')}</div>
+<div class="intro-grid">
+  <div class="intro-tile">
+    <span class="it-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+    <div><b>${T('حدود ۱۵ دقیقه','About 15 Minutes')}</b><span>${T('پاسخ‌ها به‌طور خودکار در مرورگر ذخیره می‌شوند و هر زمان می‌توانید ادامه دهید.','Progress saves automatically in your browser so you can continue anytime.')}</span></div>
+  </div>
+  <div class="intro-tile">
+    <span class="it-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+    <div><b>${T('بدون پاسخ درست یا غلط','No Right or Wrong Answers')}</b><span>${T('ملاک فقط شناخت واقعی شما از وضعیت امروز رسانه‌تان است.','Simply answer based on your real-world view of your newsroom today.')}</span></div>
+  </div>
+  <div class="intro-tile">
+    <span class="it-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <div><b>${T('کاملاً داوطلبانه و محرمانه','Voluntary & Confidential')}</b><span>${T('نام شما در هیچ گزارشی منتشر نمی‌شود و داده‌ها صرفاً تحلیلی هستند.','Your identity is never published; responses are used strictly for research.')}</span></div>
+  </div>
+  <div class="intro-tile">
+    <span class="it-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v16H6.5A2.5 2.5 0 0 0 4 21.5"/><path d="M8 7h8M8 11h6"/></svg></span>
+    <div><b>${T('راهنمای همیشه در دسترس','Guide Always Available')}</b><span>${T('هر جا نیاز به یادآوری داشتید، دکمه «راهنما» در بالای صفحه در دسترس است.','Click the “Guide” button in the top bar anytime for quick definitions.')}</span></div>
+  </div>
+</div>
 <div class="thanks-note">${T('پیشاپیش از وقت، دقت و حوصله‌ای که برای تکمیل این پرسشنامه می‌گذارید، صمیمانه سپاسگزارم.','Thank you in advance for taking the time and care to complete this questionnaire.')}</div>`,
 
-p1:()=>`${masthead('',T('بخش ۱ از ۴ · مشخصات حرفه‌ای','Part 1 of 4 · Professional Profile'))}
-<h1>${T('مشخصات حرفه‌ای','Professional Profile')}</h1>
-<p class="mut">${T('این اطلاعات فقط برای توصیف ترکیب متخصصان شرکت‌کننده در هر رسانه استفاده می‌شود.','This information is used solely to describe the profile of participating experts across news organizations.')}</p>
-<div class="card">
-<div class="q" id="q-media"><label class="ql" for="media">${T('نام رسانه محل فعالیت شما','Name of your news organization')}</label><input type="text" id="media" data-k="media" value="${esc(getVal('media')||'')}" autocomplete="organization" placeholder="${T('نام خبرگزاری، روزنامه یا رسانه برخط','News agency, newspaper, or digital outlet')}"></div>
-<div class="q" id="q-role"><span class="ql">${T('جایگاه یا نقش اصلی شما در رسانه','Your primary role in the organization')}</span><div class="roles" role="group">${ROLES.map(r=>`<button type="button" class="rc-btn ${getVal('role')==String(r.v)?'on':''}" data-opt="role" data-v="${r.v}" aria-pressed="${getVal('role')==String(r.v)}"><b>${r.t}</b><small>${r.d}</small></button>`).join('')}</div></div>
-<div class="q" id="q-exp"><span class="ql">${T('سابقه کار رسانه‌ای شما','Years of media experience')}</span>${optSeg('exp',EXP.map((_,i)=>i+1),EXP)}</div>
-<div class="q" id="q-field"><span class="ql">${T('حوزه فعالیت اصلی','Primary beat or domain')}</span>${optSeg('field',FIELD.map((_,i)=>i+1),FIELD)}</div>
+p1:()=>`${masthead('',T('بخش ۱ از ۳ . مشخصات حرفه‌ای','Part 1 of 3 . Professional Profile'))}
+<div class="p1-hero">
+  <div>
+    <h1>${T('مشخصات حرفه‌ای','Professional Profile')}</h1>
+    <p class="mut">${T('این اطلاعات فقط برای توصیف ترکیب متخصصان شرکت‌کننده در هر رسانه استفاده می‌شود.','This information is used solely to describe the profile of participating experts across news organizations.')}</p>
+  </div>
+</div>
+<div class="card p1-card">
+  <div class="q" id="q-media">
+    <label class="p1-ql" for="media">${T('نام رسانه محل فعالیت شما','Name of your news organization')}</label>
+    <input type="text" id="media" data-k="media" value="${esc(getVal('media')||'')}" autocomplete="organization" placeholder="${T('نام خبرگزاری، روزنامه یا رسانه برخط','News agency, newspaper, or digital outlet')}">
+  </div>
+  <div class="q" id="q-role">
+    <span class="p1-ql">${T('جایگاه یا نقش اصلی شما در رسانه','Your primary role in the organization')}</span>
+    <div class="roles" role="group">${ROLES.map(r=>`<button type="button" class="rc-btn ${getVal('role')==String(r.v)?'on':''}" data-opt="role" data-v="${r.v}" aria-pressed="${getVal('role')==String(r.v)}"><b>${r.t}</b><small>${r.d}</small></button>`).join('')}</div>
+  </div>
+  <div class="q" id="q-exp">
+    <span class="p1-ql">${T('سابقه کار رسانه‌ای شما','Years of media experience')}</span>
+    ${optSeg('exp',EXP.map((_,i)=>i+1),EXP)}
+  </div>
+  <div class="q" id="q-field">
+    <span class="p1-ql">${T('حوزه فعالیت اصلی','Primary beat or domain')}</span>
+    ${optSeg('field',FIELD.map((_,i)=>i+1),FIELD)}
+  </div>
 </div>`,
 
-p2:()=>{
-const raw=getVal('wA_pct');
-const hasVal=(raw!=null&&raw!=='');
-const pA=hasVal?Math.min(90,Math.max(10,Number(raw))):50, pF=100-pA;
-return `${masthead(T('زمان تقریبی: ۵ دقیقه','Est. time: ~5 min'),T('بخش ۲ از ۴ · وزن‌دهی و معیارها','Part 2 of 4 · Criteria & Weights'))}
-<div class="card" style="margin:0 0 14px">
-<h1>${T('وزن‌دهی شاخه‌ها و معیارهای ارزیابی','Weighting Branches & Evaluation Criteria')}</h1>
-<p class="lead" style="margin:0">${T('ابتدا سهم دو شاخه اصلی جذابیت و امکان‌پذیری را در تصمیم رسانه خود مشخص کنید و سپس در ادامه، اهمیت هر معیار را درون شاخه خودش تعیین نمایید.','First, allocate the relative weight of Attractiveness and Feasibility in your newsroom\'s decisions, then rate the importance of each criterion within its branch.')}</p>
+w2:()=>{
+  const raw=getVal('wA_pct');
+  const hasVal=(raw!=null&&raw!=='');
+  const pA=hasVal?Math.min(90,Math.max(10,Number(raw))):50, pF=100-pA;
+  const wDone=weightsFilled();
+  return `${masthead(T('زمان تقریبی: ۳ دقیقه','Est. time: ~3 min'),T('بخش ۲ از ۳ . وزن‌دهی معیارها','Part 2 of 3 . Criteria Weights'))}
+<div class="v46-hd">
+  <h1>${T('وزن‌دهی شاخه‌ها و ۷ معیار','Branch Split & 7 Criterion Weights')}</h1>
+  <p class="mut">${T('ابتدا سهم دو شاخه اصلی (جذابیت و امکان‌پذیری) را در تصمیم رسانه خود مشخص کنید و سپس اهمیت هر معیار را درون شاخه خودش تعیین نمایید.','First, allocate the relative weight of Attractiveness and Feasibility in your newsroom’s decisions, then rate the importance of each criterion within its branch.')}</p>
+</div>
+<div class="v46-wcard">
+  <div class="bal-mini" id="q-wA_pct">
+    <div class="bal-mini-hd">
+      <b>${T('تقسیم ۱۰۰ امتیاز میان جذابیت و امکان‌پذیری','Split 100 points between Attractiveness & Feasibility')}</b>
+    </div>
+    <p class="bal-mini-desc">${T('فرض کنید رسانه شما برای انتخاب یک کاربرد جدید در کل ۱۰۰ امتیاز در اختیار دارد؛ در اینجا هدف، تعیین نسبت میان «جذابیت» و «امکان‌پذیری» در تصمیم‌گیری نهایی است. بر اساس اولویت‌های راهبردی، شرایط فعلی و محدودیت‌های اجرایی سازمانتان مشخص کنید چه سهمی از این ۱۰۰ امتیاز را به ارزش و جذابیت کاربرد و چه سهمی را به آمادگی و امکان‌پذیری اجرای آن اختصاص می‌دهید.','Imagine your newsroom has 100 points to allocate when choosing a new application; the goal here is to set the ratio between Attractiveness and Feasibility in your final decision. Based on your organization’s strategic priorities, current readiness, and operational constraints, decide what share goes to the application’s value (Attractiveness) versus your readiness to implement it (Feasibility).')}</p>
+    <div class="bal-mini-top">
+      <div class="bal-box A"><span class="lbl">${T('جذابیت (چقدر به کارمان می‌آید؟)','Attractiveness (Value)')}</span><span class="pct" id="pctA">${hasVal?pct(pA):'—'}</span></div>
+      <div class="bal-box F"><span class="lbl">${T('امکان‌پذیری (چقدر توان اجرا داریم؟)','Feasibility (Readiness)')}</span><span class="pct" id="pctF">${hasVal?pct(pF):'—'}</span></div>
+    </div>
+    <div class="bal-bar-wrap">
+      <div class="bal-bar" aria-hidden="true"><div class="ba" id="barA" style="width:${pA}%;opacity:${hasVal?1:.4}"></div><div class="bf" style="opacity:${hasVal?1:.4}"></div></div>
+      <div class="bal-knob" id="balKnob" style="inset-inline-start:${pA}%;opacity:${hasVal?1:.55}"></div>
+      <input id="balRng" type="range" min="0" max="100" step="10" value="${pA}" aria-label="${T('تقسیم ۱۰۰ درصد میان جذابیت و امکان‌پذیری','Split 100 percent between Attractiveness and Feasibility')}">
+    </div>
+    <div class="bal-scale">${[10,20,30,40,50,60,70,80,90].map(v=>`<button type="button" data-balpick="${v}" style="inset-inline-start:${v}%" aria-label="${T(`جذابیت ${fa(v)} درصد`,`Attractiveness ${v}%`)}">${pct(v)}</button>`).join('')}</div>
+  </div>
+  <div class="wt-cols">
+    <div class="wt-col A">
+      <div class="wt-col-hd"><b>${T('اهمیت معیارهای جذابیت','Attractiveness Criteria')}</b><span class="chip A" id="wBadgeA">${hasVal?pct(pA):'—'}</span></div>
+      ${CR.filter(c=>c.b==='A').map(renderV46WeightRow).join('')}
+    </div>
+    <div class="wt-col F">
+      <div class="wt-col-hd"><b>${T('اهمیت معیارهای امکان‌پذیری','Feasibility Criteria')}</b><span class="chip F" id="wBadgeF">${hasVal?pct(pF):'—'}</span></div>
+      ${CR.filter(c=>c.b==='F').map(renderV46WeightRow).join('')}
+    </div>
+  </div>
+</div>`;
+},
+
+eval:()=>{
+  const jumpHtml=CR.map(c=>{
+    const dn=critFilled(c.k), isDone=(dn===8), isPart=(dn>0&&dn<8);
+    return `<button type="button" class="v49-jchip ${c.b}${isDone?' done':(isPart?' part':'')}" data-v49jump="${c.k}" aria-label="${esc(c.n)}">
+      <span class="ji" aria-hidden="true">${CR_ICONS[c.k]}</span>
+      <span class="jn">${c.s}</span>
+      <span class="jb" id="v49-jb-${c.k}">${isDone?'✓':(fa(dn)+'/'+fa(8))}</span>
+    </button>`;
+  }).join('');
+
+  const csA=CR.filter(c=>c.b==='A'), csF=CR.filter(c=>c.b==='F');
+
+  return `${masthead(T('زمان تقریبی: ۱۰ دقیقه','Est. time: ~10 min'),T('بخش ۲ از ۳ . ارزیابی کاربردها','Part 2 of 3 . Applications Evaluation'))}
+<div class="v46-hd">
+  <h1>${T('ارزیابی ۸ کاربرد هوش مصنوعی عاملی','Evaluating 8 Agentic AI Applications')}</h1>
+  <p class="mut">${T('در ادامه، هر معیار به‌صورت ثابت قرار گرفته است تا بتوانید هشت کاربرد را به‌سادگی در برابر همان معیار مقایسه و امتیازدهی کنید. برای دیدن مثال کامل هر کاربرد، نشانگر ماوس را روی نام آن ببرید. اگر درباره زیرساخت فنی، بودجه یا هر معیار دیگری اطلاع دقیقی ندارید، انتخاب <b>«اطلاع ندارم»</b> کاملاً طبیعی و ارزشمند است.','Each criterion is fixed below so you can easily compare and score all eight applications against the same yardstick. Hover any application title to view its full example. If you lack visibility into tech infrastructure, budget, or any other criterion, selecting <b>“Don’t know”</b> is completely natural and helpful.')}</p>
 </div>
 
-<div class="bal-card" id="q-wA_pct">
-  <div class="step-kicker"><span class="chip">${T('گام ۱ از ۲','Step 1 of 2')}</span><b>${T('جذابیت و امکان‌پذیری هر کدام چقدر در تصمیم شما وزن دارند؟','How much weight do Attractiveness and Feasibility carry in your decision?')}</b></div>
-  <p class="sm mut" style="margin:0 0 12px">${T('فرض کنید رسانه شما می‌خواهد برای راه‌اندازی یک کاربرد جدید تصمیم بگیرد و در کل ۱۰۰ امتیاز در دست دارد. با کشیدن نوار زیر یا زدن روی هر عدد، امتیاز را میان دو شاخه تقسیم کنید.','Imagine your newsroom has 100 points to allocate when deciding whether to adopt a new application. Drag the slider or click a percentage below to split the weight between the two branches.')}</p>
-  <div class="bal-top">
-    <div class="bal-box A"><span class="lbl">${T('جذابیت (چقدر به کارمان می‌آید؟)','Attractiveness (How valuable is it?)')}</span><span class="pct" id="pctA">${hasVal?pct(pA):'—'}</span></div>
-    <div class="bal-box F"><span class="lbl">${T('امکان‌پذیری (چقدر می‌توانیم اجرا کنیم؟)','Feasibility (How ready are we to run it?)')}</span><span class="pct" id="pctF">${hasVal?pct(pF):'—'}</span></div>
-  </div>
-  <div class="bal-bar-wrap">
-    <div class="bal-bar" aria-hidden="true"><div class="ba" id="barA" style="width:${pA}%;opacity:${hasVal?1:.4}"></div><div class="bf" style="opacity:${hasVal?1:.4}"></div></div>
-    <div class="bal-knob" id="balKnob" style="inset-inline-start:${pA}%;opacity:${hasVal?1:.55}"></div>
-    <input id="balRng" type="range" min="0" max="100" step="10" value="${pA}" aria-label="${T('تقسیم ۱۰۰ درصد میان جذابیت و امکان‌پذیری','Split 100 percent between Attractiveness and Feasibility')}">
-  </div>
-  <div class="bal-scale">${[10,20,30,40,50,60,70,80,90].map(v=>`<button type="button" data-balpick="${v}" style="inset-inline-start:${v}%" aria-label="${T(`جذابیت ${fa(v)} درصد`,`Attractiveness ${v}%`)}">${pct(v)}</button>`).join('')}</div>
-</div>
+<div class="v49-jump" role="navigation" aria-label="${T('پرش سریع به معیارها','Quick jump to criteria')}">${jumpHtml}</div>
 
-<div class="step-kicker" style="margin-top:22px"><span class="chip">${T('گام ۲ از ۲','Step 2 of 2')}</span><h2 style="margin:0;font-size:19px">${T('درون هر شاخه، هر معیار چقدر برایتان مهم است؟','Within each branch, how important is each criterion?')}</h2></div>
-<div class="note-inline B">${T('با انتخاب علامت <b>+سطوح ارزیابی</b> زیر هر معیار، توضیحات بیشتر و تعریف سطوح آن نمایش داده می‌شود.','Hover over or click <b>+Rating levels</b> under any criterion to view detailed definitions of each level.')}</div>
-
-<div class="card br-card A">
-  <div class="br-card-hd">
-    <h2><span class="chip A">${T('شاخه ۱','Branch 1')}</span>${BR.A.n}</h2>
-    <span class="chip A" id="wBadgeA">${T('سهم شاخه:','Branch share:')} ${hasVal?pct(pA):T('تعیین نشده','Not set')}</span>
-  </div>
-  <p class="sm mut" style="margin:4px 0 6px">${BR.A.q}</p>
-  ${CR.filter(c=>c.b==='A').map(c=>renderCritWeightItem(c)).join('')}
-</div>
-
-<div class="card br-card F">
-  <div class="br-card-hd">
-    <h2><span class="chip F">${T('شاخه ۲','Branch 2')}</span>${BR.F.n}</h2>
-    <span class="chip F" id="wBadgeF">${T('سهم شاخه:','Branch share:')} ${hasVal?pct(pF):T('تعیین نشده','Not set')}</span>
-  </div>
-  <p class="sm mut" style="margin:4px 0 6px">${BR.F.q}</p>
-  ${CR.filter(c=>c.b==='F').map(c=>renderCritWeightItem(c)).join('')}
-</div>`},
-
-eval:()=>`${masthead(T('زمان تقریبی: ۱۲ دقیقه','Est. time: ~12 min'),T('بخش ۳ از ۴ · ارزیابی کاربردها','Part 3 of 4 · Evaluating Applications'))}
-<div class="card" style="margin:0 0 14px">
-<h1>${T('ارزیابی ۸ کاربرد هوش مصنوعی عاملی با ۷ معیار','Evaluating 8 Agentic AI Applications Across 7 Criteria')}</h1>
-<p class="lead" style="margin:0">${T('در ادامه، هر هشت کاربرد همراه با تعریف کوتاه، مثال عینی و خروجی آن آورده شده است. برای هر کاربرد، ابتدا سه معیار شاخه جذابیت و سپس چهار معیار شاخه امکان‌پذیری را امتیازدهی کنید.','Below are all eight applications with a brief definition, real-world example, and expected output. For each application, score the three Attractiveness criteria first, followed by the four Feasibility criteria.')}</p>
-</div>
-  <div class="eval-hints">
-    <div class="note-inline F">${T('اگر درباره زیرساخت فنی، بودجه یا هر معیار دیگری اطلاع دقیقی ندارید، انتخاب <b>«اطلاع ندارم»</b> کاملاً طبیعی و ارزشمند است.','If you do not have enough visibility into tech infrastructure, budget, or any other criterion, selecting <b>“Don’t know”</b> is completely natural and helpful.')}</div>
-    <div class="note-inline B">${T('توضیحات هر معیار در ستون همراه کنار امتیازها آمده است؛ با انتخاب <b>+سطوح ارزیابی</b>، تعریف دقیق هر سطح نمایش داده می‌شود.','Criterion descriptions stay aligned in the side panel; hover over or click <b>+Rating levels</b> to see the exact definition of each level.')}</div>
-  </div>
-  <div class="eval-grid">
-    <div class="apps-col">${APPS.map((a,ai)=>renderAppBlock(a,ai)).join('')}</div>
-    ${renderCritRailUnified()}
-  </div>`,
+<div id="v49List">
+  <div class="v49-bdiv A"><i aria-hidden="true"></i><span>${T('جذابیت','Attractiveness')}</span></div>
+  ${csA.map((c,idx)=>renderV49CritCard(c,idx)).join('')}
+  <div class="v49-bdiv F"><i aria-hidden="true"></i><span>${T('امکان‌پذیری','Feasibility')}</span></div>
+  ${csF.map((c,idx)=>renderV49CritCard(c,csA.length+idx)).join('')}
+</div>`;
+},
 
 rev:()=>{
 const row=i=>`<tr><th class="rn" scope="row"><div class="albl"><span class="num">${fa(i+1)}</span><span>${APPS[i][0]}</span></div></th>`+CR.map((c,ci)=>{
@@ -1359,26 +2177,49 @@ else if(v!=null&&v!==''){
 }else{cell=`<td class="e"><button type="button" data-goc="${c.k}" data-app="${i}" title="${c.n}: ${T('بی‌پاسخ','Unanswered')}">–</button></td>`}
 return (ci===3?'<td class="gap" aria-hidden="true"></td>':'')+cell
 }).join('')+'</tr>';
-return `${masthead('',T('بخش ۴ از ۴ · مرور امتیازها','Part 4 of 4 · Score Overview'))}
+return `${masthead('',T('بخش ۳ از ۳ . مرور امتیازها','Part 3 of 3 . Score Overview'))}
 <h1>${T('همه امتیازهای شما در یک نگاه','All Your Scores at a Glance')}</h1>
 <p class="lead">${T('جدول زیر همه انتخاب‌های شما را کنار هم نشان می‌دهد. اگر خواستید امتیازی را اصلاح کنید، کافی است روی همان خانه یا نام معیار بزنید.','The table below brings all your ratings together. Click any cell or criterion header to jump straight back and adjust it.')}</p>
+${(()=>{
+  const saw=computeSAW();
+  const scored=saw.apps.filter(a=>a.S!=null);
+  const avgA=scored.length?Math.round(scored.reduce((s,a)=>s+a.Apct,0)/scored.length):null;
+  const avgF=scored.length?Math.round(scored.reduce((s,a)=>s+a.Fpct,0)/scored.length):null;
+  const topApp=scored.length?[...scored].sort((a,b)=>b.S-a.S)[0]:null;
+  const done56=evalScoresFilled();
+  return `<div class="ins-grid">
+    <div class="ins-tile"><span class="ik">${T('پیشرفت ارزیابی','Evaluation Progress')}</span><span class="iv t" style="align-self:flex-start">${fa(done56)}/${fa(56)}</span></div>
+    <div class="ins-tile A"><span class="ik">${T('میانگین جذابیت','Avg. Attractiveness')}</span><span class="iv">${avgA!=null?pct(avgA):'—'}</span></div>
+    <div class="ins-tile F"><span class="ik">${T('میانگین امکان‌پذیری','Avg. Feasibility')}</span><span class="iv">${avgF!=null?pct(avgF):'—'}</span></div>
+    <div class="ins-tile ok"><span class="ik">${T('بالاترین اولویت فعلی','Current Top Priority')}</span><span class="iv">${topApp?(fa(topApp.idx)+'. '+topApp.name):'—'}</span></div>
+  </div>`;
+})()}
 <div class="card" style="padding:12px 10px;overflow-x:auto"><table class="hm"><thead><tr><th class="rn">${T('کاربرد','Application')}</th>${CR.map((c,ci)=>(ci===3?'<th class="gap"></th>':'')+`<th class="${c.b}" scope="col"><button type="button" data-goc="${c.k}" title="${T(`رفتن به ابتدای بخش ${c.n}`,`Jump to ${c.n}`)}">${c.s}</button></th>`).join('')}</tr></thead><tbody>${APPS.map((_,i)=>row(i)).join('')}</tbody></table>
 <p class="sm mut" style="margin:6px 8px 0">${T('سه ستون اول جذابیت و چهار ستون بعد امکان‌پذیری است. خانه «نامشخص» همان گزینه «اطلاع ندارم» و خط‌چین یعنی بی‌پاسخ.','The first three columns cover Attractiveness and the next four cover Feasibility. “N/A” indicates “Don’t know” and a dashed cell means unanswered.')}</p></div>
 ${renderMatrixCard()}`},
 
-p5:()=>`${masthead('',T('بخش ۴ از ۴ · نظرخواهی و ثبت نهایی','Part 4 of 4 · Feedback & Submit'))}
+p5:()=>`${masthead('',T('بخش ۳ از ۳ . نظرخواهی و ثبت نهایی','Part 3 of 3 . Feedback & Submit'))}
 <h1>${T('این پرسشنامه را چطور ارزیابی می‌کنید؟','How Would You Evaluate This Questionnaire?')}</h1>
-<div class="card">`+
-TAX.map(t=>`<div class="q" id="q-${t[0]}"><span class="ql">${t[2]}<span class="qd">${t[1]}</span></span>${gradientSlider({name:t[0],tone:'N',labels:T_LBLS,shortLabels:T_LBLS,allowNA:false,val:getVal(t[0]),emptyLabel:T('نظری ندارم','No opinion')})}
-${t[0]==='t2'?`<label class="ql" for="miss" style="margin-top:14px;font-weight:500">${T('اگر کاربرد مهمی در خبر هست که اینجا از قلم افتاده، بنویسید','If an important newsroom application is missing from this list, please share it here')} <span class="qd">${T('اختیاری','Optional')}</span></label><textarea id="miss" data-k="miss">${esc(getVal('miss')||'')}</textarea>`:''}</div>`).join('')+
-`</div>
-<div class="card">
-  <label class="ql" for="cm">${T('نظر یا پیشنهاد تکمیلی','Additional comments or suggestions')} <span class="qd">${T('اختیاری؛ هر نکته‌ای درباره کاربردها، معیارها یا ساختار پرسشنامه','Optional; any thoughts on the applications, criteria, or questionnaire structure')}</span></label>
-  <textarea id="cm" data-k="cm">${esc(getVal('cm')||'')}</textarea>
-</div>
+<div class="card tax-card">`+
+TAX.map(t=>{
+  const v=getVal(t[0]), idx=(v!=null&&v!=='')?STOPS.indexOf(Number(v)):-1;
+  return `<div class="tax-q" id="q-${t[0]}">
+    <div class="tax-row">
+      <div class="tax-hd"><span class="tql">${t[2]}</span></div>
+      <div class="tax-pills" role="group" aria-label="${esc(t[1])}">
+        ${STOPS.map((st,si)=>`<button type="button" class="tpill${idx===si?' on':''}" data-tpick="${t[0]}" data-v="${st}" aria-pressed="${idx===si}"><span>${pct(st)}</span><small>${T_LBLS[si]}</small></button>`).join('')}
+      </div>
+    </div>
+    ${t[0]==='t2'?`<div class="opt-ta-wrap"><label class="ql" for="miss">${T('اگر کاربرد مهمی در خبر از قلم افتاده، بنویسید','If an important newsroom application is missing, please share it here')}</label><textarea id="miss" data-k="miss" rows="2">${esc(getVal('miss')||'')}</textarea></div>`:''}
+  </div>`;
+}).join('')+
+`<div class="tax-q opt-ta-wrap" style="margin-top:0">
+  <label class="ql" for="cm">${T('نظر یا پیشنهاد تکمیلی','Additional comments or suggestions')}<span class="qd">(${T('هر نکته‌ای درباره کاربردها، معیارها یا ساختار پرسشنامه','Any thoughts on the applications, criteria, or questionnaire structure')})</span></label>
+  <textarea id="cm" data-k="cm" rows="2">${esc(getVal('cm')||'')}</textarea>
+</div></div>
 ${VIEW_MODE?`<div class="sub-card done">
   <div class="sub-hd"><h2 style="margin:0;font-size:18px">${T('خلاصه وضعیت ثبت این پاسخ','Submission Status Summary')}</h2><span class="chip ok">${S.submitted?T('ثبت نهایی شده','Submitted'):T('پیش‌نویس','Draft')}</span></div>
-  <p class="sm mut" style="margin:0">${T('کد پیگیری:','Tracking ID:')} <b class="t">${esc(S.sid)}</b> · ${T('کد احراز:','Access Code:')} <b class="t">${esc(S.inviteCode||'—')}</b> · ${T('پایان:','Finished:')} <span class="t">${esc(S.end||'—')}</span></p>
+  <p class="sm mut" style="margin:0">${T('کد پیگیری:','Tracking ID:')} <b class="t">${esc(S.sid)}</b> . ${T('کد احراز:','Access Code:')} <b class="t">${esc(S.inviteCode||'—')}</b> . ${T('پایان:','Finished:')} <span class="t">${esc(S.end||'—')}</span></p>
 </div>`:`<div class="sub-card ${S.submitted?'done':''}" id="subCard">
   <div class="sub-hd">
     <h2 style="margin:0;font-size:18px">${T('ثبت نهایی و ارسال پرسشنامه','Final Review & Submission')}</h2>
@@ -1461,6 +2302,7 @@ function goToMissing(pk,fieldId){
   }
   if(cur()==='p5'||cur()==='end')S.ret=S.step;
   S.reportRet=null;
+
   S.focusTarget=target;
   S.focusBlock='center';
   go(STEPS.indexOf(pk));
@@ -1621,7 +2463,7 @@ function buildReportHtml(isModal){
   return `${isModal?`<div class="row" style="justify-content:space-between;margin-top:0"><span class="chip">${T('گزارش زمان و خروجی SAW','Timing & SAW Report')}</span><button class="ib" type="button" id="rclose">${T('بستن','Close')}</button></div>`:''}
   <p class="mut sm" style="margin-bottom:2px">${T('زمان فعال پاسخ‌گویی (زمانی که صفحه پیش چشم پاسخ‌گو بوده است)','Active response time (while the page was visible)')}</p>
   <div class="big">${mmss(tot)}</div>
-  <p>${T('زمان پنهان (جداگانه):','Hidden time (separate):')} ${mmss(hid)} · ${T('شروع:','Started:')} <span class="t">${S.start||'—'}</span> · ${T('پایان:','Finished:')} <span class="t">${S.end||'—'}</span></p>
+  <p>${T('زمان پنهان (جداگانه):','Hidden time (separate):')} ${mmss(hid)} . ${T('شروع:','Started:')} <span class="t">${S.start||'—'}</span> . ${T('پایان:','Finished:')} <span class="t">${S.end||'—'}</span></p>
   <div class="diag">${chips}</div>
   ${(!isModal&&missPages.length)?`<div class="unans-warn" style="margin:0 0 14px"><div>${T('برای تکمیل مستقیم موارد بی‌پاسخ، روی هر بخش بزنید:','Click any section below to complete unanswered items:')}</div>${unansPillsHtml(missPages)}</div>`:""}
   ${renderSawSummaryCard()}
@@ -1672,10 +2514,8 @@ function hydrateFromPayload(p){
   st.start=p.started||null;
   st.end=p.finished||null;
   st.completed=true;
-  st.p5Initialized=true;
   st.submitted=(p.status==='submitted');
   st.a=Object.assign({},p.answers_raw_pct||{});
-  st.firstAnswers=JSON.parse(JSON.stringify(st.a));
   if(Array.isArray(p.pages)){
     p.pages.forEach(pg=>{
       st.t[pg.page]=(pg.active_seconds||0)*1000;
@@ -1700,12 +2540,13 @@ function renderViewBanner(){
     <div class="vban-meta">
       <span class="chip" style="background:var(--B);color:var(--on)">${T('حالت مشاهده پاسخ خبره (فقط‌خواندنی)','Expert Response Viewer (Read-Only)')}</span>
       <span>${T('رسانه:','Outlet:')} <b>${esc(S.a.media||T('نامشخص','Unknown'))}</b></span>
-      <span>· ${T('کد پیگیری:','Tracking ID:')} <b class="t">${esc(S.sid)}</b></span>
-      ${S.inviteCode?`<span>· ${T('کد احراز:','Access Code:')} <b class="t">${esc(S.inviteCode)}</b></span>`:''}
+      <span>. ${T('کد پیگیری:','Tracking ID:')} <b class="t">${esc(S.sid)}</b></span>
+      ${S.inviteCode?`<span>. ${T('کد احراز:','Access Code:')} <b class="t">${esc(S.inviteCode)}</b></span>`:''}
     </div>
     <div class="vban-acts">
       <button type="button" data-vgo="p1">${T('مشخصات','Profile')}</button>
-      <button type="button" data-vgo="p2">${T('وزن‌دهی','Weights')}</button>
+      <button type="button" data-vgo="w2">${T('وزن‌دهی','Weights')}</button>
+      <button type="button" data-vgo="eval">${T('ارزیابی ۸ کاربرد','8-App Eval')}</button>
       <button type="button" data-vgo="rev">${T('جدول و ماتریس','Table & Matrix')}</button>
       <button type="button" id="vOpenRep">${T('گزارش SAW','SAW Report')}</button>
       <button type="button" id="vLoadJson">${T('باز کردن فایل JSON','Open JSON File')}</button>
@@ -1919,13 +2760,7 @@ function syncTextareasFromDom(){
     const el=$(k);
     if(el){
       const val=el.value;
-      const orig=(S.firstAnswers&&S.firstAnswers[k]!=null)?String(S.firstAnswers[k]).trim():'';
-      const isFirstP5=(cur()==='p5'&&!S.p5Initialized&&['miss','cm'].includes(k));
-      if(!S.completed||isFirstP5||orig===''){
-        if(val==null||val.trim()==='')delete S.a[k];else S.a[k]=val;
-        if(S.firstAnswers){if(val==null||val.trim()==='')delete S.firstAnswers[k];else S.firstAnswers[k]=val}
-        delete S.pending[k];
-      }
+      if(val==null||val.trim()==='')delete S.a[k];else S.a[k]=val;
     }
   });
 }
@@ -2050,18 +2885,9 @@ function bindSubmitCard(){
   if(!btn)return;
   const doFinalSubmit=async()=>{
     syncTextareasFromDom();
-    if(Object.keys(S.pending).length>0){
-      S.undoStack.push(JSON.parse(JSON.stringify(S.a)));
-      Object.entries(S.pending).forEach(([k,v])=>{if(v===undefined)delete S.a[k];else S.a[k]=v});
-      S.firstAnswers=JSON.parse(JSON.stringify(S.a));
-      S.pending={};
-      updateActionBars();
-    }
     tick();
     S.end=new Date().toISOString();
     S.completed=true;
-    S.p5Initialized=true;
-    if(!S.firstAnswers)S.firstAnswers=JSON.parse(JSON.stringify(S.a));
     save();
     updateUnansWarning();
     const p5o=$('p5-out');if(p5o)p5o.textContent=JSON.stringify(payload('submitted'),null,1);
@@ -2118,8 +2944,8 @@ const isPart4Page=k=>(k==='eval');
 const goToCrit=(ck,ai)=>{
   const c=CR.find(x=>x.k===ck); if(!c)return;
   if(cur()==='rev')S.ret=STEPS.indexOf('rev');
-  S.focusTarget=ck+'_'+(ai!=null?ai:0);
-  S.focusBlock='center';
+  S.focusTarget=ai!=null?(ck+'_'+ai):('crit-'+ck);
+  S.focusBlock=ai!=null?'center':'start';
   go(STEPS.indexOf('eval'));
 };
 
@@ -2157,8 +2983,417 @@ function paintGsl(box,rawVal){
       const ai=+row.dataset.ai, b=row.dataset.b, tot=(b==='A'?3:4), done=appBranchFilled(ai,b);
       const cnt=$('cnt-app-'+ai+'-'+b);
       if(cnt){cnt.textContent=fa(done)+'/'+fa(tot);cnt.classList.toggle('ok',done===tot)}
+      const dnAll=appTotalFilled(ai), isDone=(dnAll===7);
+      const bd=$('astep-bd-'+ai);
+      if(bd){
+        bd.textContent=isDone?'✓':(fa(dnAll)+'/'+fa(7));
+        const pill=bd.closest('.astep');
+        if(pill)pill.classList.toggle('done',isDone);
+      }
+      const ead=$('evalAppsDone'), etd=$('evalTotDone');
+      if(ead){
+        const doneApps=APPS.filter((_,i)=>appTotalFilled(i)===7).length;
+        ead.textContent=T(`${fa(doneApps)} از ۸ کاربرد کامل`,`${doneApps} of 8 apps done`);
+      }
+      const mid=$('an-mid-'+ai);
+      if(mid){
+        mid.classList.toggle('ok',isDone);
+        mid.textContent=isDone?T('همه ۷ معیار این کاربرد کامل شد ✓','All 7 criteria scored ✓'):T(`${fa(dnAll)} از ۷ معیار پاسخ داده شده`,`${dnAll} of 7 criteria scored`);
+      }
+      const nxA=$('an-nx-'+ai);
+      if(nxA)nxA.classList.toggle('ready',isDone);
+      if(etd){
+        const doneTot=evalScoresFilled();
+        etd.textContent=T(`${fa(doneTot)} از ۵۶ امتیاز`,`${doneTot} of 56 scores`);
+      }
     }
   }
+}
+
+function paintCompactCritRow(row,rawVal){
+  if(!row)return;
+  const nextStr=(rawVal==null?'':String(rawVal));
+  const isNA=(nextStr==='NA');
+  const idx=(!isNA&&nextStr!=='')?STOPS.indexOf(Number(nextStr)):-1;
+  row.querySelectorAll('.cpill').forEach(b=>{
+    const on=(idx>=0&&Number(b.dataset.v)===STOPS[idx]);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
+  const naBtn=row.querySelector('.na-btn');
+  if(naBtn){naBtn.classList.toggle('on',isNA);naBtn.setAttribute('aria-pressed',String(isNA))}
+  const ai=+row.dataset.ai, dnAll=appTotalFilled(ai), isDone=(dnAll===7);
+  const ac=$('acc-cnt-'+ai);
+  if(ac){ac.classList.toggle('ok',isDone);ac.textContent=isDone?('✓ '+fa(7)+'/'+fa(7)):(fa(dnAll)+'/'+fa(7))}
+  const bd=$('astep-bd-'+ai);
+  if(bd){
+    bd.textContent=isDone?'✓':(fa(dnAll)+'/'+fa(7));
+    const pill=bd.closest('.astep');
+    if(pill)pill.classList.toggle('done',isDone);
+  }
+  const ead=$('evalAppsDone'), etd=$('evalTotDone');
+  if(ead){
+    const doneApps=APPS.filter((_,i)=>appTotalFilled(i)===7).length;
+    ead.textContent=T(`${fa(doneApps)} از ۸ کاربرد کامل`,`${doneApps} of 8 apps done`);
+  }
+  if(etd){
+    const doneTot=evalScoresFilled();
+    etd.textContent=T(`${fa(doneTot)} از ۵۶ امتیاز`,`${doneTot} of 56 scores`);
+  }
+}
+
+const optPop=$('optPop');
+function hideOptPop(){
+  if(!optPop)return;
+  optPop.className='opt-pop';
+  optPop.setAttribute('aria-hidden','true');
+}
+function showOptPop(anchorEl,html,tone){
+  if(!optPop||!anchorEl||!html){hideOptPop();return}
+  optPop.innerHTML=html;
+  optPop.className='opt-pop on'+(tone?' '+tone:'');
+  optPop.setAttribute('aria-hidden','false');
+  const r=anchorEl.getBoundingClientRect();
+  const pw=optPop.offsetWidth||280, ph=optPop.offsetHeight||64;
+  let left=r.left+r.width/2-pw/2;
+  left=Math.max(12,Math.min(window.innerWidth-pw-12,left));
+  let top=r.bottom+8;
+  if(top+ph>window.innerHeight-12 && r.top-ph-10>=64)top=r.top-ph-10;
+  if(top+ph>window.innerHeight-12)top=Math.max(12,window.innerHeight-ph-12);
+  optPop.style.left=Math.round(left)+'px';
+  optPop.style.top=Math.round(top)+'px';
+}
+function showPopForTarget(el){
+  if(!el)return false;
+  if(el.matches('.crow .cpill, .crow .na-btn, .v46-row .tp-opt, .v46-row .tp-na')){
+    const row=el.closest('.crow, .v46-row');
+    const c=CR.find(x=>x.k===row.dataset.c);
+    const v=el.dataset.v;
+    if(v==='NA'){
+      showOptPop(el,T('<b>اطلاع ندارم:</b> این گزینه به معنای نمره پایین نیست و در محاسبه نمره نهایی لحاظ نمی‌شود.','<b>Don’t know:</b> Does not count as a low score and is excluded from the final calculation.'),'na');
+      return true;
+    }
+    const idx=STOPS.indexOf(Number(v));
+    if(c&&idx>=0){showOptPop(el,`<b>${pct(STOPS[idx])}</b> ${c.a[idx]}`,row.dataset.b);return true}
+  }
+  if(el.matches('.wt-row .wt-pill, .v46-wrow .tp-opt')){
+    const row=el.closest('.wt-row, .v46-wrow');
+    const idx=STOPS.indexOf(Number(el.dataset.v));
+    const descArr=isEn()?W_DESC_EN:W_DESC_FA;
+    if(idx>=0){showOptPop(el,descArr[idx],row.dataset.b);return true}
+  }
+  if(el.matches('[data-hdinfo]')){
+    const c=CR.find(x=>x.k===el.dataset.hdinfo);
+    const idx=STOPS.indexOf(Number(el.dataset.v));
+    if(c&&idx>=0){showOptPop(el,`<b>${pct(STOPS[idx])}</b> ${c.a[idx]}`,c.b);return true}
+  }
+  if(el.matches('[data-appinfo]')){
+    const ai=+el.dataset.appinfo;
+    const a=APPS[ai], summary=(isEn()?APP_ONE_EN:APP_ONE_FA)[ai];
+    if(a&&summary){showOptPop(el,`<b>${fa(ai+1)}. ${a[0]}:</b> ${summary}`,'');return true}
+  }
+  return false;
+}
+
+
+function renderV46WeightRow(c){
+  const nm='w'+c.k, v=getVal(nm);
+  const idx=(v!=null&&v!=='')?STOPS.indexOf(Number(v)):-1;
+  return `<div class="v46-wrow" id="q-${nm}" data-wrow="${nm}" data-b="${c.b}" data-c="${c.k}">
+    <div class="v46-wrow-hd">
+      <span class="wico" aria-hidden="true">${CR_ICONS[c.k]}</span>
+      <b>${c.n}</b>
+    </div>
+    <p class="wt-row-d">${c.d}</p>
+    <div class="tpbar ${c.b}" data-tpbar="${nm}" role="group" aria-label="${esc(c.n)}">
+      ${STOPS.map((st,si)=>`<button type="button" class="tp-opt${idx===si?' on':''}" data-wpick46="${nm}" data-v="${st}" data-si="${si}" aria-pressed="${idx===si}"><span>${pct(st)}</span><small>${W_LBLS[si]}</small></button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function renderV46CritRow(c,ai){
+  const nm=c.k+'_'+ai, v=getVal(nm);
+  const isNA=(v==='NA');
+  const idx=(!isNA&&v!=null&&v!=='')?STOPS.indexOf(Number(v)):-1;
+  const isSet=(idx>=0);
+  return `<div class="v46-row ${c.b}${isSet?' is-set':''}${isNA?' is-na':''}" id="q-${nm}" data-c="${c.k}" data-ai="${ai}" data-b="${c.b}" data-nm="${nm}">
+    <div class="v46-info">
+      <span class="v46-ico" aria-hidden="true">${CR_ICONS[c.k]}</span>
+      <div class="v46-txt">
+        <span class="v46-nm"><span>${c.n}</span><span class="v46-chk" aria-hidden="true">✓</span></span>
+        <span class="v46-cue">${c.q}</span>
+      </div>
+    </div>
+    <div class="v46-ctrl">
+      <div class="tpbar ${c.b}" data-tpbar="${nm}" role="group" aria-label="${esc(c.n)}">
+        ${STOPS.map((st,si)=>`<button type="button" class="tp-opt${idx===si?' on':''}" data-tp46="${nm}" data-v="${st}" data-si="${si}" data-pct="${pct(st)}" aria-pressed="${idx===si}" aria-label="${esc(c.n+' — '+pct(st)+' '+c.short[si])}"><span class="tp-main">${c.short[si]}</span></button>`).join('')}
+      </div>
+      <button type="button" class="tp-na${isNA?' on':''}" data-tpna46="${nm}" data-v="NA" aria-pressed="${isNA}" aria-label="${esc(c.n+' — '+T('اطلاع ندارم','Don’t know'))}"><span class="tp-na-dot" aria-hidden="true">${isNA?'✓':T('؟','?')}</span><span class="tp-na-mob">${T('اطلاع ندارم','Don’t know')}</span></button>
+    </div>
+  </div>`;
+}
+
+function renderV46AppCard(a,ai){
+  const csA=CR.filter(c=>c.b==='A'), csF=CR.filter(c=>c.b==='F');
+  const dn=appTotalFilled(ai), isDone=(dn===7), pctW=Math.round((dn/7)*100);
+  const summary=(isEn()?APP_ONE_EN:APP_ONE_FA)[ai];
+  return `<article class="v46-card${isDone?' is-done':''}" id="v46-app-${ai}" data-ai="${ai}">
+    <div class="v46-card-hd">
+      <div class="v46-card-main">
+        ${appIconEl(ai)}
+        <div class="v46-card-txt">
+          <h2>${fa(ai+1)}. ${a[0]}</h2>
+          <p class="v46-card-sum">${summary}</p>
+        </div>
+      </div>
+      <div class="v46-card-r">
+        <span class="v46-cnt${isDone?' ok':''}" id="v46-cnt-${ai}">${isDone?'✓ '+fa(7)+'/'+fa(7):(fa(dn)+'/'+fa(7))}</span>
+        <div class="v46-pbar" aria-hidden="true"><i id="v46-pb-${ai}" style="width:${pctW}%"></i></div>
+      </div>
+    </div>
+    <div class="v48-scale-hd" aria-hidden="true">
+      <span class="v48-hd-lbl">${T('معیارهای ارزیابی','Evaluation Criteria')}</span>
+      <div class="v48-hd-ctrl">
+        <div class="v48-hd-stops">
+          ${STOPS.map((st,si)=>`<span class="v48-hd-st" data-colhd="${si}">${pct(st)}</span>`).join('')}
+        </div>
+        <span class="v48-hd-na" data-colhd="NA">${T('اطلاع ندارم','Don’t know')}</span>
+      </div>
+    </div>
+    <div class="v46-body">
+      <div class="v46-bdiv A"><i aria-hidden="true"></i><span>${T('جذابیت','Attractiveness')}</span></div>
+      ${csA.map(c=>renderV46CritRow(c,ai)).join('')}
+      <div class="v46-bdiv F"><i aria-hidden="true"></i><span>${T('امکان‌پذیری','Feasibility')}</span></div>
+      ${csF.map(c=>renderV46CritRow(c,ai)).join('')}
+    </div>
+  </article>`;
+}
+
+function setCardColHighlight(card,colKey,tone){
+  if(!card)return;
+  card.querySelectorAll('[data-colhd]').forEach(el=>{
+    el.classList.remove('lit-A','lit-F','lit-na');
+    if(colKey!=null&&el.dataset.colhd===String(colKey)){
+      el.classList.add(colKey==='NA'?'lit-na':('lit-'+(tone||'A')));
+    }
+  });
+}
+
+function paintV46WeightRow(name,rawVal){
+  const bar=m.querySelector('[data-tpbar="'+name+'"]');
+  const idx=(rawVal!=null&&rawVal!=='')?STOPS.indexOf(Number(rawVal)):-1;
+  if(bar){
+    bar.querySelectorAll('.tp-opt').forEach(b=>{
+      const si=+b.dataset.si, on=(idx===si);
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',String(on));
+    });
+  }
+}
+
+function paintV46CritRow(row,rawVal){
+  if(!row)return;
+  const nextStr=(rawVal==null?'':String(rawVal));
+  const isNA=(nextStr==='NA');
+  const idx=(!isNA&&nextStr!=='')?STOPS.indexOf(Number(nextStr)):-1;
+  const isSet=(idx>=0);
+  row.classList.toggle('is-set',isSet);
+  row.classList.toggle('is-na',isNA);
+  row.querySelectorAll('.tp-opt').forEach(b=>{
+    const si=+b.dataset.si, on=(idx===si);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
+  const naBtn=row.querySelector('.tp-na');
+  if(naBtn){
+    naBtn.classList.toggle('on',isNA);
+    naBtn.setAttribute('aria-pressed',String(isNA));
+    const dot=naBtn.querySelector('.tp-na-dot');
+    if(dot)dot.textContent=isNA?'✓':T('؟','?');
+  }
+
+  const ai=+row.dataset.ai, dn=appTotalFilled(ai), isDone=(dn===7), isPart=(dn>0&&dn<7);
+  const card=$('v46-app-'+ai);
+  if(card)card.classList.toggle('is-done',isDone);
+  const cnt=$('v46-cnt-'+ai), pb=$('v46-pb-'+ai);
+  if(cnt){cnt.classList.toggle('ok',isDone);cnt.textContent=isDone?('✓ '+fa(7)+'/'+fa(7)):(fa(dn)+'/'+fa(7))}
+  if(pb)pb.style.width=Math.round((dn/7)*100)+'%';
+
+  const jbd=$('v46-jbd-'+ai);
+  if(jbd){
+    jbd.textContent=isDone?'✓':(fa(dn)+'/'+fa(7));
+    const jc=jbd.closest('.v46-jchip');
+    if(jc){jc.classList.toggle('done',isDone);jc.classList.toggle('part',isPart)}
+  }
+}
+
+
+function renderV49AppRow(c,ai){
+  const a=APPS[ai], nm=c.k+'_'+ai, v=getVal(nm);
+  const isNA=(v==='NA');
+  const idx=(!isNA&&v!=null&&v!=='')?STOPS.indexOf(Number(v)):-1;
+  const isSet=(idx>=0);
+  return `<div class="v46-row v49-row ${c.b}${isSet?' is-set':''}${isNA?' is-na':''}" id="q-${nm}" data-c="${c.k}" data-ai="${ai}" data-b="${c.b}" data-nm="${nm}">
+    <div class="v46-info" data-appinfo="${ai}" tabindex="0">
+      <span class="v46-ico" aria-hidden="true">${APP_ICONS[ai]}</span>
+      <div class="v46-txt">
+        <span class="v46-nm"><span>${fa(ai+1)}. ${a[0]}</span><span class="v46-chk" aria-hidden="true">✓</span></span>
+        <span class="v46-cue">${a[1]}</span>
+      </div>
+    </div>
+    <div class="v46-ctrl">
+      <div class="tpbar ${c.b}" data-tpbar="${nm}" role="group" aria-label="${esc(a[0]+' — '+c.n)}">
+        ${STOPS.map((st,si)=>`<button type="button" class="tp-opt${idx===si?' on':''}" data-tp49="${nm}" data-v="${st}" data-si="${si}" aria-pressed="${idx===si}" aria-label="${esc(a[0]+' — '+pct(st)+' '+c.short[si])}"><span class="tp-pct-num">${pct(st)}</span><small class="tp-mob-lbl">${c.short[si]}</small></button>`).join('')}
+      </div>
+      <button type="button" class="tp-na${isNA?' on':''}" data-tpna49="${nm}" data-v="NA" aria-pressed="${isNA}" aria-label="${esc(a[0]+' — '+T('اطلاع ندارم','Don’t know'))}"><span class="tp-na-dot" aria-hidden="true">${isNA?'✓':T('؟','?')}</span><span class="tp-na-mob">${T('اطلاع ندارم','Don’t know')}</span></button>
+    </div>
+  </div>`;
+}
+
+function renderV49CritCard(c,ci){
+  const ck=c.k, dn=critFilled(ck), isDone=(dn===8), pctW=Math.round((dn/8)*100);
+  return `<article class="v49-card ${c.b}${isDone?' is-done':''}" id="v49-crit-${ck}" data-c="${ck}">
+    <div class="v49-card-hd">
+      <div class="v49-card-main">
+        <span class="ico-badge ${c.b}" aria-hidden="true">${CR_ICONS[ck]}</span>
+        <div class="v49-card-txt">
+          <h2>${fa(ci+1)}. ${c.n}</h2>
+          <p class="v49-card-q">${c.q}</p>
+          <p class="v49-card-d">${c.d}</p>
+        </div>
+      </div>
+      <div class="v46-card-r">
+        <span class="v46-cnt${isDone?' ok':''}" id="v49-cnt-${ck}">${isDone?'✓ '+fa(8)+'/'+fa(8):(fa(dn)+'/'+fa(8))}</span>
+        <div class="v46-pbar" aria-hidden="true"><i id="v49-pb-${ck}" style="width:${pctW}%"></i></div>
+      </div>
+    </div>
+    <div class="v49-scale-hd">
+      <span class="v48-hd-lbl">${T('کاربردهای هوش مصنوعی عاملی','Agentic AI Applications')}</span>
+      <div class="v48-hd-ctrl">
+        <div class="v48-hd-stops">
+          ${STOPS.map((st,si)=>`<span class="v49-hd-st" data-colhd="${si}" data-hdinfo="${ck}" data-v="${st}" data-b="${c.b}" tabindex="0"><b>${pct(st)}</b><span>${c.short[si]}</span></span>`).join('')}
+        </div>
+        <span class="v48-hd-na" data-colhd="NA">${T('اطلاع ندارم','Don’t know')}</span>
+      </div>
+    </div>
+    <div class="v49-body">
+      ${APPS.map((_,ai)=>renderV49AppRow(c,ai)).join('')}
+    </div>
+  </article>`;
+}
+
+function paintV49Row(row,rawVal){
+  if(!row)return;
+  const nextStr=(rawVal==null?'':String(rawVal));
+  const isNA=(nextStr==='NA');
+  const idx=(!isNA&&nextStr!=='')?STOPS.indexOf(Number(nextStr)):-1;
+  const isSet=(idx>=0);
+  row.classList.toggle('is-set',isSet);
+  row.classList.toggle('is-na',isNA);
+  row.querySelectorAll('.tp-opt').forEach(b=>{
+    const si=+b.dataset.si, on=(idx===si);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
+  const naBtn=row.querySelector('.tp-na');
+  if(naBtn){
+    naBtn.classList.toggle('on',isNA);
+    naBtn.setAttribute('aria-pressed',String(isNA));
+    const dot=naBtn.querySelector('.tp-na-dot');
+    if(dot)dot.textContent=isNA?'✓':T('؟','?');
+  }
+
+  const ck=row.dataset.c, dn=critFilled(ck), isDone=(dn===8), isPart=(dn>0&&dn<8);
+  const card=$('v49-crit-'+ck);
+  if(card)card.classList.toggle('is-done',isDone);
+  const cnt=$('v49-cnt-'+ck), pb=$('v49-pb-'+ck);
+  if(cnt){cnt.classList.toggle('ok',isDone);cnt.textContent=isDone?('✓ '+fa(8)+'/'+fa(8)):(fa(dn)+'/'+fa(8))}
+  if(pb)pb.style.width=Math.round((dn/8)*100)+'%';
+
+  const jb=$('v49-jb-'+ck);
+  if(jb){
+    jb.textContent=isDone?'✓':(fa(dn)+'/'+fa(8));
+    const jc=jb.closest('.v49-jchip');
+    if(jc){jc.classList.toggle('done',isDone);jc.classList.toggle('part',isPart)}
+  }
+}
+
+function updateWeightsChip(){
+  const ch=$('wtDoneChip');
+  if(!ch)return;
+  const wDone=weightsFilled();
+  ch.className='chip'+(wDone===8?' ok':'');
+  ch.textContent=wDone===8?T('تکمیل شد ✓','Completed ✓'):T(`${fa(wDone)} از ۸ مورد`,`${wDone} of 8 set`);
+}
+
+function syncAccPills(){
+  m.querySelectorAll('.astep').forEach(b=>{
+    const acc=$('q-app-'+b.dataset.ai);
+    b.classList.toggle('cur',Boolean(acc&&acc.open));
+  });
+  const togAll=$('toggleAllAcc');
+  if(togAll){
+    const accs=Array.from(m.querySelectorAll('details.app-acc'));
+    const allOpen=accs.length>0&&accs.every(a=>a.open);
+    togAll.textContent=allOpen?T('جمع کردن همه ۸ کاربرد','Collapse all 8 apps'):T('باز کردن همه ۸ کاربرد','Expand all 8 apps');
+  }
+}
+
+function syncWeightRowHeights(){
+  const colA=m.querySelector('.wt-col.A'), colF=m.querySelector('.wt-col.F');
+  if(!colA||!colF)return;
+  const resetEls=m.querySelectorAll('.wt-col-hd, .wt-row, .v46-wrow, .wt-row-hd, .v46-wrow-hd, .wt-row-d, .tpbar');
+  resetEls.forEach(el=>{el.style.minHeight='';el.style.height=''});
+  if(window.innerWidth<=800)return;
+  const hdA=colA.querySelector('.wt-col-hd'), hdF=colF.querySelector('.wt-col-hd');
+  if(hdA&&hdF){
+    const hh=Math.ceil(Math.max(hdA.getBoundingClientRect().height,hdF.getBoundingClientRect().height));
+    if(hh>0){hdA.style.minHeight=hh+'px';hdF.style.minHeight=hh+'px'}
+  }
+  const allBars=Array.from(m.querySelectorAll('.v46-wrow .tpbar'));
+  if(allBars.length){
+    const bh=Math.ceil(Math.max(...allBars.map(b=>b.getBoundingClientRect().height)));
+    if(bh>0)allBars.forEach(b=>b.style.minHeight=bh+'px');
+  }
+  const rowsA=Array.from(colA.querySelectorAll('.wt-row, .v46-wrow'));
+  const rowsF=Array.from(colF.querySelectorAll('.wt-row, .v46-wrow'));
+  const pairCount=Math.min(rowsA.length,rowsF.length);
+  for(let i=0;i<pairCount;i++){
+    const a=rowsA[i], f=rowsF[i];
+    ['.wt-row-hd, .v46-wrow-hd','.wt-row-d'].forEach(sel=>{
+      const ea=a.querySelector(sel), ef=f.querySelector(sel);
+      if(ea&&ef){
+        const h=Math.ceil(Math.max(ea.getBoundingClientRect().height,ef.getBoundingClientRect().height));
+        if(h>0){ea.style.minHeight=h+'px';ef.style.minHeight=h+'px'}
+      }
+    });
+    const rh=Math.ceil(Math.max(a.getBoundingClientRect().height,f.getBoundingClientRect().height));
+    if(rh>0){a.style.minHeight=rh+'px';f.style.minHeight=rh+'px'}
+  }
+}
+
+function paintTaxPill(name,rawVal){
+  const idx=(rawVal!=null&&rawVal!=='')?STOPS.indexOf(Number(rawVal)):-1;
+  m.querySelectorAll('[data-tpick="'+name+'"]').forEach(b=>{
+    const on=(idx>=0&&Number(b.dataset.v)===STOPS[idx]);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
+}
+
+function paintWeightPill(name,rawVal){
+  const idx=(rawVal!=null&&rawVal!=='')?STOPS.indexOf(Number(rawVal)):-1;
+  m.querySelectorAll('[data-wpick="'+name+'"]').forEach(b=>{
+    const on=(idx>=0&&Number(b.dataset.v)===STOPS[idx]);
+    b.classList.toggle('on',on);
+    b.setAttribute('aria-pressed',String(on));
+  });
+  const vl=$('wv-'+name);
+  if(vl){
+    vl.classList.toggle('on',idx>=0);
+    vl.textContent=idx>=0?(pct(STOPS[idx])+' . '+W_LBLS[idx]):T('انتخاب نشده','Not set');
+  }
+  updateWeightsChip();
 }
 
 function paintBal(rawVal){
@@ -2168,11 +3403,12 @@ function paintBal(rawVal){
   if(elA)elA.textContent=hasVal?pct(pA):'—';
   if(elF)elF.textContent=hasVal?pct(100-pA):'—';
   const wbA=$('wBadgeA'),wbF=$('wBadgeF');
-  if(wbA)wbA.textContent=T('سهم شاخه: ','Branch share: ')+(hasVal?pct(pA):T('تعیین نشده','Not set'));
-  if(wbF)wbF.textContent=T('سهم شاخه: ','Branch share: ')+(hasVal?pct(100-pA):T('تعیین نشده','Not set'));
+  if(wbA)wbA.textContent=hasVal?pct(pA):'—';
+  if(wbF)wbF.textContent=hasVal?pct(100-pA):'—';
   if(barA){barA.style.width=pA+'%';barA.style.opacity=hasVal?1:.4;if(barA.nextElementSibling)barA.nextElementSibling.style.opacity=hasVal?1:.4}
   if(knob){knob.style.insetInlineStart=pA+'%';knob.style.opacity=hasVal?1:.55}
   if(rng)rng.value=pA;
+  updateWeightsChip();
 }
 
 function paintOptGroup(name,val){
@@ -2185,6 +3421,13 @@ function paintOptGroup(name,val){
 
 /* ---------- رویدادهای فرم ---------- */
 m.addEventListener('toggle',e=>{
+  if(e.target.classList&&e.target.classList.contains('app-acc')){
+    syncAccPills();
+    requestAnimationFrame(updateScrollProg);
+  }
+  if(e.target.id==='wtDet'&&e.target.open){
+    requestAnimationFrame(syncWeightRowHeights);
+  }
   if(e.target.classList&&e.target.classList.contains('lv-det')){
     const det=e.target, r=det.closest('.arow, .q[data-c]');
     if(r&&r.matches('.q[data-c]')){
@@ -2296,6 +3539,101 @@ m.addEventListener('click',e=>{
     setAnswer('wA_pct',next,nv=>paintBal(nv));
     return;
   }
+  const wpk=e.target.closest('[data-wpick]');
+  if(wpk){
+    const name=wpk.dataset.wpick, v=String(wpk.dataset.v);
+    const next=(getVal(name)===v)?undefined:v;
+    setAnswer(name,next,nv=>paintWeightPill(name,nv));
+    return;
+  }
+  const cpk=e.target.closest('[data-cpick]');
+  if(cpk){
+    const row=cpk.closest('.crow'), name=cpk.dataset.cpick, v=String(cpk.dataset.v);
+    const next=(getVal(name)===v)?undefined:v;
+    setAnswer(name,next,nv=>paintCompactCritRow(row,nv));
+    return;
+  }
+  const cna=e.target.closest('[data-cna]');
+  if(cna){
+    const row=cna.closest('.crow'), name=cna.dataset.cna;
+    const next=(getVal(name)==='NA')?undefined:'NA';
+    setAnswer(name,next,nv=>paintCompactCritRow(row,nv));
+    return;
+  }
+  const tpk=e.target.closest('[data-tpick]');
+  if(tpk){
+    const name=tpk.dataset.tpick, v=String(tpk.dataset.v);
+    const next=(getVal(name)===v)?undefined:v;
+    setAnswer(name,next,nv=>paintTaxPill(name,nv));
+    return;
+  }
+  const pickApp=e.target.closest('[data-pickapp]');
+  if(pickApp){
+    const ai=+pickApp.dataset.pickapp;
+    const acc=$('q-app-'+ai);
+    if(acc){
+      acc.open=true;
+      syncAccPills();
+      acc.scrollIntoView({block:'start',behavior:'smooth'});
+    }
+    return;
+  }
+  const togAll=e.target.closest('#toggleAllAcc');
+  if(togAll){
+    const accs=Array.from(m.querySelectorAll('details.app-acc'));
+    const allOpen=accs.every(a=>a.open);
+    accs.forEach(a=>a.open=!allOpen);
+    syncAccPills();
+    requestAnimationFrame(updateScrollProg);
+    return;
+  }
+  const jv46=e.target.closest('[data-v46jump]');
+  if(jv46){
+    const card=$('v46-app-'+jv46.dataset.v46jump);
+    if(card)card.scrollIntoView({block:'start',behavior:'smooth'});
+    return;
+  }
+  const wp46=e.target.closest('[data-wpick46]');
+  if(wp46){
+    const name=wp46.dataset.wpick46, v=String(wp46.dataset.v);
+    const next=(getVal(name)===v)?undefined:v;
+    setAnswer(name,next,nv=>paintV46WeightRow(name,nv));
+    return;
+  }
+  const tp46=e.target.closest('[data-tp46]');
+  if(tp46){
+    const row=tp46.closest('.v46-row'), name=tp46.dataset.tp46, v=String(tp46.dataset.v);
+    const next=(getVal(name)===v)?undefined:v;
+    setAnswer(name,next,nv=>paintV46CritRow(row,nv));
+    return;
+  }
+  const tpna46=e.target.closest('[data-tpna46]');
+  if(tpna46){
+    const row=tpna46.closest('.v46-row'), name=tpna46.dataset.tpna46;
+    const next=(getVal(name)==='NA')?undefined:'NA';
+    setAnswer(name,next,nv=>paintV46CritRow(row,nv));
+    return;
+  }
+  const jv49=e.target.closest('[data-v49jump]');
+  if(jv49){
+    const card=$('v49-crit-'+jv49.dataset.v49jump);
+    if(card)card.scrollIntoView({block:'start',behavior:'smooth'});
+    return;
+  }
+  const tp49=e.target.closest('[data-tp49]');
+  if(tp49){
+    const row=tp49.closest('.v49-row'), name=tp49.dataset.tp49, v=String(tp49.dataset.v);
+    const next=(getVal(name)===v)?undefined:v;
+    setAnswer(name,next,nv=>paintV49Row(row,nv));
+    return;
+  }
+  const tpna49=e.target.closest('[data-tpna49]');
+  if(tpna49){
+    const row=tpna49.closest('.v49-row'), name=tpna49.dataset.tpna49;
+    const next=(getVal(name)==='NA')?undefined:'NA';
+    setAnswer(name,next,nv=>paintV49Row(row,nv));
+    return;
+  }
   const goc=e.target.closest('[data-goc]');
   if(goc){goToCrit(goc.dataset.goc,goc.dataset.app!=null?+goc.dataset.app:null);return}
 });
@@ -2333,16 +3671,9 @@ m.addEventListener('input',e=>{
     return;
   }
   if(t.dataset.k){
-    const orig=(S.firstAnswers&&S.firstAnswers[t.dataset.k]!=null)?String(S.firstAnswers[t.dataset.k]).trim():'';
-    if(!S.completed||!isGuardedPart()||orig===''){
-      const val=t.value;
-      if(val==null||val.trim()==='')delete S.a[t.dataset.k];else S.a[t.dataset.k]=val;
-      if(S.firstAnswers&&(!isGuardedPart()||orig==='')){
-        if(val==null||val.trim()==='')delete S.firstAnswers[t.dataset.k];else S.firstAnswers[t.dataset.k]=val;
-      }
-      delete S.pending[t.dataset.k];
-      renderStat();save();
-    }
+    const val=t.value;
+    if(val==null||val.trim()==='')delete S.a[t.dataset.k];else S.a[t.dataset.k]=val;
+    renderStat();save();
   }
 });
 
@@ -2359,9 +3690,11 @@ m.addEventListener('change',e=>{
     setAnswer(name,st,nv=>paintGsl(box,nv));
     return;
   }
-  if(t.dataset.k&&S.completed){
-    const key=t.dataset.k, next=t.value;
-    setAnswer(key,next,nv=>{t.value=(nv==null?'':nv)});
+  if(t.dataset.k){
+    const val=t.value;
+    if(val==null||val.trim()==='')delete S.a[t.dataset.k];else S.a[t.dataset.k]=val;
+    S.chg[cur()]=(S.chg[cur()]||0)+1;
+    renderStat();save();
   }
 });
 
@@ -2437,6 +3770,13 @@ m.addEventListener('mouseover',e=>{
       return;
     }
   }
+  const tpo=e.target.closest('.v46-row .tp-opt, .v46-row .tp-na');
+  if(tpo){
+    const rw=tpo.closest('.v46-row'), card=tpo.closest('.v46-card, .v49-card');
+    setCardColHighlight(card,tpo.classList.contains('tp-na')?'NA':tpo.dataset.si,rw&&rw.dataset.b);
+  }
+  const cb=e.target.closest('.crow .cpill, .crow .na-btn, .v46-row .tp-opt, .v46-row .tp-na, .v46-wrow .tp-opt, .wt-row .wt-pill, [data-hdinfo], [data-appinfo]');
+  if(cb){showPopForTarget(cb);return}
   const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .q[data-c] .gsl-tick, .q[data-c] .lv-opt');
   if(b){const rw=b.closest('.arow, .q[data-c]');setRowHover(rw,b.dataset.v);if(b.classList.contains('lv-opt'))lightUpSlider(rw,b.dataset.v);return}
   const tw=e.target.closest('.arow .gsl-track-wrap, .q[data-c] .gsl-track-wrap');
@@ -2472,6 +3812,14 @@ m.addEventListener('mouseout',e=>{
     syncRailHighlight(null,undefined,false);
     return;
   }
+  const tpo=e.target.closest('.v46-row .tp-opt, .v46-row .tp-na');
+  if(tpo&&!tpo.contains(e.relatedTarget)){
+    const card=tpo.closest('.v46-card, .v49-card');
+    const nextInCard=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.v46-row .tp-opt, .v46-row .tp-na');
+    if(!nextInCard||nextInCard.closest('.v46-card, .v49-card')!==card)setCardColHighlight(card,null,null);
+  }
+  const cb=e.target.closest('.crow .cpill, .crow .na-btn, .v46-row .tp-opt, .v46-row .tp-na, .v46-wrow .tp-opt, .wt-row .wt-pill, [data-hdinfo], [data-appinfo]');
+  if(cb&&!cb.contains(e.relatedTarget)){hideOptPop();return}
   const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .arow .gsl-track-wrap, .q[data-c] .gsl-tick, .q[data-c] .lv-opt, .q[data-c] .gsl-track-wrap');
   if(b&&!b.contains(e.relatedTarget)){
     const rw=b.closest('.arow, .q[data-c]');
@@ -2490,6 +3838,13 @@ m.addEventListener('focusin',e=>{
     }
     return;
   }
+  const tpo=e.target.closest('.v46-row .tp-opt, .v46-row .tp-na');
+  if(tpo){
+    const rw=tpo.closest('.v46-row'), card=tpo.closest('.v46-card, .v49-card');
+    setCardColHighlight(card,tpo.classList.contains('tp-na')?'NA':tpo.dataset.si,rw&&rw.dataset.b);
+  }
+  const cb=e.target.closest('.crow .cpill, .crow .na-btn, .v46-row .tp-opt, .v46-row .tp-na, .v46-wrow .tp-opt, .wt-row .wt-pill, [data-hdinfo], [data-appinfo]');
+  if(cb){showPopForTarget(cb);return}
   const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .q[data-c] .gsl-tick, .q[data-c] .lv-opt');
   if(b){
     const row=b.closest('.arow, .q[data-c]');
@@ -2504,6 +3859,14 @@ m.addEventListener('focusout',e=>{
     syncRailHighlight(null,undefined);
     return;
   }
+  const tpo=e.target.closest('.v46-row .tp-opt, .v46-row .tp-na');
+  if(tpo&&!tpo.contains(e.relatedTarget)){
+    const card=tpo.closest('.v46-card, .v49-card');
+    const nextInCard=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.v46-row .tp-opt, .v46-row .tp-na');
+    if(!nextInCard||nextInCard.closest('.v46-card, .v49-card')!==card)setCardColHighlight(card,null,null);
+  }
+  const cb=e.target.closest('.crow .cpill, .crow .na-btn, .v46-row .tp-opt, .v46-row .tp-na, .v46-wrow .tp-opt, .wt-row .wt-pill, [data-hdinfo], [data-appinfo]');
+  if(cb&&!cb.contains(e.relatedTarget)){hideOptPop();return}
   const b=e.target.closest('.arow .gsl-tick, .arow .na-btn, .arow .lv-opt, .q[data-c] .gsl-tick, .q[data-c] .lv-opt');
   if(b&&!b.contains(e.relatedTarget)){
     setRowHover(b.closest('.arow, .q[data-c]'),undefined);
@@ -2745,7 +4108,11 @@ function positionCritRail(forcedSec){
   targetY=Math.max(0,Math.min(maxY,targetY));
   rf.style.transform='translateY('+Math.round(targetY)+'px)';
 
-  if(prevSec!==sec)syncRailHighlight(null,undefined);
+  if(prevSec!==sec){
+    syncRailHighlight(null,undefined);
+    const curAi=Number(sec.id.split('-').pop());
+    m.querySelectorAll('.astep').forEach((b,idx)=>b.classList.toggle('cur',idx===curAi));
+  }
 }
 
 function scheduleRailSync(){
@@ -2757,10 +4124,17 @@ function scheduleRailSync(){
   });
 }
 
-window.addEventListener('scroll',()=>{railHoverSec=null;clearAllSliderHovers();scheduleRailSync()},{passive:true});
+function updateScrollProg(){
+  const el=$('scrollProg');
+  if(!el)return;
+  const maxScroll=Math.max(0,document.documentElement.scrollHeight-window.innerHeight);
+  const pctVal=maxScroll>2?Math.min(100,Math.max(0,(window.scrollY/maxScroll)*100)):0;
+  el.style.width=pctVal.toFixed(2)+'%';
+}
+window.addEventListener('scroll',()=>{hideOptPop();updateScrollProg();railHoverSec=null;clearAllSliderHovers();scheduleRailSync()},{passive:true});
 window.addEventListener('resize',()=>{
-  if(!IS_APP_CENTRIC||!isPart4Page(cur()))return;
-  syncRailHeights();positionCritRail(null);
+  updateScrollProg();
+  if(cur()==='w2')syncWeightRowHeights();
 });
 
 
@@ -2784,7 +4158,7 @@ function renderStat(){
   $('ftEdit').hidden=!isLast;
   $('ftReset').hidden=!isLast||VIEW_MODE;
 
-  const progTxt=r?T(`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`,`<b>${filled(k)}</b> of ${r.length} answered`):'';
+  const progTxt=k==='eval'?T(`<b>${fa(CR.filter(c=>critFilled(c.k)===8).length)}</b> از ۷ معیار . <b>${fa(filled(k))}</b> از ۵۶`,`<b>${CR.filter(c=>critFilled(c.k)===8).length}</b> of 7 criteria · <b>${filled(k)}</b> of 56`):(r?T(`<b>${fa(filled(k))}</b> از ${fa(r.length)} پاسخ`,`<b>${filled(k)}</b> of ${r.length} answered`):'');
   if(isLast){
     $('st').innerHTML=r?progTxt:T('صفحه پایانی پرسشنامه','Final page');
     updateUnansWarning();
@@ -2814,15 +4188,14 @@ function render(restoreY=null){
     m.querySelectorAll('input[type=range]').forEach(el=>el.disabled=true);
   }
   renderViewBanner();
-  renderParts();renderStat();updateActionBars();
+  renderParts();renderStat();
   $('nx').disabled=false;
   $('bk').style.visibility=S.step===0?'hidden':'visible';
   $('ft').style.display='';
   document.body.classList.toggle('view-mode',VIEW_MODE);
-  if(IS_APP_CENTRIC&&isPart4Page(k)){
-    railHoverSec=null;railActiveSec=null;
-    requestAnimationFrame(()=>{syncRailHeights();positionCritRail(null);syncRailHighlight(null,undefined)});
-    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(isPart4Page(cur())){syncRailHeights();positionCritRail(null)}});
+  if(k==='w2'){
+    requestAnimationFrame(()=>syncWeightRowHeights());
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(cur()==='w2')syncWeightRowHeights()});
   }
   renderFooterAuth();
   if(k==='end')bindReportActions(false);
@@ -2832,8 +4205,10 @@ function render(restoreY=null){
     const targetId=S.focusTarget;
     const blockMode=S.focusBlock||'center';
     S.focusTarget=null;S.focusBlock='center';
-    const el=$('q-'+targetId);
+    const el=targetId.startsWith('crit-')?$('v49-'+targetId):$('q-'+targetId);
     if(el){
+      const pDet=el.closest('details');
+      if(pDet)pDet.open=true;
       requestAnimationFrame(()=>{
         el.scrollIntoView({block:blockMode,behavior:'smooth'});
         const flashEl=targetId.startsWith('sec-')?el.querySelector('.chero'):el;
@@ -2847,35 +4222,18 @@ function render(restoreY=null){
     window.scrollTo(0,restoreY);
     requestAnimationFrame(()=>window.scrollTo(0,restoreY));
   }else{window.scrollTo(0,0)}
+  requestAnimationFrame(updateScrollProg);
   save();
 }
 
 function go(n,restoreY=null){
+  hideOptPop();
   syncTextareasFromDom();
-  const prevKey=cur();
   tick();
-  if(STEPS[n]!==prevKey){
-    /* با خروج از صفحه، تاریخچه بازگشت به پیش از تغییراتِ صفحه قبل پاک شود */
-    S.undoStack=[];
-    /* پاسخ‌های تازه‌ثبت‌شده در این صفحه هنگام خروج تثبیت می‌شوند تا در بازگشت بعدی محافظت شوند */
-    if(S.completed&&S.firstAnswers){
-      const pFields=FIELDS[prevKey]||[];
-      pFields.forEach(fk=>{
-        if(S.a[fk]!=null&&String(S.a[fk]).trim()!=='')S.firstAnswers[fk]=S.a[fk];
-      });
-      if(prevKey==='p5'){
-        ['miss','cm'].forEach(fk=>{if(S.a[fk]!=null&&String(S.a[fk]).trim()!=='')S.firstAnswers[fk]=S.a[fk]});
-      }
-    }
-  }
-  if(prevKey==='p5'&&S.completed){S.p5Initialized=true}
   S.step=n;
   if(cur()===LAST_KEY){
     if(!S.end)S.end=new Date().toISOString();
-    if(!S.completed){
-      S.completed=true;
-      S.firstAnswers=JSON.parse(JSON.stringify(S.a));
-    }
+    S.completed=true;
   }
   render(restoreY);
   autoSyncDraft();
@@ -2948,7 +4306,7 @@ dr.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{dr.querySelectorAll(
 $('openApps').onclick=()=>{dr.classList.add('on');$('cls').focus()};
 $('cls').onclick=()=>{dr.classList.remove('on');$('openApps').focus()};
 dr.onclick=e=>{if(e.target===dr)dr.classList.remove('on')};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){dr.classList.remove('on');m.querySelectorAll('.rail-lv-det[open], .q[data-c] .lv-det[open]').forEach(d=>{d.open=false;delete d.dataset.pinned;delete d.dataset.hoverOpen});m.querySelectorAll('.rcard.has-pop, .q[data-c].has-pop').forEach(el=>el.classList.remove('has-pop'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideOptPop();dr.classList.remove('on');m.querySelectorAll('.rail-lv-det[open], .q[data-c] .lv-det[open]').forEach(d=>{d.open=false;delete d.dataset.pinned;delete d.dataset.hoverOpen});m.querySelectorAll('.rcard.has-pop, .q[data-c].has-pop').forEach(el=>el.classList.remove('has-pop'))}});
 
 /* ---------- حالت روز و شب ---------- */
 const SUN='<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',MOON='<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>';
@@ -2971,7 +4329,6 @@ function applyStaticChrome(){
   $('langToggle').title=isEn()?'تغییر به فارسی':'Switch to English';
   $('parts').setAttribute('aria-label',T('بخش‌های پرسشنامه','Questionnaire sections'));
   $('bk').textContent=T('قبلی','Back');
-  $('cancelPending').textContent=T('عدم تغییر','Discard');
   $('ftEdit').textContent=T('ویرایش پاسخ‌ها','Edit Responses');
   $('ftReset').textContent=T('پاک کردن و شروع دوباره','Clear & Start Over');
   setIcon();
