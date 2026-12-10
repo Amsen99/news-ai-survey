@@ -676,6 +676,16 @@ html[dir=ltr] .bal-bubble{transform:translateX(-50%)}
 @media(max-width:820px){
   .v49-row{padding:7px 6px}
 }
+
+/* mobile only: description of the tapped option, shown under its row */
+.tap-desc{grid-column:1/-1;margin:6px 0 2px;padding:8px 12px;border-radius:10px;font-size:12.6px;line-height:1.75;text-align:justify;
+  background:var(--card);border:1.5px solid var(--rule);color:var(--ink);animation:fade .15s ease-out}
+.tap-desc.A{background:color-mix(in srgb,var(--Abg) 82%,var(--card));border-color:color-mix(in srgb,var(--A) 55%,var(--rule))}
+.tap-desc.A b{color:var(--A);font-weight:800}
+.tap-desc.F{background:color-mix(in srgb,var(--Fbg) 82%,var(--card));border-color:color-mix(in srgb,var(--F) 55%,var(--rule))}
+.tap-desc.F b{color:var(--F);font-weight:800}
+.tap-desc.na{background:var(--nabg);color:var(--ink);border-color:color-mix(in srgb,var(--na) 45%,var(--rule))}
+.tap-desc.na b{font-weight:800}
 </style>
 </head>
 <body>
@@ -1934,6 +1944,45 @@ const goToCrit=(ck,ai)=>{
 };
 
 const optPop=$('optPop');
+/* ---------- موبایل (نمایشگر لمسی در حالت عادی مرورگر): توضیح گزینه زیر همان ردیف ----------
+   فقط وقتی فعال است که دستگاه ماوس/هاور ندارد و عرض صفحه حالت موبایل است؛
+   بنابراین دسکتاپ و «حالت دسکتاپ» مرورگر گوشی دقیقاً مثل قبل کار می‌کنند. */
+const tapDescMode=()=>!!(window.matchMedia&&window.matchMedia('(hover: none), (pointer: coarse)').matches&&window.innerWidth<=820);
+function optDescFor(el){
+  if(!el)return null;
+  if(el.matches('.v49-row .tp-opt, .v49-row .tp-na')){
+    const row=el.closest('.v49-row');
+    const c=CR.find(x=>x.k===row.dataset.c);
+    if(el.dataset.v==='NA')return {html:T('<b>اطلاع ندارم:</b> این گزینه به معنای نمره پایین نیست و در محاسبه نمره نهایی لحاظ نمی‌شود.','<b>Don’t know:</b> Does not count as a low score and is excluded from the final calculation.'),tone:'na'};
+    const idx=STOPS.indexOf(Number(el.dataset.v));
+    if(c&&idx>=0)return {html:getOptDesc(c,+row.dataset.ai,idx),tone:row.dataset.b};
+  }
+  if(el.matches('.v46-wrow .tp-opt')){
+    const row=el.closest('.v46-wrow');
+    const idx=STOPS.indexOf(Number(el.dataset.v));
+    if(idx>=0)return {html:(isEn()?W_DESC_EN:W_DESC_FA)[idx],tone:row.dataset.b};
+  }
+  return null;
+}
+function clearTapDesc(){m.querySelectorAll('.tap-desc').forEach(x=>x.remove())}
+function showTapDesc(el){
+  clearTapDesc();
+  if(!tapDescMode()||!el||!el.classList.contains('on'))return;
+  const d=optDescFor(el);if(!d)return;
+  const row=el.closest('.v49-row, .v46-wrow');if(!row)return;
+  const box=document.createElement('div');
+  box.className='tap-desc '+(d.tone||'');
+  box.setAttribute('role','note');
+  box.innerHTML=d.html;
+  row.appendChild(box);
+}
+/* هر لمس دیگری روی صفحه، توضیح قبلی را می‌بندد (پیش از آنکه لمس جدید توضیح تازه را باز کند) */
+document.addEventListener('click',e=>{
+  if(!tapDescMode())return;
+  if(e.target.closest&&e.target.closest('.tap-desc'))return;
+  clearTapDesc();
+},true);
+
 const isHoverCapable=()=>window.matchMedia&&window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 function hideOptPop(){
   if(!optPop)return;
@@ -2130,7 +2179,7 @@ function equalizeAppRows(){
   m.querySelectorAll('.v49-card').forEach(card=>{
     const rows=[...card.querySelectorAll('.v49-row')];
     rows.forEach(el=>el.style.minHeight='');
-    const h=Math.ceil(Math.max(0,...rows.map(el=>{const ex=el.querySelector('.v53-app-ex.on');return el.getBoundingClientRect().height-(ex?ex.getBoundingClientRect().height+7:0)})));
+    const h=Math.ceil(Math.max(0,...rows.map(el=>{const ex=el.querySelector('.v53-app-ex.on'),td=el.querySelector('.tap-desc');return el.getBoundingClientRect().height-(ex?ex.getBoundingClientRect().height+7:0)-(td?td.getBoundingClientRect().height+6:0)})));
     if(h>0)rows.forEach(el=>el.style.minHeight=h+'px');
   });
 }
@@ -2368,6 +2417,7 @@ m.addEventListener('click',e=>{
     const name=wp46.dataset.wpick46, v=String(wp46.dataset.v);
     const next=(getVal(name)===v)?undefined:v;
     setAnswer(name,next,nv=>paintV46WeightRow(name,nv));
+    showTapDesc(wp46);
     return;
   }
   const jv49=e.target.closest('[data-v49jump]');
@@ -2381,6 +2431,7 @@ m.addEventListener('click',e=>{
     const row=tp49.closest('.v49-row'), name=tp49.dataset.tp49, v=String(tp49.dataset.v);
     const next=(getVal(name)===v)?undefined:v;
     setAnswer(name,next,nv=>paintV49Row(row,nv));
+    showTapDesc(tp49);
     return;
   }
   const tpna49=e.target.closest('[data-tpna49]');
@@ -2388,6 +2439,7 @@ m.addEventListener('click',e=>{
     const row=tpna49.closest('.v49-row'), name=tpna49.dataset.tpna49;
     const next=(getVal(name)==='NA')?undefined:'NA';
     setAnswer(name,next,nv=>paintV49Row(row,nv));
+    showTapDesc(tpna49);
     return;
   }
   const tpk=e.target.closest('[data-tpick]');
