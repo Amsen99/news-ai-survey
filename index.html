@@ -10,12 +10,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
---bg:#f7f5f0;--card:#ffffff;--ink:#18171b;--mut:#5f5b54;--pan:#efebe3;--rule:#ddd7cb;
---A:#b4440c;--A2:#e27a3f;--Abg:#fbeee5;--F:#0b6e66;--F2:#34a89d;--Fbg:#e3f3f0;
---B:#2563eb;--Bbg:#e8f1fd;
---N:#2c2a33;--on:#ffffff;--ok:#0b6b3a;--warn:#9a5b00;--warnbg:#fdf3dc;--red:#b91c1c;--redbg:#fde8e8;--na:#6b6760;--nabg:#ebe7df;
---shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.045);
---app0:#1d8eca;--app1:#7c5139;--app2:#c73256;--app3:#615ae7;--app4:#2c8d50;--app5:#af7420;--app6:#c541d5;--app7:#5f8b27;
+--bg:#f7f5f0;--card:#ffffff;--ink:#18171b;--mut:#545049;--pan:#ece6db;--rule:#d2cab9;
+--A:#c84306;--A2:#f07a32;--Abg:#fde6d5;--F:#067a70;--F2:#22b3a5;--Fbg:#d4f0eb;
+--B:#1d5be0;--Bbg:#dceafa;
+--N:#2c2a33;--on:#ffffff;--ok:#0a7840;--warn:#a65e00;--warnbg:#fcecc7;--red:#c61b1b;--redbg:#fcdede;--na:#635f58;--nabg:#e6e1d7;
+--shadow:0 1px 2px rgba(0,0,0,.05),0 6px 20px rgba(0,0,0,.055);
+--app0:#0f86cc;--app1:#8a4f2d;--app2:#d42652;--app3:#584ee8;--app4:#1f944b;--app5:#bd7814;--app6:#c432d9;--app7:#5b8f19;
 --hdr-h:96px;
 color-scheme:light}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){
@@ -1055,11 +1055,10 @@ function renderMatrixCard(){
       <text x="${padL+pw*0.75}" y="${padT+ph+17}" text-anchor="middle" fill="var(--F)" font-size="10.5" font-weight="700">${T('اجرای محدود کم‌هزینه','Low-Cost Limited Rollout')}</text>
       <text x="${padL+pw*0.25}" y="${padT+ph+17}" text-anchor="middle" fill="var(--mut)" font-size="10.5" font-weight="700">${T('بدون اولویت فعلی','Not a Current Priority')}</text>
       <text x="${padL+pw/2}" y="${svgH-8}" text-anchor="middle" fill="var(--mut)" font-size="11.5" font-weight="700">${T('امکان‌پذیری','Feasibility')}</text>
-      <text x="${padL+8}" y="${svgH-8}" text-anchor="middle" fill="var(--mut)" font-size="10">${pct(0)}</text>
-      <text x="${padL+pw-12}" y="${svgH-8}" text-anchor="middle" fill="var(--mut)" font-size="10">${pct(100)}</text>
+      <text x="${padL+pw}" y="${padT+ph+12}" direction="ltr" text-anchor="end" fill="var(--mut)" font-size="10">${pct(100)}</text>
       <text x="14" y="${padT+ph/2}" text-anchor="middle" fill="var(--mut)" font-size="11.5" font-weight="700" transform="rotate(-90 14 ${padT+ph/2})">${T('جذابیت','Attractiveness')}</text>
-      <text x="${padL-16}" y="${padT+ph}" text-anchor="middle" fill="var(--mut)" font-size="10">${pct(0)}</text>
-      <text x="${padL-16}" y="${padT+9}" text-anchor="middle" fill="var(--mut)" font-size="10">${pct(100)}</text>
+      <text x="${padL-6}" y="${padT+ph+4}" direction="ltr" text-anchor="end" fill="var(--mut)" font-size="10">${pct(0)}</text>
+      <text x="${padL-6}" y="${padT+9}" direction="ltr" text-anchor="end" fill="var(--mut)" font-size="10">${pct(100)}</text>
       ${dots}
     </svg>
   </div>`;
